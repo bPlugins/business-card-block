@@ -1,0 +1,13 @@
+build
+# The Lite SDK ships compiled; its source is github.com/bPlugins/freemius-lite.
+!vendor/freemius-lite/build/
+node_modules
+*.zip
+bcb-pipeline
+.claude
+.claude-config.yml
+gulpfile.mjs
+# Generated manual-test artefacts (run: php tests/manual/generate.php)
+tests/manual/*.vcf
+tests/manual/index.html
+tests/manual/qr-preview.html

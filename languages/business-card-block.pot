@@ -1,0 +1,1702 @@
+# Copyright (C) 2026 bPlugins
+# This file is distributed under the GPLv3.
+msgid ""
+msgstr ""
+"Project-Id-Version: Business Card Block 2.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/business-card-block\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-08T11:03:09+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: business-card-block\n"
+
+#. Plugin Name of the plugin
+#: index.php
+msgid "Business Card Block"
+msgstr ""
+
+#. Description of the plugin
+#: index.php
+msgid "Show your business card in web."
+msgstr ""
+
+#. Author of the plugin
+#: index.php
+msgid "bPlugins"
+msgstr ""
+
+#. Author URI of the plugin
+#: index.php
+msgid "https://bplugins.com"
+msgstr ""
+
+#: includes/Card/Contacts.php:53
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Address"
+msgstr ""
+
+#: includes/Card/Contacts.php:61
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Phone"
+msgstr ""
+
+#: includes/Card/Contacts.php:80
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Email"
+msgstr ""
+
+#: includes/Card/Contacts.php:88
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Website"
+msgstr ""
+
+#: includes/Card/Contacts.php:98
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "WhatsApp"
+msgstr ""
+
+#: includes/Card/Contacts.php:106
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Telegram"
+msgstr ""
+
+#: includes/Card/Contacts.php:114
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Skype"
+msgstr ""
+
+#: includes/Card/Contacts.php:126
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "IMO"
+msgstr ""
+
+#: includes/Card/Contacts.php:134
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "WeChat"
+msgstr ""
+
+#: includes/Card/Contacts.php:142
+#: build/blocks/card/index.js:1
+#: build/blocks/card/index.js:2
+#: build/blocks/card/view.js:2
+msgid "Company"
+msgstr ""
+
+#: includes/Card/Contacts.php:150
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Others"
+msgstr ""
+
+#. translators: 1: contact method name, 2: the contact value.
+#: includes/Card/Contacts.php:293
+#, php-format
+msgid "%1$s: %2$s"
+msgstr ""
+
+#: includes/Card/Model.php:86
+#: includes/rootPlugin/elementor/CardWidget.php:316
+#: build/blocks/card/index.js:1
+#: build/blocks/card/index.js:2
+#: build/blocks/card/view.js:2
+msgid "Save Contact"
+msgstr ""
+
+#: includes/Card/Model.php:175
+#: build/blocks/card/index.js:1
+#: build/blocks/card/index.js:2
+#: build/blocks/card/view.js:2
+msgid "Scan to connect"
+msgstr ""
+
+#: includes/Card/QR.php:180
+msgid "Nothing to encode: the QR code payload is empty."
+msgstr ""
+
+#: includes/Card/QR.php:198
+msgid "The QR code payload is too large to encode: it does not fit in a version 40 symbol at the requested error correction level."
+msgstr ""
+
+#. translators: %s: the name on the business card.
+#: includes/Card/Render.php:148
+#, php-format
+msgid "QR code with the contact details for %s"
+msgstr ""
+
+#: includes/Card/Render.php:149
+msgid "QR code with this card's contact details"
+msgstr ""
+
+#: includes/rootPlugin/AdminMenu.php:40
+msgid "Help & Demos - Business Card"
+msgstr ""
+
+#: includes/rootPlugin/AdminMenu.php:41
+msgid "Help & Demos"
+msgstr ""
+
+#: includes/rootPlugin/CustomColumn.php:22
+msgid "Copy To Clipboard"
+msgstr ""
+
+#: includes/rootPlugin/Elementor.php:50
+#: includes/rootPlugin/Init.php:30
+#: includes/rootPlugin/Init.php:101
+msgid "Business Cards"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:29
+#: includes/rootPlugin/elementor/CardWidget.php:91
+#: includes/rootPlugin/Init.php:102
+msgid "Business Card"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:72
+#: build/blocks/card/index.js:1
+msgid "Card"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:78
+msgid "Card Source"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:82
+msgid "A saved Business Card"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:83
+msgid "Build it here"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:95
+msgid "Cards are managed under Business Cards in the admin menu."
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:103
+msgid "Design"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:115
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Default"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:116
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Minimal QR"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:117
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Theme 1"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:118
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Theme 2"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:119
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Theme 3"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:138
+msgid "Identity"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:146
+msgid "Name"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:148
+msgid "Jonathon Doe"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:155
+#: build/blocks/card/index.js:2
+#: build/blocks/card/view.js:2
+msgid "Job Title"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:157
+msgid "Chief Executive Officer"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:164
+#: includes/rootPlugin/elementor/CardWidget.php:341
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Organization"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:172
+#: build/blocks/card/index.js:1
+msgid "Avatar"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:189
+msgid "Contact Methods"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:199
+msgid "Type"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:209
+msgid "Value"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:212
+msgid "A phone number, email, URL, @username or app ID depending on the type."
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:232
+msgid "Clickable contacts"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:235
+msgid "Turns rows into tel:, mailto: and app links. IMO and WeChat get a copy button."
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:252
+msgid "QR, vCard & SEO"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:260
+#: build/blocks/card/index.js:2
+#: build/blocks/card/view.js:2
+msgid "Show QR code"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:269
+msgid "QR encodes"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:273
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Contact details (vCard)"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:274
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "This page's URL"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:275
+#: includes/rootPlugin/elementor/CardWidget.php:284
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Custom URL"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:293
+msgid "QR size (px)"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:304
+msgid "Show download button"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:314
+msgid "Button label"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:324
+#: build/blocks/card/index.js:1
+msgid "Output Schema.org markup"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:335
+msgid "Describe as"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:339
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Automatic"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:340
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Person"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:342
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Local Business"
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:390
+msgid "Choose a Business Card to display."
+msgstr ""
+
+#: includes/rootPlugin/elementor/CardWidget.php:471
+msgid "— Select —"
+msgstr ""
+
+#. translators: %d: card ID.
+#: includes/rootPlugin/elementor/CardWidget.php:487
+#, php-format
+msgid "Card #%d"
+msgstr ""
+
+#: includes/rootPlugin/Init.php:103
+msgid "Add New"
+msgstr ""
+
+#: includes/rootPlugin/Init.php:104
+msgid "Add New Business Card"
+msgstr ""
+
+#: includes/rootPlugin/Init.php:105
+msgid "Edit Business Card"
+msgstr ""
+
+#: includes/rootPlugin/Init.php:106
+msgid "New Business Card"
+msgstr ""
+
+#: includes/rootPlugin/Init.php:107
+msgid "View Business Card"
+msgstr ""
+
+#: includes/rootPlugin/Init.php:108
+msgid "Search Business Cards"
+msgstr ""
+
+#: includes/rootPlugin/Init.php:109
+msgid "Sorry, we couldn't find the Business Card you are looking for."
+msgstr ""
+
+#: includes/rootPlugin/Rest.php:44
+msgid "Business Card block attributes."
+msgstr ""
+
+#: includes/rootPlugin/Rest.php:64
+msgid "You are not allowed to preview Business Cards."
+msgstr ""
+
+#: includes/rootPlugin/Rest.php:163
+msgid "Business card QR code preview"
+msgstr ""
+
+#: includes/rootPlugin/ShortCode.php:70
+msgid "Please provide a Business Card ID, for example [bcb id=\"12\"]."
+msgstr ""
+
+#. translators: %d: the requested card ID.
+#: includes/rootPlugin/ShortCode.php:77
+#, php-format
+msgid "Business Card %d was not found."
+msgstr ""
+
+#: build/admin-block-chooser.js:1
+msgid "Shortcode"
+msgstr ""
+
+#: build/admin-block-chooser.js:1
+msgid "Click to copy"
+msgstr ""
+
+#: build/admin-block-chooser.js:1
+msgid "Copied!"
+msgstr ""
+
+#. translators: %s: contact method and value, e.g. "WeChat: jane-wx".
+#: build/admin-block-chooser.js:1
+#: build/blocks/card/index.js:2
+#: build/blocks/card/view.js:2
+msgid "Copy"
+msgstr ""
+
+#: build/admin-block-chooser.js:1
+msgid "Paste it into any post, page, or widget."
+msgstr ""
+
+#: build/admin-block-chooser.js:1
+msgid "Choose a business card template"
+msgstr ""
+
+#: build/admin-block-chooser.js:1
+msgid "Close"
+msgstr ""
+
+#: build/admin-block-chooser.js:1
+msgid "Choose a Business Card Template"
+msgstr ""
+
+#: build/admin-block-chooser.js:1
+msgid "Pick a design to start with. You can fully customise it afterwards."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "A street address. Links to a map search."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Company or organization name."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Digits, with or without a country code. Becomes a tel: link."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "An email address. Becomes a mailto: link."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "A full URL. http:// or https:// only."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "A phone number in international format, or a wa.me link."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "A @username or a t.me link."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "A Skype name or live: ID. Opens a Skype chat."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "IMO has no web link, so this shows as a copyable ID."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "WeChat has no web link, so this shows as a copyable ID."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Free text. Linked only if it is a valid URL."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Mobile"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Work"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Home"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Fax"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Low — smallest code"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Medium (recommended)"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Quartile"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "High — most robust"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "None"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Initials"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Company logo"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Left"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Center"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Right"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "General"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Style"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Standard — in the card"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Interactive flip — on the back"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Reveal — a corner icon opens the code"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Top right"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Top left"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Bottom right"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Bottom left"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Centre"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Top centre"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Centre left"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Centre right"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Bottom centre"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+#: build/blocks/card/view.js:2
+msgid "Custom"
+msgstr ""
+
+#. translators: 1: Item label, e.g. Card. 2: Item number.
+#. translators: %s: Item label, e.g. Slide.
+#: build/blocks/card/index.js:1
+msgid "Contact Type:"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Contact Icon:"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Text:"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Number Type:"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Link"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Animations"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Enable Entrance Animations"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Settings"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Timing"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Animation Type"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Reveal (Slide Up & Scale)"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Slide (Elegant Side Entry)"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Flip (3D Depth Reveal)"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Polaroid (Blur to Sharp)"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Zoom (Perspective Entry)"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Replay on Scroll"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Animation will play every time it enters view."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Animation will play only once."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Easing Function"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Smooth (Quart Out)"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Bouncy (Back Out)"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Linear"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Standard Ease"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Intensity / Distance"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Duration (s)"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Initial Delay (s)"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Stagger Delay (s)"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Themes"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Some settings will be change when you will change the Theme."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Themes 4, 5, 6, 7 and 8, and fourteen profession cards - Real Estate, Doctor, Restaurant, Attorney, Photographer, Personal Trainer, Salon, Contractor, SaaS Founder, Educator, Automotive, Barber, Architect and Veterinarian - are available in the Premium version."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Layout Settings"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Width:"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Keep width 0, to auto width."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Min-Height:"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Keep Height 0, to auto Height."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Show/Hide Download Button"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Download Button Label"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "QR Code"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Show QR Code"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Adds a scannable code so visitors can save your details with a phone camera."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Encode:"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Scanning opens the page this card sits on."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Scanning opens the URL you enter below."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Scanning saves your contact straight to the phone's address book."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Size (px)"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Error Correction:"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Higher levels survive scuffs and logos but make the code denser."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Label"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Small heading above the code. Leave empty to hide it."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Caption"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Save my contact instantly"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Centre mark:"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Places a small mark in the middle of the code. Error correction is raised automatically to keep it scannable."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "QR display:"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "The card keeps its front as it is; the code moves to the back. Hover on desktop, tap on touch, or use the button below the card."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "The code sits in the card, where it does today."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Icon position:"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Where the small QR icon sits on the card. Hovering it opens the code over the whole card; a close button returns to the details."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Position on the back:"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Horizontal (%)"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Vertical (%)"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Front hint"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Hover to scan"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Optional cue under the card so visitors know there is a back. Leave empty to hide it."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Images"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Show Profile Avatar"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Show Company Logo"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Profile Avatar"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Upload Avatar"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Remove"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Company Logo"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Upload Logo"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Header"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Company name"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Contacts"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Make contacts clickable"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Phone, email, website and messaging rows become tap-to-action links. IMO and WeChat get a copy button instead, as they have no web link."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "SEO / Structured Data"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Adds JSON-LD describing this card so search engines can read it. The card itself is drawn with JavaScript, which crawlers do not run."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Describe this card as:"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Automatic uses Person when a name is set, otherwise Organization."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Socials"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Background:"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Sidebar Background:"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Padding:"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Border and shadow settings are available in the Premium version."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Align:"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Margin:"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Name Color:"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Title Color:"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Tagline Color:"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Company Color:"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Show Separator"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Name, title, tagline and company typography are available in the Premium version."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Contact"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Icon Size:"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Icon Colors"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Icon Color"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Text Color:"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Contact text typography is available in the Premium version."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Social Icons"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Set the size and colour of the social icons on the card."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Download Button"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Style the vCard download button: its position, typography, colours, border, radius and padding."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Image Styles"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Identity Layout"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Overlap (Fancy)"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Stack (Classic)"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Logo"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Mask Shape"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Shadow"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Soft"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Floating"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Neon"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Hover Effect"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Zoom"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Monochrome Mode"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Business Card Alignment"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Business Card in left"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Business Card in center"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Business Card in right"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Header Text Align"
+msgstr ""
+
+#: build/blocks/card/index.js:2
+#: build/blocks/card/view.js:2
+msgid "Copied"
+msgstr ""
+
+#: build/blocks/card/index.js:2
+#: build/blocks/card/view.js:2
+msgid "Show contact details"
+msgstr ""
+
+#: build/blocks/card/index.js:2
+#: build/blocks/card/view.js:2
+msgid "Hide QR code"
+msgstr ""
+
+#: build/blocks/card/index.js:2
+#: build/blocks/card/view.js:2
+msgid "Close and show contact details"
+msgstr ""
+
+#: build/blocks/card/index.js:2
+#: build/blocks/card/view.js:2
+msgid "Person Name"
+msgstr ""
+
+#: build/blocks/card/index.js:2
+#: build/blocks/card/view.js:2
+msgid "Text"
+msgstr ""
+
+#: build/blocks/card/block.json
+msgctxt "block title"
+msgid "Business Card"
+msgstr ""
+
+#: build/blocks/card/block.json
+msgctxt "block description"
+msgid "Show your business card in web."
+msgstr ""
+
+#: build/blocks/card/block.json
+msgctxt "block keyword"
+msgid "business"
+msgstr ""
+
+#: build/blocks/card/block.json
+msgctxt "block keyword"
+msgid "card"
+msgstr ""
+
+#: build/blocks/card/block.json
+msgctxt "block keyword"
+msgid "address"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Live demos"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "The demos are real business cards on a demo site run by bPlugins, shown here in a frame."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Pricing"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Current Pro prices and plans are fetched from bPlugins."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Feature comparison"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "The list of what is in each plan is fetched from bPlugins."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Our plugins"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "The list of other bPlugins plugins, with their icons, is fetched from the WordPress.org plugin directory."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "ShortCode"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Add a New Item"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Create your saved entry from your plugin's admin list — set the source, options, and design."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Copy the Shortcode"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Each saved entry exposes a shortcode you can copy from the list table."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Paste It Anywhere"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Drop the shortcode into any post, page, widget area, or theme template to render it."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Gutenberg"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Open the Block Editor"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Edit any post or page where you want this plugin's output to appear."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Insert the Block"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Click + (Add block), search for the plugin's block, and insert it."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Configure Inline"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Tune options from the sidebar — every change previews live."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Getting Started"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Pick how you'd like to embed your output — the steps below adapt to your editor."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Read the Full Documentation"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Browse guides, settings reference, and examples for every feature."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Open Documentation →"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Welcome"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Blocks"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Demos"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Feature Comparison"
+msgstr ""
+
+#. translators: %s: Host name, e.g. bblockswp.com.
+#, js-format
+#: build/admin-dashboard.js:1
+msgid "This tab loads content from %s."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Stop loading it"
+msgstr ""
+
+#. translators: %s: Host name, e.g. bblockswp.com.
+#, js-format
+#: build/admin-dashboard.js:1
+msgid "Nothing is loaded from %s until you choose to. Your browser will then contact that site, which sees your IP address and browser details; no data from your site is sent."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Privacy policy"
+msgstr ""
+
+#. translators: %s: Host name, e.g. bblockswp.com.
+#, js-format
+#: build/admin-dashboard.js:1
+msgid "Load from %s"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "this plugin"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Need any Assistance?"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Our Expert Support Team is always ready to help you out promptly."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Contact Support"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Join Our Community"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Get tutorials, plugin updates, feature announcements, and support from other WordPress users."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Join Now →"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Request A Feature"
+msgstr ""
+
+#. translators: %s: the plugin name.
+#, js-format
+#: build/admin-dashboard.js:1
+msgid "Have an idea that would make %s even better? Let us know — we love hearing from you."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Submit Request →"
+msgstr ""
+
+#. translators: %s: the plugin name.
+#, js-format
+#: build/admin-dashboard.js:1
+msgid "Loving %s? ⭐"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "We're a small team pouring our heart into this plugin — your honest review keeps us going and helps other WordPress creators discover it. It only takes 30 seconds, and it means the world to us. 🙏"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Leave a Review"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Get Started"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Layouts"
+msgstr ""
+
+#. translators: %s: the plugin name.
+#, js-format
+#: build/admin-dashboard.js:1
+msgid "Build faster in WordPress with %s — no code required."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Plugin active"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Pro Plan"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Free Plan"
+msgstr ""
+
+#. translators: %s: the plugin version number.
+#, js-format
+#: build/admin-dashboard.js:1
+msgid "v%s"
+msgstr ""
+
+#. translators: %s: the plugin name.
+#, js-format
+#: build/admin-dashboard.js:1
+msgid "Welcome to %s"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Hi"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Play product walkthrough"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Watch quick start · 2 min"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "View Demos"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Upgrade to Pro"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Close video"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Product walkthrough"
+msgstr ""
+
+#. translators: %s: the plugin name, e.g. "Business Card Block Pro".
+#, js-format
+#: build/admin-dashboard.js:1
+msgid "%s - Display Business or Personal Info in Card Format"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Show off your business card in multiple styles across your pages or posts, making your brand stand out and giving your audience an easy way to remember you."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Show off your business card in beautiful styles across your pages and posts — no code required."
+msgstr ""
+
+#. translators: %d: the theme number, e.g. "Theme 3".
+#, js-format
+#: build/admin-dashboard.js:1
+msgid "Theme %d"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Create a Business Card"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Go to <code>Business Cards &rarr; Add New</code>, design your card with the Business Card block, and publish."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Add New Card"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "From the Business Cards list, copy the <code>[bcb id=\"…\"]</code> shortcode for your card."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "View All Cards"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Drop the shortcode into any post, page, widget area, or theme template to render your business card."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Edit any post or page where you want your business card to appear."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Click <strong>+</strong> (Add block), search for <code>Business Card</code>, and insert it."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Pick a theme and tune options from the sidebar — every change previews live."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Elementor"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Create a Business Card first"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Build the card as a ShortCode entry — it carries the design across editors."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Open the Elementor Editor"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Edit any page in Elementor where you want the business card."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Use the ShortCode Widget"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Drop Elementor's ShortCode widget into a section and paste <code>[bcb id=\"X\"]</code> — your card renders instantly."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Theme / PHP"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Build the Card"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Create the ShortCode entry as usual, then copy its ID."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Manage Cards"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Drop into a Template File"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "In any theme template, call <code>echo do_shortcode('[bcb id=\"123\"]');</code> where you want the card."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Style if Needed"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Wrap the call in your own container to control width, spacing, or background per template."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Five more designs, Themes 4 to 8."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Typography, borders and shadows, and download button styling."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Fourteen ready-made profession card blocks."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Cards for doctors, lawyers, real estate agents, restaurants and salons."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Cards for photographers, trainers, contractors, tutors and founders."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Cards for architects, barbers, vets and car dealers."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Each one with its own layout, colour presets and styling."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Start Now"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "See All Demos"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Theme 4"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Theme 5"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Theme 6"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Theme 7"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Theme 8"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Veterinarian Card"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Architect / Interior Designer Card"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Barber Card"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Automotive / Dealer Card"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Educator / Tutor Card"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "SaaS / Startup Founder Card"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Personal Trainer / Fitness Card"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Salon / Beauty Card"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Contractor / Trades Card"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Restaurant / Café Card"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Attorney / Legal Card"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Photographer / Creative Card"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Doctor / Medical Card"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Real Estate Agent Card"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Buy Now ➜"
+msgstr ""

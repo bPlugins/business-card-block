@@ -1,0 +1,133 @@
+// Branded full-editor template picker shown when a new Business Card post is empty.
+
+.bcbChooserOverlay {
+	position: fixed;
+	inset: 0;
+	z-index: 100000; // above the editor canvas, below WP modals if any
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+	box-sizing: border-box;
+}
+
+.bcbChooserBackdrop {
+	position: absolute;
+	inset: 0;
+	background: rgba(7, 17, 33, 0.72);
+	backdrop-filter: blur(2px);
+}
+
+.bcbChooserPanel {
+	position: relative;
+	width: 100%;
+	max-width: 980px;
+	max-height: calc(100vh - 48px);
+	overflow-y: auto;
+	background: linear-gradient(160deg, #0c1b33 0%, #122b52 100%);
+	border-radius: 14px;
+	box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+	padding: 40px 44px 48px;
+	box-sizing: border-box;
+	color: #fff;
+}
+
+.bcbChooserClose {
+	position: absolute;
+	top: 16px;
+	right: 18px;
+	width: 34px;
+	height: 34px;
+	border: none;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.12);
+	color: #fff;
+	font-size: 22px;
+	line-height: 1;
+	cursor: pointer;
+	transition: background 0.15s ease;
+
+	&:hover {
+		background: rgba(255, 255, 255, 0.24);
+	}
+}
+
+.bcbChooserHeading {
+	margin: 0 0 6px;
+	text-align: center;
+	font-size: 24px;
+	font-weight: 700;
+	letter-spacing: 1.5px;
+	text-transform: uppercase;
+	color: #fff;
+}
+
+.bcbChooserSubheading {
+	margin: 0 0 32px;
+	text-align: center;
+	font-size: 14px;
+	color: rgba(255, 255, 255, 0.6);
+}
+
+.bcbChooserGrid {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 18px;
+
+	@media (max-width: 900px) {
+		grid-template-columns: repeat(3, 1fr);
+	}
+
+	@media (max-width: 640px) {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+.bcbChooserItem {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 14px;
+	min-height: 128px;
+	padding: 20px 12px;
+	border: none;
+	border-radius: 10px;
+	cursor: pointer;
+	color: #fff;
+	text-align: center;
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+	transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+
+	&:hover {
+		transform: translateY(-3px);
+		box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+		filter: brightness(1.06);
+	}
+
+	&:focus-visible {
+		outline: 3px solid rgba(255, 255, 255, 0.85);
+		outline-offset: 2px;
+	}
+}
+
+.bcbChooserItemIcon {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+
+	svg {
+		width: 36px;
+		height: 36px;
+		fill: currentColor;
+		color: #fff;
+	}
+}
+
+.bcbChooserItemTitle {
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.6px;
+	text-transform: uppercase;
+	line-height: 1.3;
+}

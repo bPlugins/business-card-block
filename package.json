@@ -1,0 +1,32 @@
+{
+	"name": "business-card-block",
+	"version": "2.2.0",
+	"description": "Show your business card in web.",
+	"author": "Wasek Bellah",
+	"license": "ISC",
+	"main": "build/index.js",
+	"scripts": {
+		"lint": "eslint src",
+		"lint:css": "wp-scripts lint-style",
+		"lint:js": "wp-scripts lint-js",
+		"format": "wp-scripts format",
+		"start": "wp-scripts start --webpack-copy-php",
+		"build": "npm run changelog && wp-scripts build --webpack-copy-php",
+		"test": "npm run test:php && npm run test:js",
+		"changelog": "node scripts/sync-changelog.mjs",
+		"changelog:check": "node scripts/sync-changelog.mjs --check",
+		"test:php": "php tests/run.php",
+		"test:js": "node tests/js/qr-modes.cjs && node tests/js/i18n.cjs && node tests/js/bundle.cjs",
+		"i18n": "node scripts/i18n.mjs",
+		"zip": "node scripts/bundle.mjs",
+		"bundle": "npm run build && npm run i18n && npm run zip"
+	},
+	"dependencies": {
+		"immer": "^10.1.1",
+		"react-router-dom": "^7.8.0"
+	},
+	"devDependencies": {
+		"@wordpress/scripts": "^27.9.0",
+		"eslint-webpack-plugin": "^4.2.0"
+	}
+}

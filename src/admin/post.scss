@@ -1,0 +1,85 @@
+$accent: #4f46e5;
+$accent-2: #2563eb;
+$ok: #16a34a;
+$ink: #0f172a;
+
+.bPlAdminShortcode {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+
+	input {
+		cursor: pointer;
+		text-align: center;
+		border: none;
+		outline: none;
+		width: 132px;
+		padding: 8px 14px;
+		border-radius: 9px;
+		background: linear-gradient(135deg, $accent, $accent-2);
+		color: #fff;
+		font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+		font-size: 13px;
+		font-weight: 600;
+		letter-spacing: 0.2px;
+		box-shadow: 0 2px 8px rgba($accent, 0.32);
+		transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+
+		&:hover {
+			transform: translateY(-1px);
+			box-shadow: 0 4px 14px rgba($accent, 0.45);
+			filter: brightness(1.05);
+		}
+
+		&:active {
+			transform: translateY(0);
+		}
+	}
+
+	.tooltip {
+		visibility: hidden;
+		white-space: nowrap;
+		background-color: $ink;
+		color: #fff;
+		text-align: center;
+		border-radius: 6px;
+		padding: 6px 12px;
+		font-size: 12px;
+		font-weight: 500;
+		position: absolute;
+		z-index: 2;
+		bottom: calc(100% + 10px);
+		left: 50%;
+		transform: translateX(-50%);
+		opacity: 0;
+		transition: opacity 0.25s ease, bottom 0.25s ease;
+		box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+		pointer-events: none;
+
+		&::after {
+			content: "";
+			position: absolute;
+			top: 100%;
+			left: 50%;
+			transform: translateX(-50%);
+			border-width: 5px;
+			border-style: solid;
+			border-color: $ink transparent transparent transparent;
+		}
+
+		&.copied {
+			background-color: $ok;
+
+			&::after {
+				border-color: $ok transparent transparent transparent;
+			}
+		}
+	}
+
+	&:hover .tooltip,
+	.tooltip.copied {
+		visibility: visible;
+		opacity: 1;
+		bottom: calc(100% + 8px);
+	}
+}

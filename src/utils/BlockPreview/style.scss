@@ -1,0 +1,17 @@
+.bPlBlockPreviewWrapper {
+  display: flex;
+  align-items: center;
+  .bPl-previewBtn {
+    &.bPl-activeBtn {
+      background: #4527A4;
+      color: #fff;
+    }
+  }
+}
+
+.bPl-previewBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}

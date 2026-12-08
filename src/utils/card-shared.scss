@@ -1,0 +1,763 @@
+// Shared card chrome: contact actions, QR panel, minimal_qr layout.
+//
+// Deliberately unscoped by block wrapper — every Business Card block imports
+// this, and the class names are unique to the plugin. Rules here must not
+// change how existing cards look; the contact link in particular is styled to
+// be visually identical to the plain <p class="text"> it replaced.
+
+// ---------------------------------------------------------------- contacts
+
+.contact {
+  .bcb-contact-link {
+    // The row's flex layout used to apply to .icon and .text directly. Now
+    // they sit inside this element, so it has to become the flex container.
+    // gap: inherit picks up whichever value the current theme set on .contact.
+    display: flex;
+    align-items: center;
+    gap: inherit;
+    width: 100%;
+
+    // Neutralise the anchor/button defaults so the row keeps the exact
+    // appearance it had as plain text.
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    text-decoration: none;
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    min-width: 0;
+
+    .text {
+      // Long emails and URLs must not push the card wider than its container.
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      min-width: 0;
+    }
+
+    &:hover .text,
+    &:focus-visible .text {
+      text-decoration: underline;
+    }
+
+    &:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+  }
+
+  .bcb-contact-copy {
+    position: relative;
+  }
+
+  .bcb-copy-state {
+    font-size: 0.75em;
+    opacity: 0.75;
+    white-space: nowrap;
+
+    &:empty {
+      display: none;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------- QR
+//
+// The QR section is styled entirely from custom properties the card emits
+// (src/utils/qrStyle.js): the accent is the card's own contact-icon colour, the
+// radius is derived from the card's border radius, the label colour is its
+// title colour. Nothing here introduces a palette, so the panel reads as part
+// of whichever theme it lands in.
+//
+// Every colour uses a flat fallback first and color-mix() second, so browsers
+// without color-mix still get a deliberate panel rather than no panel.
+
+.bcb-qr {
+  --_accent: var(--bcb-qr-accent, currentColor);
+  --_label: var(--bcb-qr-label, currentColor);
+  --_radius: var(--bcb-qr-radius, 12px);
+  // The Size control sets --bcb-qr-size. Layouts below narrow it with
+  // min(), never with a plain override — an override would silently beat
+  // the user's setting, which is exactly what it used to do.
+  --_size: var(--bcb-qr-size, 140px);
+
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 9px;
+  padding: 14px;
+  border-radius: var(--_radius);
+  text-align: center;
+  min-width: 0;
+
+  // Hug the code rather than stretching across the card: a full-width tinted
+  // band with a small square in the middle reads as a leftover container. The
+  // layouts that genuinely want the full width (Theme 3's sidebar, Minimal QR)
+  // opt back in below.
+  width: fit-content;
+  max-width: 100%;
+  // Stacked (narrow screens, and the industry cards at every width) the panel
+  // sat flush against the contact list with no gap at all. The grid layouts
+  // below zero this out, since column-gap already spaces them there.
+  margin: 16px auto 0;
+
+  background: rgba(128, 128, 128, 0.07);
+  background: color-mix(in srgb, var(--_accent) 7%, transparent);
+  border: 1px solid rgba(128, 128, 128, 0.18);
+  border: 1px solid color-mix(in srgb, var(--_accent) 20%, transparent);
+
+  // The eyebrow. Small, letterspaced and in the card's own accent — the same
+  // restraint the separator and contact chips already use.
+  .bcb-qr-label {
+    margin: 0;
+    font-size: 0.68em;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--_accent);
+    overflow-wrap: anywhere;
+  }
+
+  // The code needs a light ground to scan, so the plate stays pale on purpose.
+  // The accent hairline and the shared radius are what stop it reading as a
+  // raw white box dropped on the card.
+  .bcb-qr-plate {
+    position: relative;
+    display: block;
+    padding: 8px;
+    border-radius: calc(var(--_radius) - 3px);
+    background: #fff;
+    border: 1px solid rgba(128, 128, 128, 0.16);
+    border: 1px solid color-mix(in srgb, var(--_accent) 16%, transparent);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    max-width: 100%;
+    line-height: 0;
+  }
+
+  .bcb-qr-image {
+    // A definite width, on purpose. `min(var(--_size), 100%)` leaves the
+    // max-content contribution indefinite, so an auto-sized grid column cannot
+    // size it and the square SVG inside grows without bound — that is what
+    // stretched Theme 6 to thousands of pixels tall. Narrow viewports lower
+    // --_size through media queries instead of using a percentage here.
+    display: block;
+    width: var(--_size);
+    max-width: 100%;
+    line-height: 0;
+
+    svg {
+      display: block;
+      // The code is square; pinning the ratio keeps the height from resolving
+      // against an indefinite parent. The quiet zone is inside the viewBox.
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      border-radius: 2px;
+    }
+  }
+
+  // Optional centre mark. Kept small: the encoder is pushed to a higher error
+  // correction level when this is on, but a badge is still an obstruction and
+  // covering more than a tenth of the symbol risks the scan.
+  .bcb-qr-badge {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 26%;
+    height: 26%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    border-radius: 50%;
+    background: #fff;
+    border: 2px solid var(--_accent);
+    color: var(--_accent);
+    font-size: 0.62em;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    overflow: hidden;
+    pointer-events: none;
+
+    img {
+      width: 74%;
+      height: 74%;
+      object-fit: contain;
+      display: block;
+    }
+  }
+
+  .bcb-qr-caption {
+    margin: 0;
+    font-size: 0.74em;
+    line-height: 1.35;
+    color: var(--_label);
+    opacity: 0.85;
+    overflow-wrap: anywhere;
+  }
+}
+
+// ------------------------------------------------------ placement per layout
+//
+// The QR now lives inside each card's own content flow rather than being
+// appended underneath it. These rules give it a column beside the contacts
+// once there is room, and stack it below on narrow screens.
+
+.bcbBusinessCard {
+  // Single-column themes: header spans, contacts and QR share a row.
+  &.default,
+  &.theme1,
+  &.theme2 {
+    &:has(> .bcb-qr) {
+      @media (min-width: 540px) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: 24px;
+        row-gap: 0;
+        align-items: start;
+
+        > .header {
+          grid-column: 1 / -1;
+        }
+
+        > .contacts {
+          grid-column: 1;
+          min-width: 0;
+        }
+
+        > .bcb-qr {
+          grid-column: 2;
+          grid-row: 2;
+          --_size: min(var(--bcb-qr-size, 140px), 240px);
+          margin: 0;
+        }
+      }
+    }
+  }
+
+  // Theme 3 keeps the QR in its sidebar, where the company name and socials
+  // already sit. Tight, and without the eyebrow — the sidebar is narrow.
+  &.theme3 {
+    .sidebar-content .bcb-qr {
+      --_size: min(var(--bcb-qr-size, 140px), 96px);
+      width: 100%;
+      max-width: 100%;
+      padding: 8px;
+      gap: 6px;
+      margin: 8px 0;
+
+      // On a coloured sidebar a tinted panel muddies; the plate alone reads
+      // cleaner.
+      background: none;
+      border: 0;
+
+      .bcb-qr-label {
+        display: none;
+      }
+
+      .bcb-qr-caption {
+        font-size: 0.62em;
+      }
+    }
+  }
+
+
+  // Minimal QR is built around the code, so it gets the room.
+  &.minimal_qr .bcb-qr {
+    --_size: min(var(--bcb-qr-size, 140px), 240px);
+    width: fit-content;
+    padding: 18px;
+    gap: 11px;
+  }
+}
+
+// The industry blocks share one contacts-then-QR structure, so the base panel
+// covers all fourteen: it hugs the code and centres under the contact list,
+// using whatever spacing each block already defines around it.
+.bcb-qr--panel {
+  @media (max-width: 459px) {
+    --_size: min(var(--bcb-qr-size, 140px), 132px);
+  }
+}
+
+@media (max-width: 380px) {
+  .bcb-qr {
+    --_size: min(var(--bcb-qr-size, 140px), 116px);
+    padding: 11px;
+    gap: 7px;
+  }
+}
+
+// --------------------------------------------------------- download button
+
+.bcb-download-btn {
+  // Colour, padding, radius and typography all come from the card's own
+  // attributes via Style.js. Only the mechanics are set here, so the button
+  // keeps whatever look the theme gave it.
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  // The label is a call to action; wrapping it mid-phrase reads as a mistake.
+  white-space: nowrap;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: filter 0.18s ease, transform 0.18s ease;
+
+  &:hover:not([disabled]) {
+    filter: brightness(0.94);
+  }
+
+  &:active:not([disabled]) {
+    transform: translateY(1px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  &[disabled] {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  // On a phone a centred pill leaves the primary action looking incidental,
+  // and a long label has nowhere to go. Full width is both easier to hit and
+  // the usual pattern for a card's main action.
+  @media (max-width: 420px) {
+    width: 100%;
+    white-space: normal;
+  }
+}
+
+.bcb-btn-container {
+  @media (max-width: 420px) {
+    display: flex;
+  }
+}
+
+// ------------------------------------------------------ minimal_qr layout
+
+.bcbBusinessCard.minimal_qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  text-align: center;
+
+  .header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .bcb-header-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+
+  .name,
+  .title,
+  .company {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .separator {
+    display: inline-block;
+  }
+
+  .bcb-qr {
+    margin-top: 0;
+  }
+
+  .contacts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+
+    .contact {
+      margin: 0;
+      max-width: 100%;
+    }
+
+    // Essential actions only, rendered as compact chips rather than a list.
+    .bcb-contact-link {
+      width: auto;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      line-height: 1.2;
+
+      .icon {
+        width: 1em;
+        height: 1em;
+        padding: 0;
+        flex: none;
+      }
+
+      .text {
+        width: auto;
+      }
+    }
+  }
+
+  @media (max-width: 420px) {
+    .contacts {
+      flex-direction: column;
+      align-items: stretch;
+
+      .bcb-contact-link {
+        justify-content: center;
+      }
+    }
+  }
+}
+
+// ------------------------------------------------------------- interactive flip
+//
+// Structure and motion only. Every colour, radius and shadow on the back face
+// comes from the card's own attributes via src/utils/qrModeStyle.js, so the
+// reverse adapts to each template instead of imposing one look.
+//
+// These rules are inert unless the markup exists, which it only does when a card
+// opts into flip mode — a card left on "standard" is untouched.
+
+.bcb-flip-wrap {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.bcb-flip {
+  position: relative;
+  // The scene. A shallow perspective reads as a card turning over; a deep one
+  // reads as a special effect.
+  perspective: 1600px;
+  cursor: pointer;
+  max-width: 100%;
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+}
+
+.bcb-flip-inner {
+  // Both faces occupy one grid cell, so the container is as tall as the taller
+  // face. That matters because most cards are auto-height: a fixed height would
+  // clip the contact list or leave a gap under the code.
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+
+  > .bcb-flip-face {
+    grid-area: 1 / 1;
+  }
+}
+
+.bcb-flip:hover .bcb-flip-inner,
+.bcb-flip:focus-within .bcb-flip-inner,
+.bcb-flip.is-flipped .bcb-flip-inner {
+  transform: rotateY(180deg);
+}
+
+.bcb-flip-face {
+  backface-visibility: hidden;
+  // Safari still wants the prefixed property for backface-visibility in 3D.
+  -webkit-backface-visibility: hidden;
+  min-width: 0;
+}
+
+.bcb-flip-back {
+  transform: rotateY(180deg);
+}
+
+// The back shell. Box styling is injected per card; this only lays it out.
+.bcb-flip-backCard {
+  display: flex;
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.bcb-flip-backInner {
+  display: flex;
+  // Overridden per card by qrModeCSS for the nine placement presets.
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 auto;
+  padding: 18px;
+  min-width: 0;
+}
+
+// The code is the subject of this face, so it drops the tinted panel and the
+// hairline the in-flow version needs to separate itself from the contact list.
+.bcb-qr--flip {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  gap: 11px;
+}
+
+.bcb-flip-hint {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1.55em;
+  font-size: 0.72em;
+  line-height: 1.2;
+  text-align: center;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+// The keyboard and touch path, and the only affordance that does not depend on
+// hovering. Deliberately quiet: the card is the hero.
+.bcb-flip-toggle {
+  display: block;
+  margin: 12px auto 0;
+  padding: 5px 12px;
+  font: inherit;
+  font-size: 0.74em;
+  line-height: 1.3;
+  color: inherit;
+  background: none;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  opacity: 0.65;
+  cursor: pointer;
+  transition: opacity 0.18s ease;
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bcb-flip-inner {
+    // Keep the state change, drop the rotation: the faces cross-fade in place.
+    transition: none;
+    transform: none !important;
+  }
+
+  .bcb-flip-face {
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
+    transition: opacity 0.15s linear;
+  }
+
+  .bcb-flip-back {
+    transform: none;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .bcb-flip:hover .bcb-flip-back,
+  .bcb-flip:focus-within .bcb-flip-back,
+  .bcb-flip.is-flipped .bcb-flip-back {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .bcb-flip:hover .bcb-flip-front,
+  .bcb-flip:focus-within .bcb-flip-front,
+  .bcb-flip.is-flipped .bcb-flip-front {
+    opacity: 0;
+  }
+}
+
+// ------------------------------------------------------------ reveal overlay
+//
+// A small QR glyph in a corner of the card. Hovering it expands an overlay
+// across the whole card, so the code gets real size without taking up room in
+// the layout when nobody is looking for it. Structure and motion only — the
+// overlay's background and radius are emitted per card by qrModeStyle.js.
+
+.bcb-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.bcb-reveal {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+
+  // Corner placement. A single offset keeps the glyph clear of the card's own
+  // rounded corner without needing to know its radius.
+  &.is-top-right .bcb-reveal-trigger { top: 10px; right: 10px; }
+  &.is-top-left .bcb-reveal-trigger { top: 10px; left: 10px; }
+  &.is-bottom-right .bcb-reveal-trigger { bottom: 10px; right: 10px; }
+  &.is-bottom-left .bcb-reveal-trigger { bottom: 10px; left: 10px; }
+}
+
+.bcb-reveal-card {
+  max-width: 100%;
+}
+
+.bcb-reveal-trigger {
+  position: absolute;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font: inherit;
+  color: var(--bcb-qr-accent, currentColor);
+  background: none;
+  border: 1px solid currentColor;
+  cursor: pointer;
+  opacity: 0.55;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  svg {
+    display: block;
+  }
+}
+
+.bcb-reveal-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  box-sizing: border-box;
+  overflow: hidden;
+
+  // Closed by default. visibility (not just opacity) keeps the panel out of the
+  // tab order and off the pointer while it is hidden.
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.97);
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+}
+
+// Hovering the glyph opens it; moving onto the panel keeps it open, so the
+// pointer never falls through a gap. :focus-within is the keyboard equivalent,
+// and .is-open is the pinned state a tap or Enter sets.
+.bcb-reveal:has(> .bcb-reveal-trigger:hover) > .bcb-reveal-panel,
+.bcb-reveal:has(> .bcb-reveal-trigger:focus-visible) > .bcb-reveal-panel,
+.bcb-reveal > .bcb-reveal-panel:hover,
+.bcb-reveal > .bcb-reveal-panel:focus-within,
+.bcb-reveal.is-open > .bcb-reveal-panel {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+.bcb-reveal-panelInner {
+  display: grid;
+  place-items: center;
+  max-width: 100%;
+  min-width: 0;
+}
+
+// In the overlay the code is already the only thing on screen, so it drops the
+// tinted panel the in-flow version needs to separate itself from the contacts.
+.bcb-qr--reveal {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  gap: 10px;
+}
+
+.bcb-reveal-close {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--bcb-qr-label, currentColor);
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  opacity: 0.5;
+  cursor: pointer;
+  transition: opacity 0.18s ease;
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bcb-reveal-trigger,
+  .bcb-reveal-panel {
+    transition: none;
+  }
+
+  .bcb-reveal-trigger:hover,
+  .bcb-reveal-trigger:focus-visible {
+    transform: none;
+  }
+
+  .bcb-reveal-panel {
+    transform: none;
+  }
+
+  .bcb-reveal:has(> .bcb-reveal-trigger:hover) > .bcb-reveal-panel,
+  .bcb-reveal:has(> .bcb-reveal-trigger:focus-visible) > .bcb-reveal-panel,
+  .bcb-reveal > .bcb-reveal-panel:hover,
+  .bcb-reveal > .bcb-reveal-panel:focus-within,
+  .bcb-reveal.is-open > .bcb-reveal-panel {
+    transform: none;
+  }
+}

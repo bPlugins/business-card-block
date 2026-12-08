@@ -1,0 +1,216 @@
+[
+  {
+    "version": "2.2.0 - 8 December 2026",
+    "type": "update",
+    "list": [
+      "Tweak - Nothing in this plugin checks for a licence or shows a locked setting. Themes 4 to 8, typography, borders and shadows, Theme 8's header styling, social icon styling, the download button's styling and the fourteen profession card blocks ship only in Business Card Block Pro, a separate download. Where the block settings have a Pro addition, they say so in one line.",
+      "Tweak - A card saved with a Pro design shows in the Default design when Business Card Block Pro is not active.",
+      "Tweak - The Help & Demos screen loads nothing from another site until you ask. Its logo now ships with the plugin, and the Demos, Pricing, Feature Comparison and Our Plugins tabs each wait for you to choose to load them.",
+      "Tweak - The readme lists every outside service the plugin can contact, and links to the plugin's public source code with build steps.",
+      "Tweak - The plugin header now states the WordPress and PHP versions it needs (6.5 and 7.4), so WordPress will not activate it on an older PHP.",
+      "Tweak - The opt-in notice script loads only while a notice is waiting to be shown, instead of on every admin page.",
+      "Fix - The plugin no longer fails to load on PHP 7.2 because of a trailing comma in the admin menu code.",
+      "Fix - Removed a debugging line that wrote the current admin screen to the error log on every admin page.",
+      "Removed - The Black Friday banner, sale page and plugin-row link."
+    ]
+  },
+  {
+    "version": "2.1.8 - 8 November 2026",
+    "type": "update",
+    "list": [
+      "Fix - The plugin dashboard can now be translated. Every heading, tab, step and button on the Welcome, Getting Started and Blocks screens was hard-coded English and could not be translated into any language.",
+      "Fix - Block names on the dashboard Blocks screen are now translatable, while still matching the registered block they switch on and off.",
+      "Tweak - Demo titles, Pro feature descriptions and the pricing button now read from the translation files like the rest of the plugin.",
+      "Tweak - Updated the Freemius SDK to 2.13.5."
+    ]
+  },
+  {
+    "version": "2.1.7 - 13 October 2026",
+    "type": "update",
+    "list": [
+      "New - Phone numbers can now be marked as Mobile, Work, Home or Fax, and the downloaded vCard labels them accordingly instead of exporting every number as a mobile.",
+      "Fix - The plugin can now be translated. Every string in the editor and on the card was registered under a text domain the plugin does not declare, so no translation could ever load, in any language.",
+      "Fix - Translations are now loaded for all JavaScript. WordPress has no automatic fallback for script translations, and the call that registers them was missing, so translated strings stayed English even where a translation existed.",
+      "Fix - Translation files are now named for the plugin's text domain. The previous names could never be found by WordPress, however complete the translation was.",
+      "Fix - Two settings labels in the card block were hard-coded in English and could not be translated at all.",
+      "Tweak - Fixed the tooling that builds the translation template, which had been writing it under a name and text domain WordPress does not look for.",
+      "Tweak - The fourteen industry card blocks had been left on an older version number than the plugin itself; all blocks now report the release they ship in.",
+      "Tweak - Cut roughly 1 MB from every block's editor assets by no longer bundling a code editor the plugin does not use. The download is smaller and the block editor loads less on every page.",
+      "Tweak - Updated the Freemius SDK to 2.13.4."
+    ]
+  },
+  {
+    "version": "2.1.6 - 14 September 2026",
+    "type": "update",
+    "list": [
+      "Fix - The company field in block settings was not being saved, defaulting to \"Tech Crop\" for all new cards. The default is removed and the field now respects user input.",
+      "Fix - Contact rows, particularlyIMO and WeChat, were sometimes shown with an icon even when they had no value. The block now only renders a contact row when there is actual content."
+    ]
+  },
+  {
+    "version": "2.1.5 - 10 September 2026",
+    "type": "update",
+    "list": [
+      "Fix - Downloaded vCard files started with a byte-order mark, which made strict address books refuse to import them — iOS Contacts and Windows Contacts among them. The mark is gone and the character encoding is declared on the download itself.",
+      "Fix - The QR code Size control had no effect on several card designs, where a built-in size overrode the chosen value. Per-design sizes now act as an upper limit, so the control works on every card.",
+      "Fix - Contact rows used different markup in the editor preview than on the published page, so spacing and alignment drifted between the two. Both now render the same structure.",
+      "Fix - Admin styles and scripts could be served from a stale browser cache after an update, because the asset version had stopped tracking the plugin version.",
+      "Fix - The website exported to the vCard is now a complete URL. A value typed without \"https://\" was written to the file verbatim, which some address books stored as an unusable link."
+    ]
+  },
+  {
+    "version": "2.1.4 - 30 August 2026",
+    "type": "update",
+    "list": [
+      "New - Added QR code sharing (vCard, URL, custom link) generated on the server as SVG with zero client-side JavaScript overhead.",
+      "New - Added \"Reveal\" QR display mode with hover/tap/keyboard triggers, customizable corner icon placement, and readable background fallbacks.",
+      "New - Added \"Interactive Flip\" QR display mode with 3D card rotation, 9 placement presets, custom positioning, and accessibility respect for reduced motion.",
+      "New - Added optional label, caption, and center mark (initials or logo) for QR codes, with automatic error correction adjustments.",
+      "New - Added dedicated contact fields for WhatsApp, Telegram, Skype, IMO, and WeChat.",
+      "New - Added clickable contact actions (`tel:`, `mailto:`, map links, direct messaging app launches, and copy-to-clipboard for IMO/WeChat).",
+      "New - Added Schema.org JSON-LD structured data output (Person, Organization, LocalBusiness) with automatic detection and per-card toggles.",
+      "New - Added \"Minimal QR\" card layout optimized for clean, QR-first visual presentation.",
+      "Fix - Security: Restricted shortcode rendering to prevent unauthorized access to draft, private, password-protected, or non-card post types.",
+      "Fix - Security: Enforced protocol allow-lists on social links to prevent cross-site scripting (XSS) via `javascript:` URIs.",
+      "Fix - Security: Server-side enforcement added for premium themes to prevent client-side paywall bypasses.",
+      "Fix - Resolved RFC 2426 compliance issues in vCard exports (line folding, character escaping, structured fields, UTF-8 encoding).",
+      "Fix - Unified editor preview and frontend vCard generator to eliminate data mismatch issues.",
+      "Fix - Fixed an issue in industry blocks where setting panel text/link inputs wiped existing field values on open.",
+      "Tweak - Integrated QR sections directly into card design layouts, respecting local accent colors, corner radii, and responsive sidebars.",
+      "Tweak - Enhanced downloaded `.vcf` files to include profile photo references and messaging handles.",
+      "Tweak - Improved typography and layout wrapping for contact/QR text on narrow mobile viewports.",
+      "Tweak - Added visible focus rings and dedicated screen-reader labels for all interactive contact actions.",
+      "Tweak - Made the vCard download button label fully customizable."
+    ]
+  },
+  {
+    "version": "2.1.3 - 5 July 2026",
+    "type": "update",
+    "list": [
+      "Improvement: Added demo previews for 14 new industry-specific Business Card blocks",
+      "Improvement: Added new screenshots to the readme to showcase the latest features and block designs."
+    ]
+  },
+  {
+    "version": "2.1.2 - 29 June 2026",
+    "type": "update",
+    "list": [
+      "New: Add Short Code Support For All Child Blocks",
+      "Fix: enhance LicenseActivation with i18n, PHPDoc, and validation improvements"
+    ]
+  },
+  {
+    "version": "2.1.1 - 24 June 2026",
+    "type": "update",
+    "list": [
+      "Improvement: Global Bug Fix: Added strict max character constraints (50-255 characters) to all inputs across all 15 blocks to prevent layout-breaking text.",
+      "Improvement: UI Fix: Adjusted the rendering fallback logic for empty social items and empty SVGs to fix object rendering bugs.",
+      "Improvement: Layout Fix: Enabled safe flex wrapping and word breaks across core elements to preserve geometry under edge cases.",
+      "Improvement: Stability Fix: Updated text fields, constraints, and inputs directly on native controls."
+    ]
+  },
+  {
+    "version": "2.1.0 - 23 June 2026",
+    "type": "update",
+    "list": [
+      "New: Added 14 new industry-specific Pro Business Card blocks (Restaurant, Medical, Real Estate, Veterinarian, Architect, Barber, Automotive, Tutor, SaaS Founder, Contractor, Salon, Fitness, Photographer, Legal).",
+      "Improvement: Redesigned the Admin Dashboard with a modern Welcome page and a new Blocks manager to enable/disable specific cards.",
+      "Improvement: Grouped all plugin blocks under a dedicated \"Business Cards\" category in the block inserter."
+    ]
+  },
+  {
+    "version": "2.0.5 - 11 June 2026",
+    "type": "update",
+    "list": [
+      "New: Added High-Performance Animation System with viewport-aware triggering, 5 animation types, and granular controls.",
+      "New: Added Advanced Branding & Identity System with Overlap/Stack layouts, custom masking, hover effects, and Monochrome mode.",
+      "Improvement: Improved Responsive Architecture 2.0 with intelligent stacking, identity auto-scaling, and contact word-breaking.",
+      "Improvement: Enhanced Performance & Stability with compositor-thread optimization and CSS variable engine.",
+      "Fix: Fixed Help & Demos dashboard rendering blank by loading its assets on every entry URL and including the required wp-api-fetch dependency."
+    ]
+  },
+  {
+    "version": "2.0.4 - 2 June 2026",
+    "type": "update",
+    "list": [
+      "Improvement: update vCard"
+    ]
+  },
+  {
+    "version": "2.0.3 - 23 February 2026",
+    "type": "update",
+    "list": [
+      "Improvement: Update Admin Dashboard"
+    ]
+  },
+  {
+    "version": "2.0.2 - 10 February 2026",
+    "type": "update",
+    "list": [
+      "Fix: fix header margin issue"
+    ]
+  },
+  {
+    "version": "2.0.1 - 30 December 2025",
+    "type": "update",
+    "list": [
+      "Fix: Bug fix: corrected broken links."
+    ]
+  },
+  {
+    "version": "2.0.0 - 17 December 2025",
+    "type": "update",
+    "list": [
+      "New: Added six new themes for improved design and customization."
+    ]
+  },
+  {
+    "version": "1.0.6 - 14 December 2025",
+    "type": "update",
+    "list": [
+      "Improvement: Improve security"
+    ]
+  },
+  {
+    "version": "1.0.5 - 12 February 2025",
+    "type": "update",
+    "list": [
+      "Improvement: Reduce assets load"
+    ]
+  },
+  {
+    "version": "1.0.4 - 10 April 2023",
+    "type": "update",
+    "list": [
+      "New: Add translate feature"
+    ]
+  },
+  {
+    "version": "1.0.3 - 17 July 2022",
+    "type": "update",
+    "list": [
+      "Fix: Fix Width"
+    ]
+  },
+  {
+    "version": "1.0.2 - 10 May 2022",
+    "type": "update",
+    "list": [
+      "Fix: Fix HTML Render"
+    ]
+  },
+  {
+    "version": "1.0.1 - 17 April 2022",
+    "type": "update",
+    "list": [
+      "Fix: Fix CSS issue"
+    ]
+  },
+  {
+    "version": "1.0.0 - 12 April 2022",
+    "type": "update",
+    "list": [
+      "Improvement: Initial Release."
+    ]
+  }
+]
