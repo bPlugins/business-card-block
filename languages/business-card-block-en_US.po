@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-09T08:41:22+00:00\n"
+"POT-Creation-Date: 2026-12-09T09:22:54+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: business-card-block\n"
@@ -172,13 +172,13 @@ msgstr ""
 
 #: includes/rootPlugin/Elementor.php:50
 #: includes/rootPlugin/Init.php:34
-#: includes/rootPlugin/Init.php:109
+#: includes/rootPlugin/Init.php:114
 msgid "Business Cards"
 msgstr ""
 
 #: includes/rootPlugin/elementor/CardWidget.php:29
 #: includes/rootPlugin/elementor/CardWidget.php:91
-#: includes/rootPlugin/Init.php:110
+#: includes/rootPlugin/Init.php:115
 #: build/admin-dashboard.js:1
 msgid "Business Card"
 msgstr ""
@@ -386,31 +386,35 @@ msgstr ""
 msgid "Card #%d"
 msgstr ""
 
-#: includes/rootPlugin/Init.php:111
-msgid "Add New"
-msgstr ""
-
-#: includes/rootPlugin/Init.php:112
-msgid "Add New Business Card"
-msgstr ""
-
-#: includes/rootPlugin/Init.php:113
-msgid "Edit Business Card"
-msgstr ""
-
-#: includes/rootPlugin/Init.php:114
-msgid "New Business Card"
-msgstr ""
-
-#: includes/rootPlugin/Init.php:115
-msgid "View Business Card"
+#: includes/rootPlugin/Enqueue.php:50
+msgid "Business Card Block is missing its compiled files (the build folder), so the block and its screens cannot load. Install the plugin from its release zip, or run npm install and npm run build in its folder."
 msgstr ""
 
 #: includes/rootPlugin/Init.php:116
-msgid "Search Business Cards"
+msgid "Add New"
 msgstr ""
 
 #: includes/rootPlugin/Init.php:117
+msgid "Add New Business Card"
+msgstr ""
+
+#: includes/rootPlugin/Init.php:118
+msgid "Edit Business Card"
+msgstr ""
+
+#: includes/rootPlugin/Init.php:119
+msgid "New Business Card"
+msgstr ""
+
+#: includes/rootPlugin/Init.php:120
+msgid "View Business Card"
+msgstr ""
+
+#: includes/rootPlugin/Init.php:121
+msgid "Search Business Cards"
+msgstr ""
+
+#: includes/rootPlugin/Init.php:122
 msgid "Sorry, we couldn't find the Business Card you are looking for."
 msgstr ""
 

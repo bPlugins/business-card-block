@@ -12,6 +12,43 @@ class Enqueue {
         add_action('enqueue_block_editor_assets', [$this, 'enqueueBlockEditorAssets']);
         add_action( 'admin_enqueue_scripts', [$this, 'adminEnqueueScripts']);
         add_filter( 'block_editor_settings_all', [$this, 'injectEditorIframeStyles'], 10, 2 );
+        add_action( 'admin_notices', [$this, 'missingBuildNotice'] );
+    }
+
+    /**
+     * The dependencies and version webpack recorded for a built script, or
+     * null when build/ is missing: a copy of the source that was never built,
+     * such as GitHub's "Source code" download. The script is then skipped and
+     * missingBuildNotice() says what to do, instead of a fatal error.
+     *
+     * @param string $name Script name under build/, without .js.
+     * @return array|null
+     */
+    public static function asset( $name ) {
+        $file = BCB_DIR_PATH . 'build/' . $name . '.asset.php';
+
+        return file_exists( $file ) ? include $file : null;
+    }
+
+    /**
+     * Says so when the compiled files are missing, on the Plugins screen and
+     * the plugin's own screens, to people who can install plugins.
+     */
+    function missingBuildNotice() {
+        if ( file_exists( BCB_DIR_PATH . 'build/blocks/card/block.json' ) || ! current_user_can( 'install_plugins' ) ) {
+            return;
+        }
+
+        $screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+
+        if ( ! $screen || ( 'plugins' !== $screen->base && 'bcb' !== $screen->post_type && false === strpos( (string) $screen->id, 'bcb-dashboard' ) ) ) {
+            return;
+        }
+
+        printf(
+            '<div class="notice notice-error"><p>%s</p></div>',
+            esc_html__( 'Business Card Block is missing its compiled files (the build folder), so the block and its screens cannot load. Install the plugin from its release zip, or run npm install and npm run build in its folder.', 'business-card-block' )
+        );
     }
 
     /**
@@ -61,8 +98,8 @@ class Enqueue {
 
 	    // Template chooser: only on the Business Card CPT editor (post-new.php / post.php).
 	    $screen = function_exists('get_current_screen') ? get_current_screen() : null;
-	    if ($screen && 'bcb' === $screen->post_type) {
-	        $asset = require BCB_DIR_PATH . 'build/admin-block-chooser.asset.php';
+	    $asset = ( $screen && 'bcb' === $screen->post_type ) ? self::asset( 'admin-block-chooser' ) : null;
+	    if ($asset) {
 	        wp_enqueue_script(
 	            'bcb-block-chooser',
 	            BCB_DIR_URL . 'build/admin-block-chooser.js',
@@ -100,12 +137,13 @@ class Enqueue {
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only screen check, no state change.
         $page = isset($_GET['page']) ? sanitize_text_field(wp_unslash($_GET['page'])) : '';
 
-        if ('bcb-dashboard' === $page) {
+        // Read dependencies/version from the build manifest so externals like wp-api-fetch are
+        // always loaded (the old hardcoded list omitted it, which could break the bundle at runtime).
+        $asset = 'bcb-dashboard' === $page ? self::asset( 'admin-dashboard' ) : null;
+
+        if ($asset) {
             wp_enqueue_style('bcb-admin-style', BCB_DIR_URL . 'build/admin-dashboard.css', false, BCB_PLUGIN_VERSION);
 
-            // Read dependencies/version from the build manifest so externals like wp-api-fetch are
-            // always loaded (the old hardcoded list omitted it, which could break the bundle at runtime).
-            $asset = require BCB_DIR_PATH . 'build/admin-dashboard.asset.php';
             wp_enqueue_script(
                 'bcb-admin-script',
                 BCB_DIR_URL . 'build/admin-dashboard.js',

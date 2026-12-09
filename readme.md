@@ -24,6 +24,7 @@
 
 ### Bug Fixes
 - The plugin no longer fails to load on PHP 7.2 because of a trailing comma in the admin menu code.
+- A copy of the plugin without its compiled files, such as GitHub's source download, now shows a notice saying how to get the built plugin instead of stopping with a critical error on its screens.
 - Removed a debugging line that wrote the current admin screen to the error log on every admin page.
 
 ### Tweaks

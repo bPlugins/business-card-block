@@ -18,6 +18,7 @@
       "Tweak - The readme lists every outside service the plugin can contact and the third-party libraries it ships, and links to the plugin's public source code with build steps.",
       "Tweak - The plugin header now states the WordPress and PHP versions it needs (6.5 and 7.4), so WordPress will not activate it on an older PHP.",
       "Fix - The plugin no longer fails to load on PHP 7.2 because of a trailing comma in the admin menu code.",
+      "Fix - A copy of the plugin without its compiled files, such as GitHub's source download, now shows a notice saying how to get the built plugin instead of stopping with a critical error on its screens.",
       "Fix - Removed a debugging line that wrote the current admin screen to the error log on every admin page.",
       "Removed - The Black Friday banner, sale page and plugin-row link."
     ]

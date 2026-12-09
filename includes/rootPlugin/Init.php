@@ -74,8 +74,13 @@ class Init {
 	}
 	// The block is named business/card (build/blocks/card/block.json). Saved
 	// posts refer to blocks by name, so it is kept for existing cards.
-	self::set_script_translations( register_block_type( BCB_DIR_PATH . '/build/blocks/card' ) );
-	$this->registeredBlocks[] = 'business/card';
+	// Without build/ (a source copy that was never built) there is nothing to
+	// register: WordPress would take the missing folder's path for a block name.
+	// Enqueue::missingBuildNotice() says what to do.
+	if ( file_exists( BCB_DIR_PATH . 'build/blocks/card/block.json' ) ) {
+		self::set_script_translations( register_block_type( BCB_DIR_PATH . '/build/blocks/card' ) );
+		$this->registeredBlocks[] = 'business/card';
+	}
 	/**
 	 * Lets Business Card Block Pro, a separate plugin, register its own card
 	 * blocks. Each entry it returns is a block name it registered; with nothing
