@@ -1,7 +1,9 @@
 import './post.scss';
 
 // Copy the "[bcb id=…]" shortcode from the Business Cards list-table column.
-// Kept dependency-free (no wp.i18n) so it never throws on the list screen.
+// Kept dependency-free (no wp.i18n) so it never throws on the list screen: both
+// tooltip texts come translated from PHP (the tooltip's text and its
+// data-copied attribute, includes/rootPlugin/CustomColumn.php).
 window.copyBPlAdminShortcode = ( id ) => {
 	const wrap = document.getElementById( 'bPlAdminShortcode-' + id );
 	if ( ! wrap ) {
@@ -16,10 +18,13 @@ window.copyBPlAdminShortcode = ( id ) => {
 		if ( ! tooltip ) {
 			return;
 		}
-		tooltip.innerHTML = 'Copied Successfully!';
+		if ( ! tooltip.dataset.copy ) {
+			tooltip.dataset.copy = tooltip.textContent;
+		}
+		tooltip.textContent = tooltip.dataset.copied || tooltip.dataset.copy;
 		tooltip.classList.add( 'copied' );
 		setTimeout( () => {
-			tooltip.innerHTML = 'Copy To Clipboard';
+			tooltip.textContent = tooltip.dataset.copy;
 			tooltip.classList.remove( 'copied' );
 		}, 1500 );
 	};

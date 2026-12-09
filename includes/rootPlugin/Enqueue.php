@@ -38,7 +38,7 @@ class Enqueue {
 
     
 	function enqueueBlockAssets(){
-		wp_register_style( 'fontAwesome', BCB_DIR_URL . 'public/css/font-awesome.min.css', [], '6.4.2' );
+		wp_register_style( 'bcb-font-awesome', BCB_DIR_URL . 'public/css/font-awesome.min.css', [], '6.4.2' );
 	}
 	
 	

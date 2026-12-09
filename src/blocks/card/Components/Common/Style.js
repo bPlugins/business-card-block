@@ -15,6 +15,10 @@ import {
 import { prefix } from "../../../../utils/data";
 import { qrStyleCSS } from "../../../../utils/qrStyle";
 import { qrModeCSS } from "../../../../utils/qrModeStyle";
+import { applyGoogleFonts } from "../../../../utils/googleFonts";
+
+// Before any card CSS is built, in the editor and on the front end.
+applyGoogleFonts();
 
 const tools = { getBackgroundCSS, getBorderCSS, getShadowCSS, getSpaceCSS, getTypoCSS };
 

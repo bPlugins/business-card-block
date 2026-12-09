@@ -44,6 +44,8 @@ class Shortcode {
 	private $contact_atts = array( 'address', 'phone', 'email', 'website', 'whatsapp', 'telegram', 'imo', 'skype', 'wechat' );
 
 	function __construct() {
+		// [bcb] is short, but it is already pasted into posts and widgets, so
+		// it is kept for existing cards.
 		add_shortcode( 'bcb', array( $this, 'onAddShortcode' ) );
 	}
 

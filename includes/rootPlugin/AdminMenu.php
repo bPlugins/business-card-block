@@ -20,13 +20,14 @@ class AdminMenu {
 	public function handleDisabledBlocks() {
 		$nonce = isset( $_POST['_wpnonce'] ) ? sanitize_text_field( wp_unslash( $_POST['_wpnonce'] ) ) : null;
 		if ( ! wp_verify_nonce( $nonce, 'bcb_disabled_blocks' ) || ! current_user_can( 'manage_options' ) ) {
-			wp_send_json_error( 'Invalid Request' );
+			wp_send_json_error( __( 'Invalid request.', 'business-card-block' ) );
 		}
 
 		$data = isset( $_POST['data'] ) ? json_decode( sanitize_text_field( wp_unslash( $_POST['data'] ) ), true ) : null;
 
 		if ( is_array( $data ) ) {
 			$data = array_values( array_map( 'sanitize_text_field', $data ) );
+			// Saved by earlier versions under this name, so it is kept.
 			update_option( 'bcbDisabledBlocks', $data );
 			wp_send_json_success( $data );
 		}

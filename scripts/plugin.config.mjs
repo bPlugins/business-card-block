@@ -33,17 +33,19 @@ export default {
       "includes/plugin.php",
       "build/blocks/card/index.js",
       "build/blocks/card/view.js",
-      "vendor/freemius-lite/start.php",
-      // The Lite SDK draws its opt-in screen from this.
-      "vendor/freemius-lite/build/opt-in-form.js",
       // The dashboard logo, shipped so the screen loads nothing remotely.
       "public/images/icon-128x128.png",
     ],
-    requiredFree: [],
+    // Removes the plugin's settings and caches when it is deleted. The Pro
+    // build does not need one: Freemius runs uninstall itself.
+    requiredFree: ["uninstall.php"],
     requiredPro: [
     ],
     // Must never be in the WordPress.org zip.
     forbiddenFree: [
+    ],
+    // Must never be in the text of any file in the WordPress.org zip.
+    forbiddenFreeContent: [
     ],
   },
 };

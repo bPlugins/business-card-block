@@ -14,8 +14,8 @@ class CustomColumn {
 
 	function manageBCBPostsColumns($defaults){
 		unset($defaults['date']);
-		$defaults['shortcode'] = 'ShortCode';
-		$defaults['date'] = 'Date';
+		$defaults['shortcode'] = __( 'Shortcode', 'business-card-block' );
+		$defaults['date'] = __( 'Date', 'business-card-block' );
 		return $defaults;
 	}
 
@@ -23,7 +23,7 @@ class CustomColumn {
 		if ($column_name == 'shortcode') {
 			echo '<div class="bPlAdminShortcode" id="bPlAdminShortcode-' . esc_attr($post_ID) . '">
 				<input value="[bcb id=\"' . esc_attr($post_ID) . '\"]" onclick="copyBPlAdminShortcode(\'' . esc_attr($post_ID) . '\')">
-				<span class="tooltip">' . esc_html__('Copy To Clipboard', 'business-card-block') . '</span>
+				<span class="tooltip" data-copied="' . esc_attr__('Copied!', 'business-card-block') . '">' . esc_html__('Copy To Clipboard', 'business-card-block') . '</span>
 			</div>';
 		}
 	}

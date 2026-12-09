@@ -72,6 +72,8 @@ class Init {
 	if ( ! is_array( $disabled ) ) {
 		$disabled = [];
 	}
+	// The block is named business/card (build/blocks/card/block.json). Saved
+	// posts refer to blocks by name, so it is kept for existing cards.
 	self::set_script_translations( register_block_type( BCB_DIR_PATH . '/build/blocks/card' ) );
 	$this->registeredBlocks[] = 'business/card';
 	/**
@@ -100,6 +102,8 @@ class Init {
 			<path d='M287.289,344h-74.31c-5.89,0-10.667,4.775-10.667,10.667s4.777,10.667,10.667,10.667h74.31 c5.89,0,10.667-4.775,10.667-10.667S293.179,344,287.289,344z' />
 		</svg>";
 
+		// "bcb" is short, but every card ever saved is stored under it, so it
+		// is kept for existing cards.
 		register_post_type('bcb', [
 			'labels' => [
 				'name'          => __('Business Cards', 'business-card-block'),

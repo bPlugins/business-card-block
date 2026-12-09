@@ -20,7 +20,16 @@
  *
  * But WP-CLI's JavaScript parser cannot read every bundle - a minified
  * dependency can use syntax it rejects - and when it fails it skips the file
- * and still exits 0. So after the scan, any built script that holds this
+ * and still exits 0. So the JavaScript strings come from the build itself:
+ * babel-plugin-makepot (babel.config.js) writes languages/<domain>-js.pot from
+ * the sources it transpiles, bpl-tools' included, and
+ * scripts/webpack/bundle-sources.cjs records which sources each built script
+ * holds (languages/<domain>-js-bundles.json). Each string is then filed under
+ * every built script of this tree that contains it; strings of scripts the
+ * tree does not ship (Pro's, in the WordPress.org tree) are left out. Build
+ * cold first (npm run clean:cache), or makepot sees only what babel re-ran.
+ *
+ * Without those two files (an older build), any built script that holds this
  * plugin's text domain yet has no string in the POT is reported, and if the
  * config names its sources, its strings are taken from them and pointed at the
  * built file.
@@ -88,13 +97,13 @@ const parsePot = (text) => {
   return { header, entries };
 };
 
-/** Replace every "#: path:line" reference of an entry with one target. */
-const retarget = (block, target) =>
+/** Replace every "#: path:line" reference of an entry with the given target(s). */
+const retarget = (block, targets) =>
   block
     .split("\n")
     .filter((l) => !l.startsWith("#: "))
     .join("\n")
-    .replace(/^(msgctxt|msgid)\s/m, `#: ${target}:1\n$1 `);
+    .replace(/^(msgctxt|msgid)\s/m, [].concat(targets).map((t) => `#: ${t}:1`).join("\n") + "\n$1 ");
 
 const builtScripts = (dir = join(ROOT, "build"), acc = []) => {
   if (!existsSync(dir)) return acc;
@@ -117,11 +126,51 @@ for (const block of main.entries.values()) {
   for (const [, file] of block.matchAll(/^#: (\S+?):\d+/gm)) referenced.add(file);
 }
 
-// Built scripts that use the text domain but gave the scan nothing.
-const domainRe = new RegExp(`["']${DOMAIN.replace(/[-]/g, "\\-")}["']`);
-const unread = builtScripts().filter((rel) => !referenced.has(rel) && domainRe.test(readFileSync(join(ROOT, rel), "utf8")));
-const sourcesOf = Object.fromEntries((config.i18n?.unparseable || []).map(({ built, sources }) => [built, sources]));
+// The build's own record of the JavaScript strings, when it made one: from
+// this tree, or - for the WordPress.org tree, whose build/ is copied from this
+// one - from the source it was made from.
+const fromBuild = (name) => [join(ROOT, "languages", name), join(HERE, "languages", name)].find((f) => existsSync(f));
+const jsPot = fromBuild(`${DOMAIN}-js.pot`);
+const bundlesJson = fromBuild(`${DOMAIN}-js-bundles.json`);
 let recovered = 0;
+
+if (jsPot && bundlesJson) {
+  const shipped = new Set(builtScripts());
+  const scriptsOf = new Map();
+
+  for (const [built, sources] of Object.entries(JSON.parse(readFileSync(bundlesJson, "utf8")))) {
+    if (!shipped.has(built)) continue;
+    for (const source of sources) scriptsOf.set(source, [...(scriptsOf.get(source) || []), built]);
+  }
+
+  for (const [key, block] of parsePot(readFileSync(jsPot, "utf8")).entries) {
+    const sources = [...block.matchAll(/^#: (.+)$/gm)]
+      .flatMap(([, line]) => line.trim().split(/\s+/))
+      .map((ref) => ref.replace(/\\/g, "/").replace(/:\d+$/, ""));
+    const scripts = [...new Set(sources.flatMap((s) => scriptsOf.get(s) || []))];
+
+    if (!scripts.length) continue;
+
+    const existing = main.entries.get(key);
+    const have = new Set([...(existing || "").matchAll(/^#: (\S+?):\d+/gm)].map((m) => m[1]));
+    const add = scripts.filter((s) => !have.has(s));
+
+    if (existing) {
+      if (add.length) main.entries.set(key, existing.replace(/^(msgctxt|msgid)\s/m, add.map((s) => `#: ${s}:1`).join("\n") + "\n$1 "));
+    } else {
+      main.entries.set(key, retarget(block, scripts));
+      recovered++;
+    }
+  }
+
+  console.log(`i18n: JavaScript strings filed by script from ${relative(ROOT, jsPot).split(sep).join("/")}`);
+}
+
+// Without the build's record: built scripts that use the text domain but gave
+// the scan nothing.
+const domainRe = new RegExp(`["']${DOMAIN.replace(/[-]/g, "\\-")}["']`);
+const unread = jsPot && bundlesJson ? [] : builtScripts().filter((rel) => !referenced.has(rel) && domainRe.test(readFileSync(join(ROOT, rel), "utf8")));
+const sourcesOf = Object.fromEntries((config.i18n?.unparseable || []).map(({ built, sources }) => [built, sources]));
 
 for (const built of unread) {
   const sources = (sourcesOf[built] || []).filter((s) => existsSync(join(ROOT, s)));
@@ -155,9 +204,11 @@ writeFileSync(POT, [main.header, ...main.entries.values()].join("\n\n") + "\n");
 writeFileSync(join(LANG, `${DOMAIN}-en_US.po`), readFileSync(POT));
 
 // JSON files are named after script paths, so a renamed or removed script
-// leaves one behind that nothing loads. Start from none.
+// leaves one behind that nothing loads. Start from none - but keep the build's
+// record of which sources each script holds, which is not a translation and
+// which the WordPress.org tree's run still needs.
 for (const name of readdirSync(LANG)) {
-  if (name.startsWith(`${DOMAIN}-`) && name.endsWith(".json")) rmSync(join(LANG, name));
+  if (name.startsWith(`${DOMAIN}-`) && name.endsWith(".json") && name !== `${DOMAIN}-js-bundles.json`) rmSync(join(LANG, name));
 }
 
 wp(["i18n", "make-json", "languages/", "--no-purge"]);

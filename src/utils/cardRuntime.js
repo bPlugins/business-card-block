@@ -12,6 +12,8 @@ import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { __ } from "@wordpress/i18n";
 import apiFetch from "@wordpress/api-fetch";
 
+import { sanitizeSVG } from "../../../bpl-tools/utils/common";
+
 const CardRuntimeContext = createContext(null);
 
 export const CardRuntimeProvider = CardRuntimeContext.Provider;
@@ -111,7 +113,7 @@ const copyText = async (text) => {
  */
 const ContactIcon = ({ icon }) => {
   if (icon?.svg) {
-    return <span className="icon" aria-hidden="true" dangerouslySetInnerHTML={{ __html: icon.svg }} />;
+    return <span className="icon" aria-hidden="true" dangerouslySetInnerHTML={{ __html: sanitizeSVG(icon.svg) }} />;
   }
 
   if (icon?.class) {
@@ -290,7 +292,7 @@ const QrPanel = ({ attributes = {}, variant = "panel" }) => {
       {label ? <p className="bcb-qr-label">{label}</p> : null}
 
       <div className="bcb-qr-plate">
-        <div className="bcb-qr-image" dangerouslySetInnerHTML={{ __html: qr.svg }} />
+        <div className="bcb-qr-image" dangerouslySetInnerHTML={{ __html: sanitizeSVG(qr.svg) }} />
 
         {"logo" === mark && (
           <span className="bcb-qr-badge bcb-qr-badge--logo">

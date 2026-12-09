@@ -65,8 +65,11 @@ const SKIP_FILES = new Set([
   ...(rules.skipFiles || []),
 ]);
 
-/** Dropped wherever they sit. */
-const SKIP_ANY = [/\.map$/, /\.DS_Store$/, /^Thumbs\.db$/, /\.zip$/];
+/**
+ * Dropped wherever they sit. <domain>-js.pot and <domain>-js-bundles.json are
+ * what the build records for scripts/i18n.mjs, not translations.
+ */
+const SKIP_ANY = [/\.map$/, /\.DS_Store$/, /^Thumbs\.db$/, /\.zip$/, /-js\.pot$/, /-js-bundles\.json$/];
 
 const collect = (dir, acc = []) => {
   for (const name of readdirSync(dir)) {
@@ -107,6 +110,29 @@ if (FREE) {
   if (leaked.length) {
     console.error("\nRefusing to build the WordPress.org zip - Pro files are present:");
     leaked.forEach((f) => console.error("  " + f));
+    process.exit(1);
+  }
+
+  // No file in the WordPress.org zip - build/ and vendor/ included - may carry
+  // Freemius's WordPress.org gatekeeper key, which marks premium code, or any
+  // text plugin.config.mjs forbids. The key's name is put together here so that
+  // this script, which the public free repository also carries, does not
+  // contain it.
+  const banned = [
+    [new RegExp(["wp", "org", "gatekeeper"].join("_")), "the Freemius gatekeeper key"],
+    ...(rules.forbiddenFreeContent || []),
+  ];
+  const found = [];
+
+  files.forEach((f) => {
+    const text = readFileSync(join(ROOT, f)).toString("latin1");
+
+    banned.forEach(([re, what]) => re.test(text) && found.push(`${f}: ${what}`));
+  });
+
+  if (found.length) {
+    console.error("\nRefusing to build the WordPress.org zip - these files carry what it must not:");
+    found.forEach((f) => console.error("  " + f));
     process.exit(1);
   }
 }

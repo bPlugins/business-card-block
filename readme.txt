@@ -1,9 +1,9 @@
 === Business Card Block ===
-Contributors: bplugins, abuhayat, asadsuzan, freemius
+Contributors: bplugins, abuhayat, asadsuzan
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: business card, vcard, qr code, contact card, gutenberg block
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 Stable tag: 2.2.0
 Requires PHP: 7.4
 License: GPLv3 or later
@@ -201,50 +201,70 @@ Post your question on the [support forum](https://wordpress.org/support/plugin/b
 
 == External services ==
 
-Business Card Block works on your own server: the QR code and the vCard file are made by the plugin itself, and the card's icon font ships with it. It connects to the services below, and only in the situations described.
+Business Card Block works on your own server: the QR code and the vCard file are made by the plugin itself, and the card's icon font ships with it. It can connect to the services below. Each one is contacted only after the action described for it, and none of them is contacted when the plugin is simply installed and active.
 
-= Google Fonts (only if you choose a Google font) =
+= Demo site (bblockswp.com) =
+Shows example cards. **Business Cards → Help & Demos → Demos** lists them, and each one opens on bblockswp.com, run by bPlugins, in a new browser tab. The screen itself loads nothing from there.
 
-A card loads a font from Google Fonts (fonts.googleapis.com and fonts.gstatic.com) only if one of its Typography settings (Business Card Block Pro) names a Google font. The request is made by the browser of whoever views the card, in the editor or on your site, and carries that browser's IP address and details. Choosing no font, or a font already on the computer, means no request.
+* **When:** Only when you click a demo.
+* **Data sent:** Your browser opens the page, so the site receives your IP address and browser details. Nothing from your site is sent.
+* **Terms of service:** https://bplugins.com/terms-of-service/
+* **Privacy policy:** https://bplugins.com/privacy-policy/
 
-Google Fonts: [privacy FAQ](https://developers.google.com/fonts/faq/privacy), [Google privacy policy](https://policies.google.com/privacy), [Google terms of service](https://policies.google.com/terms).
+= bPlugins product API (api.bplugins.com) =
+Loads the current plans and prices of Business Card Block Pro for the **Pricing** and **Feature Comparison** tabs of **Business Cards → Help & Demos**.
 
-= bPlugins and Freemius: opt-in usage data =
+* **When:** Only when an administrator opens one of those tabs and chooses to load it. Each tab stays empty, with a button, until then. The choice is remembered in that browser only, and each tab has a link to stop loading it again.
+* **Data sent:** The product ID. Your browser makes the request, so the server also receives your IP address and your site's address as the origin.
+* **Terms of service:** https://bplugins.com/terms-of-service/
+* **Privacy policy:** https://bplugins.com/privacy-policy/
 
-After activation the plugin asks whether you want to share some information with bPlugins. Nothing is sent unless you choose **Allow & Continue**. If you do, your name and email address, the site's name and URLs, and the WordPress, PHP and plugin versions are sent to bPlugins (api.bplugins.com) and Freemius (wp.freemius.com), and afterwards the plugin reports when it is activated or deactivated. You can opt out again from the **Opt Out** link on the Plugins screen.
+= Freemius checkout (checkout.freemius.com) =
+Processes the purchase when you buy Business Card Block Pro. The buy buttons on the **Pricing** and **Feature Comparison** tabs open the checkout in a new browser tab. The plugin loads no Freemius script for this.
 
-bPlugins: [privacy policy](https://bplugins.com/privacy-policy/), [terms of service](https://bplugins.com/terms-of-service/). Freemius: [privacy policy](https://freemius.com/privacy/), [terms](https://freemius.com/terms/).
+* **When:** Only when you click a buy button.
+* **Data sent:** The plan, number of sites and billing cycle you chose, and what you type into the checkout, which goes directly to Freemius. Freemius also receives your IP address and browser details.
+* **Terms of service:** https://freemius.com/terms/
+* **Privacy policy:** https://freemius.com/privacy/
 
-= Help & Demos screen (administrators only, only when you ask) =
+= WordPress.org plugin directory (api.wordpress.org) =
+Lists other bPlugins plugins, with their icons, on the **Our Plugins** tab of **Business Cards → Help & Demos**.
 
-Opening **Business Cards → Help & Demos** contacts no other site: its images ship with the plugin.
+* **When:** Only when an administrator opens that tab and chooses to load it, as above.
+* **Data sent:** A search for plugins by the author bplugins. Your browser makes the request, so WordPress.org also receives your IP address and browser details.
+* **Terms of service:** https://wordpress.org/about/domains/
+* **Privacy policy:** https://wordpress.org/about/privacy/
 
-- **Demos** lists example cards. Each one opens on bblockswp.com (run by bPlugins) in a new browser tab when you click it; the screen itself loads nothing from there.
-- **Welcome** has a short walkthrough video. It loads from YouTube (youtube.com) only when you press play, in a window on that screen. YouTube: [privacy policy](https://policies.google.com/privacy), [terms of service](https://www.youtube.com/t/terms).
+= Google Fonts (fonts.googleapis.com and fonts.gstatic.com), Business Card Block Pro only =
+This plugin never loads Google Fonts. The Typography settings, where a Google font can be chosen, come with Business Card Block Pro, a separate download, which loads the chosen font from Google.
 
-Three of its tabs show content from elsewhere, and each one stays empty, with a button, until you choose to load it:
-
-- **Pricing** and **Feature Comparison** fetch the current Pro plans and prices from bPlugins (api.bplugins.com). Choosing to buy opens Freemius Checkout (checkout.freemius.com).
-- **Our Plugins** fetches the list of bPlugins plugins, with their icons, from the WordPress.org plugin directory (api.wordpress.org).
-
-Your choice is remembered in your own browser only, and each tab has a link to stop loading it again. These requests come from your browser and carry its IP address and details, like any web request; no data from your site is sent.
-
-WordPress.org: [privacy policy](https://wordpress.org/about/privacy/). bPlugins: [privacy policy](https://bplugins.com/privacy-policy/), [terms of service](https://bplugins.com/terms-of-service/). Freemius: [privacy policy](https://freemius.com/privacy/), [terms](https://freemius.com/terms/).
+* **When:** Only while Business Card Block Pro is active, when a page that shows a card with a Google font chosen in its Typography settings is opened, in the editor and on your site.
+* **Data sent:** The browser of the person viewing the page requests the font from Google, which receives the font name, their IP address and their browser details.
+* **Terms of service:** https://developers.google.com/fonts/terms
+* **Privacy policy:** https://policies.google.com/privacy
 
 == Source code ==
 
 The JavaScript and CSS in `build/` are compiled. Their human-readable source is public, along with everything needed to build it:
 
-- **This plugin:** [github.com/bPlugins/business-card-block](https://github.com/bPlugins/business-card-block) - `src/blocks/card/` holds the source of the Business Card block, `src/admin/` the Help & Demos and Business Cards screens, and `src/utils/` the code they share.
-- **Shared bPlugins components** compiled into those files: [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools).
-- **The opt-in screen** in `vendor/freemius-lite/build/`: [github.com/bPlugins/freemius-lite](https://github.com/bPlugins/freemius-lite).
+* **This plugin, this version:** [github.com/bPlugins/business-card-block, tag 2.2.0](https://github.com/bPlugins/business-card-block/tree/2.2.0) - `src/blocks/card/` holds the source of the Business Card block, `src/admin/` the Help & Demos and Business Cards screens, and `src/utils/` the code they share.
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.1.0](https://github.com/bPlugins/bpl-tools/tree/v2.1.0)
 
 To build it yourself, with Node.js 18 or later:
 
-1. Clone [business-card-block](https://github.com/bPlugins/business-card-block) and [bpl-tools](https://github.com/bPlugins/bpl-tools) into the same folder, so they sit side by side (for example both in `wp-content/plugins/`).
+1. Clone [business-card-block](https://github.com/bPlugins/business-card-block) and [bpl-tools](https://github.com/bPlugins/bpl-tools) into the same folder, so they sit side by side (for example both in `wp-content/plugins/`). Check each out at the version named above: `git -C business-card-block checkout 2.2.0` and `git -C bpl-tools checkout v<version>`.
 2. In the `business-card-block` folder run `npm install`, then `npm run build`. `npm start` rebuilds as you edit.
 
 The compiled files land in `build/`, the same files this plugin ships.
+
+= Third-party libraries =
+
+The plugin ships these, each under a licence compatible with the GPL:
+
+- **Font Awesome Free 6.4.2** - the card's icon font (`public/css/font-awesome.min.css`, `public/webfonts/`). Icons CC BY 4.0, fonts SIL OFL 1.1, code MIT. [fontawesome.com/license/free](https://fontawesome.com/license/free)
+- **Font Awesome Free 6.5** - the Font Awesome set in the icon picker (`build/bpl-icons-fontawesome.js`), as SVG. Icons CC BY 4.0. [fontawesome.com/license/free](https://fontawesome.com/license/free)
+- **Bootstrap Icons 1.11** - all 2,050 icons, as the Bootstrap set in the icon picker (`build/bpl-icons-bootstrap.js`). MIT. [icons.getbootstrap.com](https://icons.getbootstrap.com/)
+- **Lucide** - a selection of 260 icons, as the Lucide set in the icon picker (`build/bpl-icons-lucid.js`). ISC. [lucide.dev/license](https://lucide.dev/license)
 
 == Other plugins by bPlugins ==
 
@@ -269,11 +289,16 @@ The compiled files land in `build/`, the same files this plugin ships.
 * Tweak - A card saved with a Pro design shows in the Default design when Business Card Block Pro is not active.
 * Tweak - The Help & Demos screen loads nothing from another site until you ask. Its logo now ships with the plugin, each demo opens on the demo site in a new tab, and the Pricing, Feature Comparison and Our Plugins tabs each wait for you to choose to load them.
 * Tweak - Messages about the Pro version now describe what it adds.
-* Tweak - The opt-in screen's code never switches off another plugin, loads its scripts only on the two screens that use them, opens the opt-in screen after activation without an in-page script, and no longer reports uninstalls.
-* Fix - Uninstalling the plugin after opting in no longer stops with a PHP error.
-* Tweak - The readme lists every outside service the plugin can contact, and links to the plugin's public source code with build steps.
+* Removed - The opt-in screen (Freemius Lite). The plugin no longer asks to share usage data after activation and sends none.
+* New - Deleting the plugin removes its cached QR codes, the Blocks screen setting and what earlier versions' opt-in screen stored. Your business cards are kept.
+* Tweak - The Font Awesome stylesheet is registered as bcb-font-awesome, so another plugin's copy of Font Awesome can no longer take its place.
+* Tweak - The Business Cards list, the Help & Demos screen and the shortcode's "Copied" message can now be translated.
+* Tweak - The text of the shared bPlugins components on the block and the Help & Demos screen can now be translated.
+* Tweak - A walkthrough video on the Help & Demos screen opens on YouTube in a new tab instead of playing inside the screen.
+* Tweak - Icons and the QR code are checked before they are drawn, so only safe SVG markup reaches the page.
+* Tweak - The card's script on your site's pages no longer loads the block editor, so a page with a card loads less and no longer asks WordPress for the current user on every view.
+* Tweak - The readme lists every outside service the plugin can contact and the third-party libraries it ships, and links to the plugin's public source code with build steps.
 * Tweak - The plugin header now states the WordPress and PHP versions it needs (6.5 and 7.4), so WordPress will not activate it on an older PHP.
-* Tweak - The opt-in notice script loads only while a notice is waiting to be shown, instead of on every admin page.
 * Fix - The plugin no longer fails to load on PHP 7.2 because of a trailing comma in the admin menu code.
 * Fix - Removed a debugging line that wrote the current admin screen to the error log on every admin page.
 * Removed - The Black Friday banner, sale page and plugin-row link.
@@ -282,7 +307,7 @@ The compiled files land in `build/`, the same files this plugin ships.
 * Fix - The plugin dashboard can now be translated. Every heading, tab, step and button on the Welcome, Getting Started and Blocks screens was hard-coded English and could not be translated into any language.
 * Fix - Block names on the dashboard Blocks screen are now translatable, while still matching the registered block they switch on and off.
 * Tweak - Demo titles, Pro feature descriptions and the pricing button now read from the translation files like the rest of the plugin.
-* Tweak - Updated the Freemius SDK to 2.13.5.
+* Tweak - Updated Freemius Lite, the opt-in screen.
 
 = 2.1.7 - 13 October 2026 =
 * New - Phone numbers can now be marked as Mobile, Work, Home or Fax, and the downloaded vCard labels them accordingly instead of exporting every number as a mobile.
@@ -293,7 +318,7 @@ The compiled files land in `build/`, the same files this plugin ships.
 * Tweak - Fixed the tooling that builds the translation template, which had been writing it under a name and text domain WordPress does not look for.
 * Tweak - The fourteen industry card blocks had been left on an older version number than the plugin itself; all blocks now report the release they ship in.
 * Tweak - Cut roughly 1 MB from every block's editor assets by no longer bundling a code editor the plugin does not use. The download is smaller and the block editor loads less on every page.
-* Tweak - Updated the Freemius SDK to 2.13.4.
+* Tweak - Updated Freemius Lite, the opt-in screen.
 
 = 2.1.6 - 14 September 2026 =
 * Fix - The company field in block settings was not being saved, defaulting to "Tech Crop" for all new cards. The default is removed and the field now respects user input.

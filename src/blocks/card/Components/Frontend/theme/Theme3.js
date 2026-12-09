@@ -1,5 +1,5 @@
 import { prefix } from "../../../../../utils/data";
-import { escapeHTML, sanitizeURL } from "../../../../../../../bpl-tools/utils/common";
+import { escapeHTML, sanitizeURL, sanitizeSVG } from "../../../../../../../bpl-tools/utils/common";
 import { CardQR, ContactRow } from "../../../../../utils/cardRuntime";
 import AvatarComponent from "../../Common/Image/AvatarComponent";
 import LogoComponent from "../../Common/Image/LogoComponent";
@@ -100,7 +100,7 @@ const Theme3 = ({ attributes }) => {
                     >
                       <span
                         className="icon"
-                        dangerouslySetInnerHTML={{ __html: icon }}
+                        dangerouslySetInnerHTML={{ __html: sanitizeSVG(icon) }}
                       />
                     </a>
                   </div>

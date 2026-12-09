@@ -10,17 +10,18 @@
 
 import { applyFilters } from "@wordpress/hooks";
 
-import BusinessCardEditor from "../../Backend/theme/BusinessCardEditor";
-import Theme3Editor from "../../Backend/theme/Theme3Editor";
 import BusinessCard from "../../Frontend/theme/BusinessCard";
 import Theme3 from "../../Frontend/theme/Theme3";
 import MinimalQr from "../../Frontend/theme/MinimalQr";
 
+// The published card of each design. Their editor variants are added by
+// Backend/theme/editorThemes.js, which only the editor loads, so the front-end
+// script carries no editing components and never loads the block editor.
 const THEME_COMPONENTS = {
-  default: { editor: BusinessCardEditor, view: BusinessCard },
-  theme1: { editor: BusinessCardEditor, view: BusinessCard },
-  theme2: { editor: BusinessCardEditor, view: BusinessCard },
-  theme3: { editor: Theme3Editor, view: Theme3 },
+  default: { editor: BusinessCard, view: BusinessCard },
+  theme1: { editor: BusinessCard, view: BusinessCard },
+  theme2: { editor: BusinessCard, view: BusinessCard },
+  theme3: { editor: Theme3, view: Theme3 },
   // QR-first layout. Editor and view share one component: it has no inline
   // editing surface of its own, so there is nothing for an editor variant
   // to add.

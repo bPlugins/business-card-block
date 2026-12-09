@@ -4,6 +4,7 @@ import AvatarComponent from "../../Common/Image/AvatarComponent";
 import LogoComponent from "../../Common/Image/LogoComponent";
 import { __ } from "@wordpress/i18n";
 import { CardQR, ContactRow } from "../../../../../utils/cardRuntime";
+import { sanitizeSVG } from "../../../../../../../bpl-tools/utils/common";
 const Theme3Editor = ({
   attributes,
   setSocialActiveIndex,
@@ -130,7 +131,7 @@ const Theme3Editor = ({
                   >
                     <span
                       className="icon"
-                      dangerouslySetInnerHTML={{ __html: icon }}
+                      dangerouslySetInnerHTML={{ __html: sanitizeSVG(icon) }}
                     />
                   </div>
                 );

@@ -124,7 +124,6 @@ export const dashboardInfo = (info) => {
     freemius: {
       product_id: "21894",
       plan_id: "36556",
-      public_key: "pk_36bb83dedb8aa937a82cf66399ff4",
     },
     // Generated from readme.txt by scripts/sync-changelog.mjs — do not hand-edit.
     // readme.txt is the canonical changelog; run `npm run changelog` after editing it.
@@ -286,8 +285,7 @@ export const proRoutes = (props) => {
     : [];
 };
 
-export const pricingInfo = ({ media } = {}) => ({
-  logo: media?.logo,
+export const pricingInfo = () => ({
   pluginId: 21894,
   planId: 36556,
 

@@ -17,15 +17,19 @@
 		"changelog:check": "node scripts/sync-changelog.mjs --check",
 		"test:php": "php tests/run.php",
 		"test:js": "node tests/js/qr-modes.cjs && node tests/js/i18n.cjs && node tests/js/bundle.cjs",
+		"clean:cache": "rm -rf node_modules/.cache/babel-loader languages/business-card-block-js.pot languages/business-card-block-js-bundles.json",
+		"bpl:check": "bash ../bpl-tools/bin/source-ref.sh check",
+		"bpl:stamp": "bash ../bpl-tools/bin/source-ref.sh stamp",
 		"i18n": "node scripts/i18n.mjs",
 		"zip": "node scripts/bundle.mjs",
-		"bundle": "npm run build && npm run i18n && npm run zip"
+		"bundle": "npm run bpl:check && npm run clean:cache && npm run build && npm run i18n && npm run bpl:stamp && npm run zip"
 	},
 	"dependencies": {
 		"immer": "^10.1.1",
 		"react-router-dom": "^7.8.0"
 	},
 	"devDependencies": {
+		"@wordpress/babel-plugin-makepot": "6.57.0",
 		"@wordpress/scripts": "^27.9.0",
 		"eslint-webpack-plugin": "^4.2.0"
 	}

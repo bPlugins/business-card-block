@@ -7,6 +7,8 @@ import Settings from "./Settings/Settings";
 import Style from "../Common/Style";
 import { prefix } from "../../../../utils/data";
 import Theme from "../Common/theme/theme";
+// The editor variant of each design (the front-end script does without).
+import "./theme/editorThemes";
 import { BLOCK_VERSION } from "../../../../utils/constants";
 import { withKnownTheme } from "../../../../utils/options";
 import {

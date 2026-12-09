@@ -84,7 +84,7 @@ ok( false !== strpos( $html, 'data-attributes=' ), 'data-attributes preserved fo
 ok( false === strpos( $html, 'data-bcbIsPremium=' ), 'no licence flag in the markup' );
 ok( false !== strpos( $html, '<script type="application/json" class="bcb-card-payload">' ), 'payload script present' );
 ok( false !== strpos( $html, 'id="bcbBusinessCard-1"' ), 'unique DOM id applied' );
-ok( in_array( 'fontAwesome', $GLOBALS['enqueued'], true ), 'icon font enqueued only because a row uses an icon class' );
+ok( in_array( 'bcb-font-awesome', $GLOBALS['enqueued'], true ), 'icon font enqueued only because a row uses an icon class' );
 
 preg_match( '#<script type="application/ld\+json">(.*?)</script>#s', $html, $m );
 $ld = json_decode( $m[1], true );

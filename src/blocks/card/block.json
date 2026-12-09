@@ -432,7 +432,7 @@
   "editorScript": "file:./index.js",
   "editorStyle": [
     "file:./index.css",
-    "fontAwesome"
+    "bcb-font-awesome"
   ],
   "style": "file:./view.css",
   "render": "file:./render.php",

@@ -187,7 +187,7 @@ class Render {
 			return self::$qr_memo[ $key ];
 		}
 
-		$transient = 'bcb_qr_' . $key;
+		$transient = 'business_card_block_qr_' . $key;
 		$cached    = get_transient( $transient );
 
 		if ( is_string( $cached ) ) {
@@ -287,7 +287,7 @@ class Render {
 
 		foreach ( $attributes['contacts'] as $contact ) {
 			if ( ! empty( $contact['icon']['class'] ) ) {
-				wp_enqueue_style( 'fontAwesome' );
+				wp_enqueue_style( 'bcb-font-awesome' );
 				return;
 			}
 		}

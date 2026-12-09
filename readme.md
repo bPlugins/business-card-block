@@ -9,7 +9,7 @@
 
 > This is the source of [Business Card Block](https://wordpress.org/plugins/business-card-block/) as published on WordPress.org.
 >
-> **Build:** clone this repository and [bpl-tools](https://github.com/bPlugins/bpl-tools) side by side in the same folder, then run `npm install` and `npm run build` here. The compiled files land in `build/`.
+> **Build:** clone this repository and [bpl-tools at v2.1.0](https://github.com/bPlugins/bpl-tools/tree/v2.1.0) side by side in the same folder, then run `npm install` and `npm run build` here. The compiled files land in `build/`.
 
 # Business Card Block — Changelog
 
@@ -19,8 +19,10 @@
 
 ## 2.2.0 — 8 December 2026
 
+### Features
+- Deleting the plugin removes its cached QR codes, the Blocks screen setting and what earlier versions' opt-in screen stored. Your business cards are kept.
+
 ### Bug Fixes
-- Uninstalling the plugin after opting in no longer stops with a PHP error.
 - The plugin no longer fails to load on PHP 7.2 because of a trailing comma in the admin menu code.
 - Removed a debugging line that wrote the current admin screen to the error log on every admin page.
 
@@ -29,12 +31,17 @@
 - A card saved with a Pro design shows in the Default design when Business Card Block Pro is not active.
 - The Help & Demos screen loads nothing from another site until you ask. Its logo now ships with the plugin, each demo opens on the demo site in a new tab, and the Pricing, Feature Comparison and Our Plugins tabs each wait for you to choose to load them.
 - Messages about the Pro version now describe what it adds.
-- The opt-in screen's code never switches off another plugin, loads its scripts only on the two screens that use them, opens the opt-in screen after activation without an in-page script, and no longer reports uninstalls.
-- The readme lists every outside service the plugin can contact, and links to the plugin's public source code with build steps.
+- The Font Awesome stylesheet is registered as bcb-font-awesome, so another plugin's copy of Font Awesome can no longer take its place.
+- The Business Cards list, the Help & Demos screen and the shortcode's "Copied" message can now be translated.
+- The text of the shared bPlugins components on the block and the Help & Demos screen can now be translated.
+- A walkthrough video on the Help & Demos screen opens on YouTube in a new tab instead of playing inside the screen.
+- Icons and the QR code are checked before they are drawn, so only safe SVG markup reaches the page.
+- The card's script on your site's pages no longer loads the block editor, so a page with a card loads less and no longer asks WordPress for the current user on every view.
+- The readme lists every outside service the plugin can contact and the third-party libraries it ships, and links to the plugin's public source code with build steps.
 - The plugin header now states the WordPress and PHP versions it needs (6.5 and 7.4), so WordPress will not activate it on an older PHP.
-- The opt-in notice script loads only while a notice is waiting to be shown, instead of on every admin page.
 
 ### Changes
+- Removed - The opt-in screen (Freemius Lite). The plugin no longer asks to share usage data after activation and sends none.
 - Removed - The Black Friday banner, sale page and plugin-row link.
 
 ## 2.1.8 — 8 November 2026
@@ -45,7 +52,7 @@
 
 ### Tweaks
 - Demo titles, Pro feature descriptions and the pricing button now read from the translation files like the rest of the plugin.
-- Updated the Freemius SDK to 2.13.5.
+- Updated Freemius Lite, the opt-in screen.
 
 ## 2.1.7 — 13 October 2026
 
@@ -62,7 +69,7 @@
 - Fixed the tooling that builds the translation template, which had been writing it under a name and text domain WordPress does not look for.
 - The fourteen industry card blocks had been left on an older version number than the plugin itself; all blocks now report the release they ship in.
 - Cut roughly 1 MB from every block's editor assets by no longer bundling a code editor the plugin does not use. The download is smaller and the block editor loads less on every page.
-- Updated the Freemius SDK to 2.13.4.
+- Updated Freemius Lite, the opt-in screen.
 
 ## 2.1.6 — 14 September 2026
 
