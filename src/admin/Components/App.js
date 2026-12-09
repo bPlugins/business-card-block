@@ -72,23 +72,8 @@ const App = (props) => {
 
           <Route path="blocks" element={<Blocks {...appProps} />} />
 
-          <Route
-            path="demos"
-            element={
-              <RemoteConsent
-                id="demos"
-                title={__("Live demos", "business-card-block")}
-                host="bblockswp.com"
-                purpose={__(
-                  "The demos are real business cards on a demo site run by bPlugins, shown here in a frame.",
-                  "business-card-block"
-                )}
-                privacy={BPLUGINS_PRIVACY}
-              >
-                <Demos demoInfo={demoInfo} {...appProps} />
-              </RemoteConsent>
-            }
-          />
+          {/* Links only: each demo opens on bblockswp.com in a new tab, so this screen loads nothing remote. */}
+          <Route path="demos" element={<Demos demoInfo={demoInfo} {...appProps} />} />
 
           {!isPremium && (
             <Route

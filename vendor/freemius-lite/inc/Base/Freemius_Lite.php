@@ -1,4 +1,7 @@
 <?php
+if (!defined('ABSPATH')) {
+    exit;
+}
 
 if (!class_exists('Freemius_Lite')) {
     class Freemius_Lite

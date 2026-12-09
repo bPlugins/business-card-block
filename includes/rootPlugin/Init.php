@@ -2,6 +2,10 @@
 
 namespace BCB;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class Init {
     /**
      * Block names registered by this plugin, plus any Business Card Block Pro adds.

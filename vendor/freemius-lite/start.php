@@ -1,5 +1,7 @@
 <?php
-$this_sdk_version = '2.1.3';
+if (!defined('ABSPATH')) {
+    exit;
+}
 
 if (!class_exists('BPluginsFSLite')) {
     require_once(dirname(__FILE__) . '/require.php');
@@ -59,14 +61,21 @@ if (!class_exists('BPluginsFSLite')) {
             return $this->is_premium();
         }
 
+        /**
+         * Called by another copy of this plugin (its Pro version) while it
+         * loads. Only this copy switches itself off, so the two never run at
+         * once. No other plugin's activation is ever changed.
+         */
         function set_basename($is_premium, $__FILE__)
         {
-            $basename = basename($__FILE__);
-            if (is_plugin_active($this->config->slug . '/' . $basename)) {
-                deactivate_plugins($this->config->slug . '/' . $basename);
+            if (!function_exists('is_plugin_active')) {
+                require_once ABSPATH . 'wp-admin/includes/plugin.php';
             }
-            if (is_plugin_active($this->config->slug . '-pro/' . $basename)) {
-                deactivate_plugins($this->config->slug . '-pro/' . $basename);
+
+            $own = plugin_basename($this->__FILE__);
+
+            if (is_plugin_active($own)) {
+                deactivate_plugins($own);
             }
         }
     }
@@ -96,7 +105,7 @@ if (!function_exists('fs_lite_dynamic_init')) {
             $fs = new BPluginsFSLite($module);
             return $fs;
         } catch (\Throwable $th) {
-            throw $th->getMessage();
+            throw $th;
         }
     }
 }

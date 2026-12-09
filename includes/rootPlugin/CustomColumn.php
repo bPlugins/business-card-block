@@ -2,6 +2,10 @@
 
 namespace BCB;
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class CustomColumn {
     function __construct() {
         add_filter('manage_bcb_posts_columns', [$this, 'manageBCBPostsColumns'], 10);

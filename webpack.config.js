@@ -48,6 +48,14 @@ module.exports = {
     "admin-block-chooser": "./src/admin/blockChooser/index.js",
   },
 
+  // The WordPress.org build is a copy of this one, so it takes the
+  // WordPress.org name; otherwise "business-card-block-pro" (the package name)
+  // ends up in its chunk loader, unlike a build of the public repository.
+  output: {
+    ...defaultConfig.output,
+    uniqueName: "business-card-block",
+  },
+
   plugins: [...plugins, ...slimBarrels, new ESLintPlugin()],
   optimization: {
     // Terser strips every comment by default, which silently drops the

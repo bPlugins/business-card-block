@@ -1,9 +1,14 @@
 <?php
+if (!defined('ABSPATH')) {
+    exit;
+}
+
 class FS_Lite
 {
     protected const FS_VERSION = '2.5.12';
     protected const ACCOUNTS_KEY = 'fs_lite_accounts';
-    protected const UNIQUE_ID_KEY = 'unique_id';
+    // Derived from the site URL and SECURE_AUTH_KEY, so a site keeps the same id.
+    protected const UNIQUE_ID_KEY = 'fs_lite_unique_id';
 
     protected $prefix = '';
     protected $config = null;

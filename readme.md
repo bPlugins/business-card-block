@@ -11,7 +11,7 @@
 >
 > **Build:** clone this repository and [bpl-tools](https://github.com/bPlugins/bpl-tools) side by side in the same folder, then run `npm install` and `npm run build` here. The compiled files land in `build/`.
 
-# Business Card Block – present your team and contact info in style — Changelog
+# Business Card Block — Changelog
 
 <!-- Generated from readme.txt by scripts/sync-changelog.mjs. Do not hand-edit:
      edit readme.txt and run `npm run changelog`. Per-release summary lines
@@ -20,13 +20,16 @@
 ## 2.2.0 — 8 December 2026
 
 ### Bug Fixes
+- Uninstalling the plugin after opting in no longer stops with a PHP error.
 - The plugin no longer fails to load on PHP 7.2 because of a trailing comma in the admin menu code.
 - Removed a debugging line that wrote the current admin screen to the error log on every admin page.
 
 ### Tweaks
 - Nothing in this plugin checks for a licence or shows a locked setting. Themes 4 to 8, typography, borders and shadows, Theme 8's header styling, social icon styling, the download button's styling and the fourteen profession card blocks ship only in Business Card Block Pro, a separate download. Where the block settings have a Pro addition, they say so in one line.
 - A card saved with a Pro design shows in the Default design when Business Card Block Pro is not active.
-- The Help & Demos screen loads nothing from another site until you ask. Its logo now ships with the plugin, and the Demos, Pricing, Feature Comparison and Our Plugins tabs each wait for you to choose to load them.
+- The Help & Demos screen loads nothing from another site until you ask. Its logo now ships with the plugin, each demo opens on the demo site in a new tab, and the Pricing, Feature Comparison and Our Plugins tabs each wait for you to choose to load them.
+- Messages about the Pro version describe what it adds, instead of talking about "unlocking" features.
+- The opt-in screen's code never switches off another plugin, loads its scripts only on the two screens that use them, opens the opt-in screen after activation without an in-page script, and no longer reports uninstalls.
 - The readme lists every outside service the plugin can contact, and links to the plugin's public source code with build steps.
 - The plugin header now states the WordPress and PHP versions it needs (6.5 and 7.4), so WordPress will not activate it on an older PHP.
 - The opt-in notice script loads only while a notice is waiting to be shown, instead of on every admin page.

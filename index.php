@@ -24,26 +24,19 @@ if ( function_exists( 'bcb_fs' ) ) {
 	define( 'BCB_PLUGIN_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '2.2.0' );
 	define( 'BCB_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'BCB_DIR_PATH', plugin_dir_path( __FILE__ ) );
-	define( 'BCB_HAS_PRO', file_exists( dirname( __FILE__ ) . '/vendor/freemius/start.php' ) );
 
 	if ( ! function_exists( 'bcb_fs' ) ) {
 		function bcb_fs() {
 			global $bcb_fs;
 
 			if ( ! isset( $bcb_fs ) ) {
-				if ( BCB_HAS_PRO ) {
-					require_once dirname( __FILE__ ) . '/vendor/freemius/start.php';
-				} else {
-					require_once dirname( __FILE__ ) . '/vendor/freemius-lite/start.php';
-				}
-
 				$bcbConfig = array(
 					'id'                  => '21894',
 					'slug'                => 'business-card-block',
 					'premium_slug'        => 'business-card-block-pro',
 					'type'                => 'plugin',
 					'public_key'          => 'pk_36bb83dedb8aa937a82cf66399ff4',
-					'is_premium'          => true,
+					'is_premium'          => false,
 					'premium_suffix'      => 'Pro',
 					'has_premium_version' => true,
 					'has_addons'          => false,
@@ -55,7 +48,10 @@ if ( function_exists( 'bcb_fs' ) ) {
 					),
 				);
 
-				$bcb_fs = BCB_HAS_PRO ? fs_dynamic_init( $bcbConfig ) : fs_lite_dynamic_init( $bcbConfig );
+
+				// The opt-in screen only: Freemius Lite checks no licence.
+				require_once dirname( __FILE__ ) . '/vendor/freemius-lite/start.php';
+				$bcb_fs = fs_lite_dynamic_init( $bcbConfig );
 			}
 
 			return $bcb_fs;

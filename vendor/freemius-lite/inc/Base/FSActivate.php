@@ -1,4 +1,7 @@
 <?php
+if (!defined('ABSPATH')) {
+    exit;
+}
 
 class FSActivate extends FS_Lite
 {
@@ -26,7 +29,7 @@ class FSActivate extends FS_Lite
         $this->marketing_allowed = get_option("$this->prefix-marketing-allowed", false);
 
         add_filter("plugin_action_links_$this->base_name", [$this, 'opt_in_button']);
-        add_action('admin_head', [$this, 'admin_head']);
+        add_action('admin_init', [$this, 'maybe_redirect_to_opt_in']);
         add_action('admin_enqueue_scripts', [$this, 'enqueue_assets']);
 
         if (!$this->status) {
@@ -36,7 +39,6 @@ class FSActivate extends FS_Lite
         register_activation_hook($this->__FILE__, [&$this, '_activate_plugin_hook']);
 
         add_action('admin_footer', [$this, 'opt_in_modal']);
-        add_action('admin_footer', [$this, 'initialize_opt_in']);
 
         add_action('wp_ajax_bsdk_fetch_info_' . $this->config->id, [$this, 'fetch_info']);
         add_action('wp_ajax_fs_init', [$this, 'fs_init']);
@@ -138,7 +140,6 @@ class FSActivate extends FS_Lite
     {
         $api = $this->event_hook();
         if ($api) {
-            register_uninstall_hook($this->__FILE__, ['FSActivate', '_uninstall_plugin']);
             $api->plugin_deactivated('?sdk_ver=' . $this->fs_version . '&url=' . site_url(), $this->get_anonymous_id());
         }
     }
@@ -151,12 +152,13 @@ class FSActivate extends FS_Lite
         }
     }
 
-    function _uninstall_plugin()
+    /**
+     * Earlier versions registered this as the plugin's uninstall callback,
+     * which WordPress calls statically. It stays, static and empty, so those
+     * sites can still uninstall cleanly; nothing is registered or sent now.
+     */
+    public static function _uninstall_plugin()
     {
-        $api = $this->event_hook();
-        if ($api) {
-            $api->plugin_uninstall('?sdk_ver=' . $this->fs_version . '&url=' . site_url(), $this->get_anonymous_id());
-        }
     }
 
     function event_hook($is_active = false)
@@ -248,30 +250,32 @@ class FSActivate extends FS_Lite
         ];
     }
 
-    function initialize_opt_in()
+    /**
+     * Once, after activation, takes the administrator to the opt-in screen.
+     * Done on the server before anything is drawn, and never for AJAX, cron,
+     * network or bulk activation, or the post editor.
+     */
+    function maybe_redirect_to_opt_in()
     {
-?>
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
-                if (typeof bsdkOptInFormHandler === 'function') {
-                    bsdkOptInFormHandler('<?php echo esc_html($this->prefix) ?>');
-                }
-            });
-        </script>
-        <?php
+        if ($this->status || get_option("$this->prefix-redirect", false)) {
+            return;
+        }
+
+        if (wp_doing_ajax() || wp_doing_cron() || is_network_admin() || !current_user_can('manage_options')) {
+            return;
+        }
+
+        global $pagenow;
+
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only check of the screen being shown.
+        if (in_array($pagenow, ['post.php', 'post-new.php'], true) || isset($_GET['activate-multi'])) {
+            return;
+        }
+
+        update_option("$this->prefix-redirect", true);
+        wp_safe_redirect(admin_url('admin.php?page=' . dirname($this->base_name) . '-opt-in'));
+        exit;
     }
-
-
-    function admin_head()
-    {
-        $redirect = get_option("$this->prefix-redirect", false);
-        $request_uri = isset($_SERVER['REQUEST_URI']) ? sanitize_url(wp_unslash($_SERVER['REQUEST_URI'])) : '';
-        if (!$redirect && !strpos($request_uri, 'post.php') && !strpos($request_uri, 'post-new.php')) {
-            update_option("$this->prefix-redirect", true); ?><script>
-                window.location.href = '<?php echo esc_attr("admin.php?page=" . dirname($this->base_name)) ?>-opt-in';
-            </script><?php
-                    }
-                }
 
                 function opt_in_button($links)
                 {
@@ -283,7 +287,7 @@ class FSActivate extends FS_Lite
 
                     $opt_in_link =  admin_url("admin.php?page=" . dirname($this->base_name) . '-opt-in');
 
-                    $settings_link = '<a href="' . $opt_in_link . '" class="' . $classes . '" id="' . esc_attr($this->prefix) . 'OptInBtn" data-status="' . esc_attr($this->marketing_allowed ? 'agree' : 'not-allowed') . '">' . esc_html($this->marketing_allowed ? 'Opt Out' : 'Opt In') . '</a>';
+                    $settings_link = '<a href="' . esc_url($opt_in_link) . '" class="' . esc_attr($classes) . '" id="' . esc_attr($this->prefix) . 'OptInBtn" data-status="' . esc_attr($this->marketing_allowed ? 'agree' : 'not-allowed') . '">' . esc_html($this->marketing_allowed ? 'Opt Out' : 'Opt In') . '</a>';
 
                     array_unshift($links, $settings_link);
                     return $links;
@@ -319,6 +323,14 @@ class FSActivate extends FS_Lite
 
                     if ($hook === 'plugins.php' || $hook === "admin_page_" . dirname($this->base_name) . '-opt-in') {
                         wp_enqueue_script("bsdk-opt-in", plugin_dir_url(plugin_dir_path(__DIR__)) . 'build/opt-in-form.js', ['react', 'react-dom', 'wp-util'], $this->version, true);
+                        // Starts this plugin's opt-in form; every plugin using the SDK adds its own call.
+                        wp_add_inline_script(
+                            'bsdk-opt-in',
+                            sprintf(
+                                'document.addEventListener("DOMContentLoaded",function(){if("function"===typeof bsdkOptInFormHandler){bsdkOptInFormHandler(%s);}});',
+                                wp_json_encode($this->prefix)
+                            )
+                        );
                         wp_enqueue_style("bsdk-opt-in", plugin_dir_url(plugin_dir_path(__DIR__)) . 'build/opt-in-form.css', [], $this->version);
                         wp_enqueue_style("bsdk-opt-in-style", plugin_dir_url(plugin_dir_path(__DIR__)) . 'build/style-opt-in-form.css', [], $this->version);
                     }

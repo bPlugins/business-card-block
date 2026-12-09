@@ -1,4 +1,4 @@
-=== Business Card Block – present your team and contact info in style ===
+=== Business Card Block ===
 Contributors: bplugins, abuhayat, asadsuzan, freemius
 Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: business card, vcard, qr code, contact card, gutenberg block
@@ -211,15 +211,19 @@ Google Fonts: [privacy FAQ](https://developers.google.com/fonts/faq/privacy), [G
 
 = bPlugins and Freemius: opt-in usage data =
 
-After activation the plugin asks whether you want to share some information with bPlugins. Nothing is sent unless you choose **Allow & Continue**. If you do, your name and email address, the site's name and URLs, and the WordPress, PHP and plugin versions are sent to bPlugins (api.bplugins.com) and Freemius (wp.freemius.com), and afterwards the plugin reports when it is activated, deactivated or uninstalled. You can opt out again from the **Opt Out** link on the Plugins screen.
+After activation the plugin asks whether you want to share some information with bPlugins. Nothing is sent unless you choose **Allow & Continue**. If you do, your name and email address, the site's name and URLs, and the WordPress, PHP and plugin versions are sent to bPlugins (api.bplugins.com) and Freemius (wp.freemius.com), and afterwards the plugin reports when it is activated or deactivated. You can opt out again from the **Opt Out** link on the Plugins screen.
 
 bPlugins: [privacy policy](https://bplugins.com/privacy-policy/), [terms of service](https://bplugins.com/terms-of-service/). Freemius: [privacy policy](https://freemius.com/privacy/), [terms](https://freemius.com/terms/).
 
 = Help & Demos screen (administrators only, only when you ask) =
 
-Opening **Business Cards → Help & Demos** contacts no other site: its images ship with the plugin. Four of its tabs show content from elsewhere, and each one stays empty, with a button, until you choose to load it:
+Opening **Business Cards → Help & Demos** contacts no other site: its images ship with the plugin.
 
-- **Demos** shows live example cards from bblockswp.com (run by bPlugins) in a frame.
+- **Demos** lists example cards. Each one opens on bblockswp.com (run by bPlugins) in a new browser tab when you click it; the screen itself loads nothing from there.
+- **Welcome** has a short walkthrough video. It loads from YouTube (youtube.com) only when you press play, in a window on that screen. YouTube: [privacy policy](https://policies.google.com/privacy), [terms of service](https://www.youtube.com/t/terms).
+
+Three of its tabs show content from elsewhere, and each one stays empty, with a button, until you choose to load it:
+
 - **Pricing** and **Feature Comparison** fetch the current Pro plans and prices from bPlugins (api.bplugins.com). Choosing to buy opens Freemius Checkout (checkout.freemius.com).
 - **Our Plugins** fetches the list of bPlugins plugins, with their icons, from the WordPress.org plugin directory (api.wordpress.org).
 
@@ -263,7 +267,10 @@ The compiled files land in `build/`, the same files this plugin ships.
 = 2.2.0 - 8 December 2026 =
 * Tweak - Nothing in this plugin checks for a licence or shows a locked setting. Themes 4 to 8, typography, borders and shadows, Theme 8's header styling, social icon styling, the download button's styling and the fourteen profession card blocks ship only in Business Card Block Pro, a separate download. Where the block settings have a Pro addition, they say so in one line.
 * Tweak - A card saved with a Pro design shows in the Default design when Business Card Block Pro is not active.
-* Tweak - The Help & Demos screen loads nothing from another site until you ask. Its logo now ships with the plugin, and the Demos, Pricing, Feature Comparison and Our Plugins tabs each wait for you to choose to load them.
+* Tweak - The Help & Demos screen loads nothing from another site until you ask. Its logo now ships with the plugin, each demo opens on the demo site in a new tab, and the Pricing, Feature Comparison and Our Plugins tabs each wait for you to choose to load them.
+* Tweak - Messages about the Pro version describe what it adds, instead of talking about "unlocking" features.
+* Tweak - The opt-in screen's code never switches off another plugin, loads its scripts only on the two screens that use them, opens the opt-in screen after activation without an in-page script, and no longer reports uninstalls.
+* Fix - Uninstalling the plugin after opting in no longer stops with a PHP error.
 * Tweak - The readme lists every outside service the plugin can contact, and links to the plugin's public source code with build steps.
 * Tweak - The plugin header now states the WordPress and PHP versions it needs (6.5 and 7.4), so WordPress will not activate it on an older PHP.
 * Tweak - The opt-in notice script loads only while a notice is waiting to be shown, instead of on every admin page.
