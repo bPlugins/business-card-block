@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-09T03:31:03+00:00\n"
+"POT-Creation-Date: 2026-12-09T04:27:55+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: business-card-block\n"
@@ -1123,6 +1123,34 @@ msgid "Monochrome Mode"
 msgstr ""
 
 #: build/blocks/card/index.js:1
+msgid "Recommended"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Business Card Block Pro"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "More designs and settings are available in the Pro version."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "See Pro plans"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Need help?"
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "If something is not working, contact us and we will help."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Get Support"
+msgstr ""
+
+#: build/blocks/card/index.js:1
 msgid "Business Card Alignment"
 msgstr ""
 
@@ -1211,6 +1239,14 @@ msgstr ""
 
 #: build/admin-dashboard.js:1
 msgid "The list of what is in each plan is fetched from bPlugins."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "See what the Pro version adds to Business Card Block."
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Want the Pro features?"
 msgstr ""
 
 #: build/admin-dashboard.js:1
@@ -1451,6 +1487,22 @@ msgstr ""
 
 #: build/admin-dashboard.js:1
 msgid "Upgrade to Pro"
+msgstr ""
+
+#. translators: %s: the plugin name.
+#, js-format
+#: build/admin-dashboard.js:1
+msgid "Get more with %s Pro"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "View Pricing Plan"
+msgstr ""
+
+#. translators: %s: the plugin name.
+#, js-format
+#: build/admin-dashboard.js:1
+msgid "%s Pro features"
 msgstr ""
 
 #: build/admin-dashboard.js:1

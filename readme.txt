@@ -268,7 +268,7 @@ The compiled files land in `build/`, the same files this plugin ships.
 * Tweak - Nothing in this plugin checks for a licence or shows a locked setting. Themes 4 to 8, typography, borders and shadows, Theme 8's header styling, social icon styling, the download button's styling and the fourteen profession card blocks ship only in Business Card Block Pro, a separate download. Where the block settings have a Pro addition, they say so in one line.
 * Tweak - A card saved with a Pro design shows in the Default design when Business Card Block Pro is not active.
 * Tweak - The Help & Demos screen loads nothing from another site until you ask. Its logo now ships with the plugin, each demo opens on the demo site in a new tab, and the Pricing, Feature Comparison and Our Plugins tabs each wait for you to choose to load them.
-* Tweak - Messages about the Pro version describe what it adds, instead of talking about "unlocking" features.
+* Tweak - Messages about the Pro version now describe what it adds.
 * Tweak - The opt-in screen's code never switches off another plugin, loads its scripts only on the two screens that use them, opens the opt-in screen after activation without an in-page script, and no longer reports uninstalls.
 * Fix - Uninstalling the plugin after opting in no longer stops with a PHP error.
 * Tweak - The readme lists every outside service the plugin can contact, and links to the plugin's public source code with build steps.

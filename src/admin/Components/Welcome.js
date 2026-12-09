@@ -4,7 +4,7 @@ import { __, sprintf } from '@wordpress/i18n';
 
 import Button from '../../../../bpl-tools/Components/Button/Button';
 import Changelog from '../../../../bpl-tools/Admin/Welcome/Changelog';
-import ProAds from '../../../../bpl-tools/Admin/Welcome/ProAds';
+import { ProBanner } from '../../utils/premiumAdmin';
 import BlocksCard from '../../../../bpl-tools/Admin/Blocks/Card';
 import GettingStartedTabs from './GettingStartedTabs';
 import supportThumbnail from '../../../../bpl-tools/Admin/assets/image/support.png';
@@ -224,7 +224,21 @@ const Welcome = (props) => {
 
         <div className='bp3dContentRow'>
             <Changelog {...props} />
-            {!isPremium && <ProAds {...props} />}
+            {!isPremium && <ProBanner
+                title={sprintf(
+                    /* translators: %s: the plugin name. */
+                    __('Get more with %s Pro', 'business-card-block'),
+                    props.name
+                )}
+                buttonLabel={__('View Pricing Plan', 'business-card-block')}
+                imageAlt={sprintf(
+                    /* translators: %s: the plugin name. */
+                    __('%s Pro features', 'business-card-block'),
+                    props.name
+                )}
+                proFeatures={props.proFeatures}
+                media={props.media}
+            />}
         </div>
 
         <div className='bp3dHelpRow'>

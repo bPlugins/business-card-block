@@ -12,6 +12,12 @@
  * - PremiumOnlyPanel: a panel that exists only in Pro (`<ns>.editor.panel.<slot>`
  *   filter). Without Pro, a closed panel with a Premium badge holding a short
  *   description and a link to the plans - no controls.
+ * - ProCard: the card at the bottom of the settings - the Pro version for free
+ *   users, support for Pro users.
+ *
+ * None of these hold text of their own: the plugin passes it in, so every
+ * string is in its own text domain, and says what Pro adds rather than what it
+ * "unlocks" (WordPress.org guideline 9).
  *
  * `<ns>` and the Pro check come from ./premium.js.
  */
@@ -24,6 +30,9 @@ import { Notice } from "../../../bpl-tools/Components";
 // controls and the upgrade pop-up, which this plugin never uses.
 import PremiumBadge from "../../../bpl-tools/ProControls/PremiumPanel/PremiumBadge";
 import PremiumPanel from "../../../bpl-tools/ProControls/PremiumPanel";
+import Button from "../../../bpl-tools/Components/Button/Button";
+// The look of bpl-tools' AdvertiseCard, without its built-in wording.
+import "../../../bpl-tools/ProControls/AdvertiseCard/style.scss";
 
 import { NS, hasPro, getPricingUrl } from "./premium";
 
@@ -89,5 +98,33 @@ export const PremiumOnlyPanel = ({ slot, title, description, className = "bPlPan
     >
       <PremiumPanel title={title} description={description} pricingUrl={getPricingUrl()} />
     </PanelBody>
+  );
+};
+
+/**
+ * The card at the bottom of the block settings: the Pro version for free
+ * users, support once Pro is installed.
+ *
+ * @param {Object} props
+ * @param {Object} props.pro         {badge, title, description, button} for free users.
+ * @param {Object} props.support     {title, description, button} for Pro users.
+ * @param {string} props.supportLink Where the support button goes.
+ * @param {string} props.className   Extra class names.
+ */
+export const ProCard = ({ pro, support, supportLink = "https://bplugins.com/support/", className = "" }) => {
+  const premium = hasPro();
+  const text = premium ? support : pro;
+
+  return (
+    <div className={`bPlAdvertiseCard ${className} ${premium ? "support" : "getPro"}`}>
+      {!premium && text.badge && <div className="badge">{text.badge}</div>}
+
+      <h4>{text.title}</h4>
+      <p>{text.description}</p>
+
+      <Button variant="primary" href={premium ? supportLink : getPricingUrl()} target="_blank" rel="noopener noreferrer">
+        {text.button}
+      </Button>
+    </div>
   );
 };

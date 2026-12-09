@@ -109,7 +109,12 @@ const App = (props) => {
                   )}
                   privacy={BPLUGINS_PRIVACY}
                 >
-                  <FeatureCompare plans={["free", "pro"]} {...appProps} />
+                  <FeatureCompare
+                    plans={["free", "pro"]}
+                    {...appProps}
+                    hero={{ description: __("See what the Pro version adds to Business Card Block.", "business-card-block") }}
+                    ctaBanner={{ title: __("Want the Pro features?", "business-card-block") }}
+                  />
                 </RemoteConsent>
               }
             />

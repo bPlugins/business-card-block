@@ -13,8 +13,7 @@ import Style from "./Style/Style";
 
 
 import { tabController } from "../../../../../../../bpl-tools/utils/functions";
-import { AdvertiseCard } from "../../../../../../../bpl-tools/ProControls/AdvertiseCard";
-import { hasPro, getPricingUrl } from "../../../../../utils/premium";
+import { ProCard } from "../../../../../utils/premiumUI";
 import { themeSwitch } from "../../../../../utils/functions";
 import BlockPreview from "../../../../../utils/BlockPreview/BlockPreview";
 
@@ -74,7 +73,19 @@ const Settings = ({
           )}
         </TabPanel>
 
-        <AdvertiseCard isPremium={hasPro()} planLink={getPricingUrl()} />
+        <ProCard
+          pro={{
+            badge: __("Recommended", "business-card-block"),
+            title: __("Business Card Block Pro", "business-card-block"),
+            description: __("More designs and settings are available in the Pro version.", "business-card-block"),
+            button: __("See Pro plans", "business-card-block"),
+          }}
+          support={{
+            title: __("Need help?", "business-card-block"),
+            description: __("If something is not working, contact us and we will help.", "business-card-block"),
+            button: __("Get Support", "business-card-block"),
+          }}
+        />
       </InspectorControls>
 
       <BlockControls>
