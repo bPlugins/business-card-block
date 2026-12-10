@@ -103,11 +103,11 @@ const Style = ({ attributes: rawAttributes, id }) => {
 
 		${mainSl}{
 			text-align: ${cssOneOf(alignment, ["left", "center", "right", "justify", "start", "end"], "center")};
-            --bcb-anim-duration: ${cssNumber(animations?.duration, 0.8, 0, 10)}s;
-            --bcb-anim-delay: ${cssNumber(animations?.delay, 0.15, 0, 10)}s;
-            --bcb-anim-stagger: ${cssNumber(animations?.stagger, 0.08, 0, 10)}s;
+            --bcb-anim-duration: ${cssNumber(animations?.duration || 0.8, 0.8)}s;
+            --bcb-anim-delay: ${cssNumber(animations?.delay || 0.15, 0.15)}s;
+            --bcb-anim-stagger: ${cssNumber(animations?.stagger || 0.08, 0.08)}s;
             --bcb-anim-easing: ${cssEasing(animations?.easing, 'cubic-bezier(0.22, 1, 0.36, 1)')};
-            --bcb-anim-intensity: ${cssNumber(animations?.intensity, 1, 0, 5)};
+            --bcb-anim-intensity: ${cssNumber(animations?.intensity || 1, 1)};
             --bcb-anim-name: bcbBranding${animType.charAt(0).toUpperCase() + animType.slice(1)};
 		}
 

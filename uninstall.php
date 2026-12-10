@@ -55,8 +55,31 @@ if ( is_array( $business_card_block_uninstall_accounts ) ) {
 	}
 }
 
+/**
+ * Whether another copy of this plugin - the Pro edition, in whatever folder - is
+ * installed. It uses the same Blocks screen setting, so while it is there, deleting this copy
+ * must not take them.
+ *
+ * @return bool
+ */
+function business_card_block_uninstall_other_copy() {
+	if ( ! function_exists( 'get_plugins' ) ) {
+		require_once ABSPATH . 'wp-admin/includes/plugin.php';
+	}
+
+	$business_card_block_uninstall_self = dirname( plugin_basename( __FILE__ ) );
+
+	foreach ( get_plugins() as $business_card_block_uninstall_file => $business_card_block_uninstall_data ) {
+		if ( 'business-card-block' === ( $business_card_block_uninstall_data['TextDomain'] ?? '' ) && dirname( $business_card_block_uninstall_file ) !== $business_card_block_uninstall_self ) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
 // The blocks turned off on the Blocks screen. Business Card Block Pro reads
 // the same setting, so it stays while Pro is installed.
-if ( ! file_exists( WP_PLUGIN_DIR . '/business-card-block-pro/index.php' ) ) {
+if ( ! business_card_block_uninstall_other_copy() ) {
 	delete_option( 'bcbDisabledBlocks' );
 }

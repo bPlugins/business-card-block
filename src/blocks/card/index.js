@@ -1,3 +1,5 @@
+// First: hooks under the old names reach the new ones (utils/legacyHooks.js).
+import '../../utils/legacyHooks';
 import { registerBlockType } from '@wordpress/blocks';
 
 import './editor.scss';

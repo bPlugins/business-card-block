@@ -51,20 +51,34 @@ const clean = (value) => {
 export const safeStyleAttributes = (attributes = {}) => clean(attributes || {});
 
 /**
- * A CSS colour: hex, rgb()/rgba(), hsl()/hsla(), a custom property, or a
- * colour keyword.
+ * A CSS colour: hex, a keyword, a custom property, or a colour function -
+ * rgb(), hsl() (in any of its syntaxes), hwb(), lab(), lch(), oklab(),
+ * oklch(), color() and color-mix(). Whatever is accepted has passed
+ * isSafeCssValue() first, so it cannot leave its declaration.
  */
 export const cssColor = (value, fallback = "") => {
   const v = "string" === typeof value ? value.trim() : "";
 
-  return /^(#[0-9a-f]{3,8}|(rgba?|hsla?)\(\s*[-\d.%\s,/]+\)|var\(--[\w-]+\)|[a-z]{3,30})$/i.test(v) ? v : fallback;
+  if (!v || !isSafeCssValue(v)) {
+    return fallback;
+  }
+
+  return /^(#[0-9a-f]{3,8}|[a-z]{3,30}|(rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix|light-dark|var)\(.+\))$/i.test(v) ? v : fallback;
 };
 
-/** A CSS length, `auto` or 0. */
+/**
+ * A CSS length: a number with a unit, 0, a sizing keyword (auto, fit-content,
+ * min-content, max-content), or calc(), min(), max() or clamp(). Whatever is
+ * accepted has passed isSafeCssValue() first.
+ */
 export const cssLength = (value, fallback = "") => {
   const v = "number" === typeof value ? `${value}px` : "string" === typeof value ? value.trim() : "";
 
-  return /^(auto|0|-?\d*\.?\d+(px|%|em|rem|vh|vw|vmin|vmax|ch|ex|pt))$/i.test(v) ? v : fallback;
+  if (!v || !isSafeCssValue(v)) {
+    return fallback;
+  }
+
+  return /^(auto|fit-content|min-content|max-content|0|-?\d*\.?\d+(px|%|em|rem|vh|vw|vmin|vmax|dvh|dvw|svh|svw|lvh|lvw|ch|ex|pt|cm|mm|in|pc|q)|(calc|min|max|clamp|var)\(.+\))$/i.test(v) ? v : fallback;
 };
 
 /** A finite number within [min, max]. */

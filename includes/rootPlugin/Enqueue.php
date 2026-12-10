@@ -75,7 +75,7 @@ class Enqueue {
 
     
 	function enqueueBlockAssets(){
-		wp_register_style( 'business-card-block-font-awesome', BUSINESS_CARD_BLOCK_DIR_URL . 'public/css/font-awesome.min.css', [], '6.7.2' );
+		wp_register_style( 'business-card-block-font-awesome', BUSINESS_CARD_BLOCK_DIR_URL . 'public/css/font-awesome.min.css', [], '7.3.1' );
 	}
 	
 	
@@ -87,9 +87,9 @@ class Enqueue {
 	    wp_add_inline_script('business-card-editor-script', $business_card_block_contact_types, 'before');
 
 	    // Where the "available in the Premium version" notes in the block
-	    // settings link to. Whether Business Card Block Pro is here the editor
-	    // learns from Pro's own scripts (the bcb.pro.active filter), which load
-	    // only while it is licensed; nothing in this plugin is switched off.
+	    // settings link to. Whether Business Card Block Pro is installed the
+	    // editor learns from Pro's own scripts (the businessCardBlock.pro.active
+	    // filter); nothing in this plugin is switched on or off by it.
 	    wp_add_inline_script(
 	        'business-card-editor-script',
 	        sprintf( 'var businessCardBlockPricingUrl = %s;', wp_json_encode( admin_url( 'edit.php?post_type=bcb&page=business-card-block-dashboard#/pricing' ) ) ),

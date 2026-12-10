@@ -1,8 +1,10 @@
 /* eslint-disable no-console -- a build script reports what it did. */
 /**
- * Builds the translation files: languages/<domain>.pot, the en_US .po copy
- * the translation chain starts from, the .mo, and the JSON files the
- * plugin's scripts read.
+ * Builds the translation template, languages/<domain>.pot, and compiles any
+ * translations the plugin ships (<domain>-<locale>.po) into the .mo and the
+ * JSON files its scripts read. There is no en_US copy: English is the source
+ * language, so it would be an empty translation (WordPress.org review: such
+ * files should not ship).
  *
  *   node scripts/i18n.mjs           this plugin
  *   node scripts/i18n.mjs --free    the generated WordPress.org tree
@@ -201,7 +203,11 @@ for (const built of unread) {
 }
 
 writeFileSync(POT, [main.header, ...main.entries.values()].join("\n\n") + "\n");
-writeFileSync(join(LANG, `${DOMAIN}-en_US.po`), readFileSync(POT));
+
+// Earlier builds wrote an en_US copy of the template; it holds no translation.
+for (const name of readdirSync(LANG)) {
+  if (name.startsWith(`${DOMAIN}-en_US`) && /\.(po|mo|json|l10n\.php)$/.test(name)) rmSync(join(LANG, name));
+}
 
 // JSON files are named after script paths, so a renamed or removed script
 // leaves one behind that nothing loads. Start from none - but keep the build's
@@ -214,5 +220,5 @@ for (const name of readdirSync(LANG)) {
 wp(["i18n", "make-json", "languages/", "--no-purge"]);
 wp(["i18n", "make-mo", "languages/"]);
 
-const jsons = readdirSync(LANG).filter((n) => n.endsWith(".json")).length;
-console.log(`i18n: ${main.entries.size} strings${recovered ? ` (${recovered} from source)` : ""} -> languages/${DOMAIN}.pot, .po, .mo and ${jsons} JSON files`);
+const jsons = readdirSync(LANG).filter((n) => n.endsWith(".json") && n !== `${DOMAIN}-js-bundles.json`).length;
+console.log(`i18n: ${main.entries.size} strings${recovered ? ` (${recovered} from source)` : ""} -> languages/${DOMAIN}.pot; ${jsons} JSON files from shipped translations`);

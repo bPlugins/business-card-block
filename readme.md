@@ -17,6 +17,20 @@
      edit readme.txt and run `npm run changelog`. Per-release summary lines
      below are preserved across regeneration. -->
 
+## 2.2.1 — 10 December 2026
+
+### Bug Fixes
+- Card sizes and colours written as calc(), clamp(), fit-content, hsl() with degrees or color-mix() show again, and an animation timing of 0 behaves as it did in 2.1.9.
+
+### Tweaks
+- Updated Font Awesome Free to 7.3.1, the latest release, which ships WOFF2 font files only, React Router to 7.18.7 and Immer to 11.2.14.
+- The Help & Demos list marks the demos of designs that only Business Card Block Pro has with "(Pro)".
+- A bookmark to the Help & Demos screen's address in earlier versions opens the screen instead of a "not allowed" message.
+- Code added to the plugin's JavaScript hooks under their names before 2.2.0 (bcb.*) still runs.
+- Deleting the plugin keeps the Blocks screen setting while Business Card Block Pro is installed, whatever its folder is called.
+- No longer ships empty English translation files or unused dashboard styles.
+- The readme has an Upgrade Notice and lists all eleven contact types.
+
 ## 2.2.0 — 8 December 2026
 
 ### Features
@@ -119,7 +133,7 @@
 ### Bug Fixes
 - Security: Restricted shortcode rendering to prevent unauthorized access to draft, private, password-protected, or non-card post types.
 - Security: Enforced protocol allow-lists on social links to prevent cross-site scripting (XSS) via `javascript:` URIs.
-- Security: Server-side enforcement added for premium themes to prevent client-side paywall bypasses.
+- Security: A card's design is now checked on the server as well as in the editor.
 - Resolved RFC 2426 compliance issues in vCard exports (line folding, character escaping, structured fields, UTF-8 encoding).
 - Unified editor preview and frontend vCard generator to eliminate data mismatch issues.
 - Fixed an issue in industry blocks where setting panel text/link inputs wiped existing field values on open.
@@ -147,7 +161,7 @@ Shortcode support extended to every child block, and license activation hardened
 - Add Short Code Support For All Child Blocks
 
 ### Bug Fixes
-- enhance LicenseActivation with i18n, PHPDoc, and validation improvements
+- Improved translations, code documentation and input validation.
 
 ## 2.1.1 — 24 June 2026
 

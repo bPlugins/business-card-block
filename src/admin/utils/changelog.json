@@ -1,5 +1,19 @@
 [
   {
+    "version": "2.2.1 - 10 December 2026",
+    "type": "update",
+    "list": [
+      "Tweak - Updated Font Awesome Free to 7.3.1, the latest release, which ships WOFF2 font files only, React Router to 7.18.7 and Immer to 11.2.14.",
+      "Tweak - The Help & Demos list marks the demos of designs that only Business Card Block Pro has with \"(Pro)\".",
+      "Tweak - A bookmark to the Help & Demos screen's address in earlier versions opens the screen instead of a \"not allowed\" message.",
+      "Tweak - Code added to the plugin's JavaScript hooks under their names before 2.2.0 (bcb.*) still runs.",
+      "Fix - Card sizes and colours written as calc(), clamp(), fit-content, hsl() with degrees or color-mix() show again, and an animation timing of 0 behaves as it did in 2.1.9.",
+      "Tweak - Deleting the plugin keeps the Blocks screen setting while Business Card Block Pro is installed, whatever its folder is called.",
+      "Tweak - No longer ships empty English translation files or unused dashboard styles.",
+      "Tweak - The readme has an Upgrade Notice and lists all eleven contact types."
+    ]
+  },
+  {
     "version": "2.2.0 - 8 December 2026",
     "type": "update",
     "list": [
@@ -100,7 +114,7 @@
       "New - Added \"Minimal QR\" card layout optimized for clean, QR-first visual presentation.",
       "Fix - Security: Restricted shortcode rendering to prevent unauthorized access to draft, private, password-protected, or non-card post types.",
       "Fix - Security: Enforced protocol allow-lists on social links to prevent cross-site scripting (XSS) via `javascript:` URIs.",
-      "Fix - Security: Server-side enforcement added for premium themes to prevent client-side paywall bypasses.",
+      "Fix - Security: A card's design is now checked on the server as well as in the editor.",
       "Fix - Resolved RFC 2426 compliance issues in vCard exports (line folding, character escaping, structured fields, UTF-8 encoding).",
       "Fix - Unified editor preview and frontend vCard generator to eliminate data mismatch issues.",
       "Fix - Fixed an issue in industry blocks where setting panel text/link inputs wiped existing field values on open.",
@@ -124,7 +138,7 @@
     "type": "update",
     "list": [
       "New: Add Short Code Support For All Child Blocks",
-      "Fix: enhance LicenseActivation with i18n, PHPDoc, and validation improvements"
+      "Fix: Improved translations, code documentation and input validation."
     ]
   },
   {

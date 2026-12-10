@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Business Card Block
  * Description: Build a digital business card with a scannable QR code, a downloadable vCard and tap-to-call contact links. No CSS needed.
- * Version: 2.2.0
+ * Version: 2.2.1
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: bPlugins
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 // copy is recognised too.
 if ( ! defined( 'BUSINESS_CARD_BLOCK_VERSION' ) && ! defined( 'BCB_PLUGIN_VERSION' ) ) {
 	// Constant
-	define( 'BUSINESS_CARD_BLOCK_VERSION', '2.2.0' );
+	define( 'BUSINESS_CARD_BLOCK_VERSION', '2.2.1' );
 	define( 'BUSINESS_CARD_BLOCK_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'BUSINESS_CARD_BLOCK_DIR_PATH', plugin_dir_path( __FILE__ ) );
 

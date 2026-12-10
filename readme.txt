@@ -4,7 +4,7 @@ Donate link: https://www.buymeacoffee.com/abuhayat
 Tags: business card, vcard, qr code, contact card, gutenberg block
 Requires at least: 6.5
 Tested up to: 7.2
-Stable tag: 2.2.0
+Stable tag: 2.2.1
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -66,7 +66,7 @@ Nothing in Business Card Block is locked, limited or time-limited, and it contai
 
 * One Business Card block with five layouts: Default, Minimal QR and Themes 1 to 3.
 * Name, job title, company, tagline, profile photo and company logo.
-* Ten contact types: Address, Phone, Email, Website, WhatsApp, Telegram, Skype, IMO, WeChat, and a free-form option.
+* Eleven contact types: Address, Phone, Email, Website, WhatsApp, Telegram, Skype, IMO, WeChat, Company, and a free-form option.
 * Clickable contact actions, with copy-to-clipboard for the apps that have no web link.
 * QR code with a choice of what it encodes, plus size, error-correction level, an optional label and caption, and an optional centre mark using your initials or logo.
 * Three QR presentations: standard, inside the card; a corner icon that opens the code over the whole card; or an interactive flip that turns the card over — each with its own placement options.
@@ -231,12 +231,12 @@ This plugin never loads Google Fonts. The Typography settings, where a Google fo
 
 The JavaScript and CSS in `build/` are compiled. Their human-readable source is public, along with everything needed to build it:
 
-* **This plugin, this version:** [github.com/bPlugins/business-card-block, tag 2.2.0](https://github.com/bPlugins/business-card-block/tree/2.2.0) - `src/blocks/card/` holds the source of the Business Card block, `src/admin/` the Help & Demos and Business Cards screens, and `src/utils/` the code they share.
+* **This plugin, this version:** [github.com/bPlugins/business-card-block, tag 2.2.1](https://github.com/bPlugins/business-card-block/tree/2.2.1) - `src/blocks/card/` holds the source of the Business Card block, `src/admin/` the Help & Demos and Business Cards screens, and `src/utils/` the code they share.
 * **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [2.2.0](https://github.com/bPlugins/bpl-tools/tree/v2.2.0)
 
 To build it yourself, with Node.js 18 or later:
 
-1. Clone [business-card-block](https://github.com/bPlugins/business-card-block) and [bpl-tools](https://github.com/bPlugins/bpl-tools) into the same folder, so they sit side by side (for example both in `wp-content/plugins/`). Check each out at the version named above: `git -C business-card-block checkout 2.2.0` and `git -C bpl-tools checkout v<version>`.
+1. Clone [business-card-block](https://github.com/bPlugins/business-card-block) and [bpl-tools](https://github.com/bPlugins/bpl-tools) into the same folder, so they sit side by side (for example both in `wp-content/plugins/`). Check each out at the version named above: `git -C business-card-block checkout 2.2.1` and `git -C bpl-tools checkout v<version>`.
 2. In the `bpl-tools` folder run `npm install --legacy-peer-deps`. Its files resolve their own imports from its `node_modules`, and one of its dependencies still names React 17 as a peer.
 3. In the `business-card-block` folder run `npm install`, then `npm run build`. `npm start` rebuilds as you edit.
 
@@ -246,7 +246,7 @@ The compiled files land in `build/`, the same files this plugin ships.
 
 The plugin ships these, each under a licence compatible with the GPL:
 
-- **Font Awesome Free 6.7.2** - the card's icon font (`public/css/font-awesome.min.css` is its unmodified `css/all.min.css`; `public/webfonts/`). Icons CC BY 4.0, fonts SIL OFL 1.1, code MIT. [fontawesome.com/license/free](https://fontawesome.com/license/free)
+- **Font Awesome Free 7.3.1** - the card's icon font (`public/css/font-awesome.min.css` is its unmodified `css/all.min.css`; `public/webfonts/`). Icons CC BY 4.0, fonts SIL OFL 1.1, code MIT. [fontawesome.com/license/free](https://fontawesome.com/license/free)
 - **Font Awesome Free 6.5** - the Font Awesome set in the icon picker (`build/bpl-icons-fontawesome.js`), as SVG. Icons CC BY 4.0. [fontawesome.com/license/free](https://fontawesome.com/license/free)
 - **Bootstrap Icons 1.11** - all 2,050 icons, as the Bootstrap set in the icon picker (`build/bpl-icons-bootstrap.js`). MIT. [icons.getbootstrap.com](https://icons.getbootstrap.com/)
 - **Lucide** - a selection of 260 icons, as the Lucide set in the icon picker (`build/bpl-icons-lucid.js`). ISC. [lucide.dev/license](https://lucide.dev/license)
@@ -268,6 +268,16 @@ The plugin ships these, each under a licence compatible with the GPL:
 [**bBlocks**](https://bblockswp.com) – A blocks collection and page building tool for Gutenberg.
 
 == Changelog ==
+
+= 2.2.1 - 10 December 2026 =
+* Tweak - Updated Font Awesome Free to 7.3.1, the latest release, which ships WOFF2 font files only, React Router to 7.18.7 and Immer to 11.2.14.
+* Tweak - The Help & Demos list marks the demos of designs that only Business Card Block Pro has with "(Pro)".
+* Tweak - A bookmark to the Help & Demos screen's address in earlier versions opens the screen instead of a "not allowed" message.
+* Tweak - Code added to the plugin's JavaScript hooks under their names before 2.2.0 (bcb.*) still runs.
+* Fix - Card sizes and colours written as calc(), clamp(), fit-content, hsl() with degrees or color-mix() show again, and an animation timing of 0 behaves as it did in 2.1.9.
+* Tweak - Deleting the plugin keeps the Blocks screen setting while Business Card Block Pro is installed, whatever its folder is called.
+* Tweak - No longer ships empty English translation files or unused dashboard styles.
+* Tweak - The readme has an Upgrade Notice and lists all eleven contact types.
 
 = 2.2.0 - 8 December 2026 =
 * Tweak - Nothing in this plugin checks for a licence or shows a locked setting. Themes 4 to 8, typography, borders and shadows, Theme 8's header styling, social icon styling, the download button's styling and the fourteen profession card blocks ship only in Business Card Block Pro, a separate download. Where the block settings have a Pro addition, they say so in one line.
@@ -343,7 +353,7 @@ The plugin ships these, each under a licence compatible with the GPL:
 * New - Added "Minimal QR" card layout optimized for clean, QR-first visual presentation.
 * Fix - Security: Restricted shortcode rendering to prevent unauthorized access to draft, private, password-protected, or non-card post types.
 * Fix - Security: Enforced protocol allow-lists on social links to prevent cross-site scripting (XSS) via `javascript:` URIs.
-* Fix - Security: Server-side enforcement added for premium themes to prevent client-side paywall bypasses.
+* Fix - Security: A card's design is now checked on the server as well as in the editor.
 * Fix - Resolved RFC 2426 compliance issues in vCard exports (line folding, character escaping, structured fields, UTF-8 encoding).
 * Fix - Unified editor preview and frontend vCard generator to eliminate data mismatch issues.
 * Fix - Fixed an issue in industry blocks where setting panel text/link inputs wiped existing field values on open.
@@ -359,7 +369,7 @@ The plugin ships these, each under a licence compatible with the GPL:
 
 = 2.1.2 - 29 June 2026 =
 * New: Add Short Code Support For All Child Blocks
-* Fix: enhance LicenseActivation with i18n, PHPDoc, and validation improvements
+* Fix: Improved translations, code documentation and input validation.
 
 = 2.1.1 - 24 June 2026 =
 * Improvement: Global Bug Fix: Added strict max character constraints (50-255 characters) to all inputs across all 15 blocks to prevent layout-breaking text.
@@ -414,3 +424,8 @@ The plugin ships these, each under a licence compatible with the GPL:
 
 = 1.0.0 - 12 April 2022 =
 * Improvement: Initial Release.
+
+== Upgrade Notice ==
+
+= 2.2.1 =
+Removes the opt-in screen and the Black Friday banner, and checks a card's saved style values before they reach the page. The shortcode is now [business_card_block]; [bcb] keeps working, and saved cards are unchanged.

@@ -10,6 +10,25 @@ class AdminMenu {
 	function __construct() {
 		add_action( 'admin_menu', [ $this, 'adminMenu' ] );
 		add_action( 'wp_ajax_business_card_block_disabled_blocks', [ $this, 'handleDisabledBlocks' ] );
+		// WordPress 7.2 and later answer a page that no longer exists with
+		// wp_admin_page_not_found; earlier versions with admin_page_access_denied.
+		add_action( 'wp_admin_page_not_found', [ $this, 'redirectOldDashboardSlug' ] );
+		add_action( 'admin_page_access_denied', [ $this, 'redirectOldDashboardSlug' ] );
+	}
+
+	/**
+	 * Help & Demos was at page=bcb-dashboard in earlier versions. WordPress
+	 * would say the page does not exist (or is not allowed); a bookmark to the
+	 * old address is sent to the screen instead.
+	 */
+	public function redirectOldDashboardSlug() {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a redirect only; nothing is changed.
+		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+
+		if ( 'bcb-dashboard' === $page && current_user_can( 'manage_options' ) ) {
+			wp_safe_redirect( admin_url( 'edit.php?post_type=bcb&page=business-card-block-dashboard' ) );
+			exit;
+		}
 	}
 
 	/**

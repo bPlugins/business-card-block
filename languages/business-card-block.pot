@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Business Card Block 2.2.0\n"
+"Project-Id-Version: Business Card Block 2.2.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/business-card-block\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-10T05:04:54+00:00\n"
+"POT-Creation-Date: 2026-12-10T08:41:16+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: business-card-block\n"
@@ -140,15 +140,15 @@ msgstr ""
 msgid "QR code with this card's contact details"
 msgstr ""
 
-#: includes/rootPlugin/AdminMenu.php:23
+#: includes/rootPlugin/AdminMenu.php:42
 msgid "Invalid request."
 msgstr ""
 
-#: includes/rootPlugin/AdminMenu.php:64
+#: includes/rootPlugin/AdminMenu.php:83
 msgid "Help & Demos - Business Card"
 msgstr ""
 
-#: includes/rootPlugin/AdminMenu.php:65
+#: includes/rootPlugin/AdminMenu.php:84
 msgid "Help & Demos"
 msgstr ""
 
@@ -179,7 +179,7 @@ msgstr ""
 #: includes/rootPlugin/elementor/CardWidget.php:34
 #: includes/rootPlugin/elementor/CardWidget.php:96
 #: includes/rootPlugin/Init.php:114
-#: build/admin-dashboard.js:1
+#: build/admin-dashboard.js:19
 msgid "Business Card"
 msgstr ""
 
@@ -209,37 +209,38 @@ msgid "Design"
 msgstr ""
 
 #: includes/rootPlugin/elementor/CardWidget.php:120
+#: build/admin-dashboard.js:20
+#: build/admin-dashboard.js:22
 #: build/blocks/card/index.js:1
 #: build/blocks/card/view.js:2
-#: build/admin-dashboard.js:1
 msgid "Default"
 msgstr ""
 
 #: includes/rootPlugin/elementor/CardWidget.php:121
+#: build/admin-dashboard.js:20
 #: build/blocks/card/index.js:1
 #: build/blocks/card/view.js:2
-#: build/admin-dashboard.js:1
 msgid "Minimal QR"
 msgstr ""
 
 #: includes/rootPlugin/elementor/CardWidget.php:122
+#: build/admin-dashboard.js:22
 #: build/blocks/card/index.js:1
 #: build/blocks/card/view.js:2
-#: build/admin-dashboard.js:1
 msgid "Theme 1"
 msgstr ""
 
 #: includes/rootPlugin/elementor/CardWidget.php:123
+#: build/admin-dashboard.js:22
 #: build/blocks/card/index.js:1
 #: build/blocks/card/view.js:2
-#: build/admin-dashboard.js:1
 msgid "Theme 2"
 msgstr ""
 
 #: includes/rootPlugin/elementor/CardWidget.php:124
+#: build/admin-dashboard.js:22
 #: build/blocks/card/index.js:1
 #: build/blocks/card/view.js:2
-#: build/admin-dashboard.js:1
 msgid "Theme 3"
 msgstr ""
 
@@ -469,6 +470,975 @@ msgstr ""
 
 #: build/admin-block-chooser.js:1
 msgid "Pick a design to start with. You can fully customise it afterwards."
+msgstr ""
+
+#. translators: 1: Number of demos, 2: Demo category name. <search /> is replaced with the search term.
+#: build/admin-dashboard.js:2
+#, js-format
+msgid "<strong>%1$d</strong> demo in %2$s matching \"<search />\""
+msgid_plural "<strong>%1$d</strong> demos in %2$s matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: Number of demos, 2: Demo category name.
+#: build/admin-dashboard.js:3
+#, js-format
+msgid "<strong>%1$d</strong> demo in %2$s"
+msgid_plural "<strong>%1$d</strong> demos in %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Number of demos. <search /> is replaced with the search term.
+#: build/admin-dashboard.js:4
+#, js-format
+msgid "<strong>%d</strong> demo matching \"<search />\""
+msgid_plural "<strong>%d</strong> demos matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: Number of demos.
+#: build/admin-dashboard.js:5
+#, js-format
+msgid "<strong>%d</strong> demo"
+msgid_plural "<strong>%d</strong> demos"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js:5
+msgid "Live Demos"
+msgstr ""
+
+#. translators: %s: Plugin name.
+#: build/admin-dashboard.js:6
+#, js-format
+msgid "See the %s in action"
+msgstr ""
+
+#: build/admin-dashboard.js:6
+msgid "Browse ready-made demos - click any card to open the live demo in a new tab."
+msgstr ""
+
+#: build/admin-dashboard.js:6
+msgid "Search demos…"
+msgstr ""
+
+#: build/admin-dashboard.js:6
+msgid "Clear search"
+msgstr ""
+
+#: build/admin-dashboard.js:6
+msgid "All"
+msgstr ""
+
+#: build/admin-dashboard.js:6
+msgid "No demos found"
+msgstr ""
+
+#: build/admin-dashboard.js:6
+msgid "Try a different search or category."
+msgstr ""
+
+#: build/admin-dashboard.js:6
+msgid "Open demo"
+msgstr ""
+
+#: build/admin-dashboard.js:6
+#: build/admin-dashboard.js:10
+msgid "Monthly"
+msgstr ""
+
+#: build/admin-dashboard.js:6
+#: build/admin-dashboard.js:10
+msgid "Yearly"
+msgstr ""
+
+#: build/admin-dashboard.js:6
+#: build/admin-dashboard.js:10
+msgid "Lifetime"
+msgstr ""
+
+#. translators: %d: Annual savings percentage.
+#: build/admin-dashboard.js:7
+#: build/admin-dashboard.js:12
+#, js-format
+msgid "Save %d%%"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+#: build/admin-dashboard.js:12
+msgid "Pricing"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Pick the plan that fits your project"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Same powerful features on every plan — just choose how many sites you need. Upgrade or downgrade any time."
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Same on every plan"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Everything you get, on every license"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Every feature is available on every license tier. The only difference is how many sites you can activate the plugin on."
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "14 days money back"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Risk-free purchase"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Lifetime updates"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Plugins updates"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "On every plan"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Priority support"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Get help when you need it"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Secure checkout"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Powered by Freemius"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Can I upgrade my plan later?"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Yes - you can upgrade any time from your account. We prorate the difference automatically."
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Will I receive updates if I purchase a lifetime license?"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Yes, a lifetime license holds lifetime updates and never expires, ensuring you always have access to the latest features and bug fixes without recurring fees."
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "What happens after my license expires?"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "The plugin keeps working forever. You only lose access to premium features, updates and premium support unless you renew."
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Do you offer refunds?"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Absolutely. Every plan is backed by a 14 days no-questions-asked money-back guarantee."
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "/mo"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "/yr"
+msgstr ""
+
+#: build/admin-dashboard.js:7
+msgid "Single Site"
+msgstr ""
+
+#. translators: %d: Number of sites.
+#: build/admin-dashboard.js:8
+#, js-format
+msgid "%d Site"
+msgid_plural "%d Sites"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js:8
+msgid "Unlimited Sites"
+msgstr ""
+
+#: build/admin-dashboard.js:8
+msgid "For solo creators"
+msgstr ""
+
+#: build/admin-dashboard.js:8
+msgid "For freelancers"
+msgstr ""
+
+#: build/admin-dashboard.js:8
+msgid "For agencies & enterprise"
+msgstr ""
+
+#: build/admin-dashboard.js:8
+msgid "Most Popular"
+msgstr ""
+
+#. translators: %s: Price per site.
+#: build/admin-dashboard.js:9
+#, js-format
+msgid "≈ $%s per site"
+msgstr ""
+
+#: build/admin-dashboard.js:9
+msgid "Use on every site you build."
+msgstr ""
+
+#. translators: %s: Monthly equivalent price.
+#: build/admin-dashboard.js:10
+#, js-format
+msgid "Billed yearly · $%s/mo"
+msgstr ""
+
+#: build/admin-dashboard.js:10
+msgid "One-time payment, pay once forever."
+msgstr ""
+
+#: build/admin-dashboard.js:10
+msgid "Billed monthly, cancel anytime."
+msgstr ""
+
+#: build/admin-dashboard.js:10
+msgid "No plans available right now."
+msgstr ""
+
+#: build/admin-dashboard.js:10
+msgid "Frequently asked questions"
+msgstr ""
+
+#: build/admin-dashboard.js:10
+msgid "/mo · billed monthly"
+msgstr ""
+
+#: build/admin-dashboard.js:10
+msgid "/yr · billed yearly"
+msgstr ""
+
+#: build/admin-dashboard.js:10
+msgid "one-time"
+msgstr ""
+
+#: build/admin-dashboard.js:10
+msgid "Compare"
+msgstr ""
+
+#: build/admin-dashboard.js:10
+msgid "Free vs Pro at a glance"
+msgstr ""
+
+#: build/admin-dashboard.js:10
+msgid "Everything the Pro version adds"
+msgstr ""
+
+#: build/admin-dashboard.js:10
+msgid "Upgrade to Pro and get every feature, future updates, and priority support — backed by a 14 days money-back guarantee."
+msgstr ""
+
+#: build/admin-dashboard.js:10
+msgid "Get Pro now →"
+msgstr ""
+
+#: build/admin-dashboard.js:10
+msgid "See exactly what the Pro version adds."
+msgstr ""
+
+#. translators: %d: Number of Pro-only features.
+#: build/admin-dashboard.js:11
+#, js-format
+msgid "<strong>%d</strong> feature is exclusive to Pro."
+msgid_plural "<strong>%d</strong> features are exclusive to Pro."
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/admin-dashboard.js:12
+msgid "Free forever — all the essentials to get started."
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Everything in Free, plus advanced features and priority support."
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "forever"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "You Already Have It"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Get Pro →"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Feature breakdown"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Filter features…"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Clear filter"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Feature"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+#: build/admin-dashboard.js:22
+msgid "Free"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+#: build/admin-dashboard.js:22
+msgid "Pro"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "No features match your search."
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Pro only"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Included"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Not included"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Required"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "All Blocks"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+#: build/blocks/card/index.js:1
+msgid "Loading..."
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Saved successfully!"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Failed to save"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Saving changes..."
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Search..."
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Activate All"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Deactivate All"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "No blocks found matching your search..."
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Plugin from bPlugins"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Toggle navigation"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Our Plugins"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Upgrade Pro"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Welcome"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Blocks"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Demos"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Feature Comparison"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Release Notes(Changelog)..."
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "View All"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Getting Started"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Pick how you'd like to embed your output — the steps below adapt to your editor."
+msgstr ""
+
+#: build/admin-dashboard.js:12
+#: build/admin-dashboard.js:21
+msgid "ShortCode"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Add a New Item"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Create your saved entry from your plugin's admin list — set the source, options, and design."
+msgstr ""
+
+#: build/admin-dashboard.js:12
+#: build/admin-dashboard.js:21
+msgid "Copy the Shortcode"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Each saved entry exposes a shortcode you can copy from the list table."
+msgstr ""
+
+#: build/admin-dashboard.js:12
+#: build/admin-dashboard.js:21
+msgid "Paste It Anywhere"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Drop the shortcode into any post, page, widget area, or theme template to render it."
+msgstr ""
+
+#: build/admin-dashboard.js:12
+#: build/admin-dashboard.js:21
+msgid "Gutenberg"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+#: build/admin-dashboard.js:21
+msgid "Open the Block Editor"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Edit any post or page where you want this plugin's output to appear."
+msgstr ""
+
+#: build/admin-dashboard.js:12
+#: build/admin-dashboard.js:21
+msgid "Insert the Block"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Click + (Add block), search for the plugin's block, and insert it."
+msgstr ""
+
+#: build/admin-dashboard.js:12
+#: build/admin-dashboard.js:21
+msgid "Configure Inline"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Tune options from the sidebar — every change previews live."
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Read the Full Documentation"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Browse guides, settings reference, and examples for every feature."
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Open Documentation →"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Get Started"
+msgstr ""
+
+#: build/admin-dashboard.js:12
+msgid "Layouts"
+msgstr ""
+
+#. translators: %s: the plugin name.
+#: build/admin-dashboard.js:13
+#, js-format
+msgid "Build faster in WordPress with %s — no code required."
+msgstr ""
+
+#: build/admin-dashboard.js:13
+msgid "this plugin"
+msgstr ""
+
+#: build/admin-dashboard.js:13
+msgid "Need any Assistance?"
+msgstr ""
+
+#: build/admin-dashboard.js:13
+msgid "Our Expert Support Team is always ready to help you out promptly."
+msgstr ""
+
+#: build/admin-dashboard.js:13
+#: build/blocks/card/index.js:1
+msgid "Contact Support"
+msgstr ""
+
+#: build/admin-dashboard.js:13
+msgid "Join Our Community"
+msgstr ""
+
+#: build/admin-dashboard.js:13
+msgid "Get tutorials, plugin updates, feature announcements, and support from other WordPress users."
+msgstr ""
+
+#: build/admin-dashboard.js:13
+msgid "Join Now →"
+msgstr ""
+
+#: build/admin-dashboard.js:13
+msgid "Request A Feature"
+msgstr ""
+
+#. translators: %s: the plugin name.
+#: build/admin-dashboard.js:14
+#, js-format
+msgid "Have an idea that would make %s even better? Let us know — we love hearing from you."
+msgstr ""
+
+#: build/admin-dashboard.js:14
+msgid "Submit Request →"
+msgstr ""
+
+#. translators: %s: the plugin name.
+#: build/admin-dashboard.js:15
+#, js-format
+msgid "Loving %s? ⭐"
+msgstr ""
+
+#: build/admin-dashboard.js:15
+msgid "We're a small team pouring our heart into this plugin — your honest review keeps us going and helps other WordPress creators discover it. It only takes 30 seconds, and it means the world to us. 🙏"
+msgstr ""
+
+#: build/admin-dashboard.js:15
+msgid "Leave a Review"
+msgstr ""
+
+#: build/admin-dashboard.js:15
+msgid "Plugin active"
+msgstr ""
+
+#: build/admin-dashboard.js:15
+msgid "Pro Plan"
+msgstr ""
+
+#: build/admin-dashboard.js:15
+msgid "Free Plan"
+msgstr ""
+
+#. translators: %s: the plugin version number.
+#: build/admin-dashboard.js:16
+#, js-format
+msgid "v%s"
+msgstr ""
+
+#. translators: %s: the plugin name.
+#: build/admin-dashboard.js:17
+#, js-format
+msgid "Welcome to %s"
+msgstr ""
+
+#: build/admin-dashboard.js:17
+msgid "Hi"
+msgstr ""
+
+#: build/admin-dashboard.js:17
+msgid "Watch the product walkthrough on YouTube (opens in a new tab)"
+msgstr ""
+
+#: build/admin-dashboard.js:17
+msgid "Watch quick start · 2 min"
+msgstr ""
+
+#: build/admin-dashboard.js:17
+msgid "View Demos"
+msgstr ""
+
+#: build/admin-dashboard.js:17
+msgid "Upgrade to Pro"
+msgstr ""
+
+#. translators: %s: the plugin name.
+#: build/admin-dashboard.js:18
+#, js-format
+msgid "Get more with %s Pro"
+msgstr ""
+
+#: build/admin-dashboard.js:18
+msgid "View Pricing Plan"
+msgstr ""
+
+#. translators: %s: the plugin name.
+#: build/admin-dashboard.js:19
+#, js-format
+msgid "%s Pro features"
+msgstr ""
+
+#. translators: %s: the plugin name, e.g. "Business Card Block Pro".
+#: build/admin-dashboard.js:20
+#, js-format
+msgid "%s - Display Business or Personal Info in Card Format"
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Show off your business card in multiple styles across your pages or posts, making your brand stand out and giving your audience an easy way to remember you."
+msgstr ""
+
+#: build/admin-dashboard.js:20
+msgid "Show off your business card in beautiful styles across your pages and posts — no code required."
+msgstr ""
+
+#: build/admin-dashboard.js:20
+#: build/blocks/card/index.js:1
+msgid "Themes"
+msgstr ""
+
+#. translators: %d: the theme number, e.g. "Theme 3".
+#: build/admin-dashboard.js:21
+#, js-format
+msgid "Theme %d"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Create a Business Card"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Go to <code>Business Cards → Add New</code>, design your card with the Business Card block, and publish."
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Add New Card"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "From the Business Cards list, copy the <code>[business_card_block id=\"…\"]</code> shortcode for your card."
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "View All Cards"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Drop the shortcode into any post, page, widget area, or theme template to render your business card."
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Edit any post or page where you want your business card to appear."
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Click <strong>+</strong> (Add block), search for <code>Business Card</code>, and insert it."
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Pick a theme and tune options from the sidebar — every change previews live."
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Elementor"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Create a Business Card first"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Build the card as a ShortCode entry — it carries the design across editors."
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Open the Elementor Editor"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Edit any page in Elementor where you want the business card."
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Use the ShortCode Widget"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Drop Elementor's ShortCode widget into a section and paste <code>[business_card_block id=\"X\"]</code> — your card renders instantly."
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Theme / PHP"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Build the Card"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Create the ShortCode entry as usual, then copy its ID."
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Manage Cards"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Drop into a Template File"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "In any theme template, call <code>echo do_shortcode('[business_card_block id=\"123\"]');</code> where you want the card."
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Style if Needed"
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Wrap the call in your own container to control width, spacing, or background per template."
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Five more designs, Themes 4 to 8."
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Typography, borders and shadows, and download button styling."
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Fourteen ready-made profession card blocks."
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Cards for doctors, lawyers, real estate agents, restaurants and salons."
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Cards for photographers, trainers, contractors, tutors and founders."
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Cards for architects, barbers, vets and car dealers."
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Each one with its own layout, colour presets and styling."
+msgstr ""
+
+#: build/admin-dashboard.js:21
+msgid "Start Now"
+msgstr ""
+
+#. translators: %s: name of a card design.
+#: build/admin-dashboard.js:22
+#, js-format
+msgid "%s (Pro)"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "See All Demos"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Theme 4"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Theme 5"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Theme 6"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Theme 7"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Theme 8"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Veterinarian Card"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Architect / Interior Designer Card"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Barber Card"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Automotive / Dealer Card"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Educator / Tutor Card"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "SaaS / Startup Founder Card"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Personal Trainer / Fitness Card"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Salon / Beauty Card"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Contractor / Trades Card"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Restaurant / Café Card"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Attorney / Legal Card"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Photographer / Creative Card"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Doctor / Medical Card"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Real Estate Agent Card"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Five card designs"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Contact details and social icons"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Scannable QR code"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Downloadable vCard and tap-to-call links"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Profile photo and company logo"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Card width, height, alignment and colours"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Entrance animations"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Search engine markup (Schema.org)"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Block, shortcode and Elementor widget"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Five more card designs, Themes 4 to 8"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Typography settings"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Card borders and shadows"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Social icon size and colour"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Download button styling"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Fourteen profession card blocks"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Buy Now ➜"
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "See what the Pro version adds to Business Card Block."
+msgstr ""
+
+#: build/admin-dashboard.js:22
+msgid "Want the Pro features?"
 msgstr ""
 
 #: build/blocks/card/index.js:1
@@ -1016,21 +1986,11 @@ msgid "Read Documentation"
 msgstr ""
 
 #: build/blocks/card/index.js:1
-#: build/admin-dashboard.js:1
-msgid "Contact Support"
-msgstr ""
-
-#: build/blocks/card/index.js:1
 msgid "Rate Plugin"
 msgstr ""
 
 #: build/blocks/card/index.js:1
 msgid "Other Plugins"
-msgstr ""
-
-#: build/blocks/card/index.js:1
-#: build/admin-dashboard.js:1
-msgid "Loading..."
 msgstr ""
 
 #: build/blocks/card/index.js:1
@@ -1207,11 +2167,6 @@ msgstr ""
 
 #: build/blocks/card/index.js:1
 msgid "Stagger Delay (s)"
-msgstr ""
-
-#: build/blocks/card/index.js:1
-#: build/admin-dashboard.js:1
-msgid "Themes"
 msgstr ""
 
 #: build/blocks/card/index.js:1
@@ -1687,384 +2642,6 @@ msgctxt "block keyword"
 msgid "address"
 msgstr ""
 
-#: build/admin-dashboard.js:1
-msgid "Powered by Freemius"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Blocks"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Saved successfully!"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Failed to save"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Saving changes..."
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "View All"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Search..."
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Activate All"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Deactivate All"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "No blocks found matching your search..."
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "All Blocks"
-msgstr ""
-
-#. 1: Number of demos, 2: Demo category name.
-#: build/admin-dashboard.js:1
-msgid "<strong>%1$d</strong> demo in %2$s"
-msgid_plural "<strong>%1$d</strong> demos in %2$s"
-msgstr[0] ""
-msgstr[1] ""
-
-#. %d: Number of demos. <search /> is replaced with the search term.
-#: build/admin-dashboard.js:1
-msgid "<strong>%d</strong> demo matching \"<search />\""
-msgid_plural "<strong>%d</strong> demos matching \"<search />\""
-msgstr[0] ""
-msgstr[1] ""
-
-#. %d: Number of demos.
-#: build/admin-dashboard.js:1
-msgid "<strong>%d</strong> demo"
-msgid_plural "<strong>%d</strong> demos"
-msgstr[0] ""
-msgstr[1] ""
-
-#: build/admin-dashboard.js:1
-msgid "Live Demos"
-msgstr ""
-
-#. %s: Plugin name.
-#: build/admin-dashboard.js:1
-msgid "See the %s in action"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Browse ready-made demos - click any card to open the live demo in a new tab."
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Search demos…"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Clear search"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "All"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "No demos found"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Try a different search or category."
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Open demo"
-msgstr ""
-
-#. 1: Number of demos, 2: Demo category name. <search /> is replaced with the search term.
-#: build/admin-dashboard.js:1
-msgid "<strong>%1$d</strong> demo in %2$s matching \"<search />\""
-msgid_plural "<strong>%1$d</strong> demos in %2$s matching \"<search />\""
-msgstr[0] ""
-msgstr[1] ""
-
-#: build/admin-dashboard.js:1
-msgid "Get Pro now →"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "See exactly what the Pro version adds."
-msgstr ""
-
-#. %d: Number of Pro-only features.
-#: build/admin-dashboard.js:1
-msgid "<strong>%d</strong> feature is exclusive to Pro."
-msgid_plural "<strong>%d</strong> features are exclusive to Pro."
-msgstr[0] ""
-msgstr[1] ""
-
-#. %d: Annual savings percentage.
-#: build/admin-dashboard.js:1
-msgid "Save %d%%"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Free forever — all the essentials to get started."
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Everything in Free, plus advanced features and priority support."
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "forever"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "You Already Have It"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Get Pro →"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Feature breakdown"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Filter features…"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Clear filter"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Feature"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Free"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Pro"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "No features match your search."
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Pro only"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Included"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Not included"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Monthly"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "/mo · billed monthly"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Yearly"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "/yr · billed yearly"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Lifetime"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "one-time"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Compare"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Free vs Pro at a glance"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Everything the Pro version adds"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Plugin from bPlugins"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Toggle navigation"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Our Plugins"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Upgrade Pro"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Pricing"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Pick the plan that fits your project"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Same on every plan"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Everything you get, on every license"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "14 days money back"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Risk-free purchase"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Lifetime updates"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Plugins updates"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "On every plan"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Priority support"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Get help when you need it"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Secure checkout"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Can I upgrade my plan later?"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Will I receive updates if I purchase a lifetime license?"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "What happens after my license expires?"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Do you offer refunds?"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Unlimited Sites"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Single Site"
-msgstr ""
-
-#. %d: Number of sites.
-#: build/admin-dashboard.js:1
-msgid "%d Site"
-msgid_plural "%d Sites"
-msgstr[0] ""
-msgstr[1] ""
-
-#: build/admin-dashboard.js:1
-msgid "For agencies & enterprise"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "For solo creators"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "For freelancers"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Most Popular"
-msgstr ""
-
-#. %s: Price per site.
-#: build/admin-dashboard.js:1
-msgid "≈ $%s per site"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Use on every site you build."
-msgstr ""
-
-#. %s: Monthly equivalent price.
-#: build/admin-dashboard.js:1
-msgid "Billed yearly · $%s/mo"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "One-time payment, pay once forever."
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Billed monthly, cancel anytime."
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "No plans available right now."
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Frequently asked questions"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "/mo"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "/yr"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Release Notes(Changelog)..."
-msgstr ""
-
 #: build/blocks/card/index.js:1
 msgid "Choose"
 msgstr ""
@@ -2101,452 +2678,4 @@ msgstr ""
 
 #: build/blocks/card/index.js:1
 msgid "Edit Image:"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "See what the Pro version adds to Business Card Block."
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Want the Pro features?"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Required"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Read the Full Documentation"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Browse guides, settings reference, and examples for every feature."
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Open Documentation →"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "ShortCode"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Add a New Item"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Copy the Shortcode"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Each saved entry exposes a shortcode you can copy from the list table."
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Paste It Anywhere"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Gutenberg"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Open the Block Editor"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Edit any post or page where you want this plugin's output to appear."
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Insert the Block"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Click + (Add block), search for the plugin's block, and insert it."
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Configure Inline"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Tune options from the sidebar — every change previews live."
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Getting Started"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Welcome"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Demos"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Feature Comparison"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Get Started"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Layouts"
-msgstr ""
-
-#. %s: the plugin name.
-#: build/admin-dashboard.js:1
-msgid "Build faster in WordPress with %s — no code required."
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "this plugin"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Plugin active"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Pro Plan"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Free Plan"
-msgstr ""
-
-#. %s: the plugin version number.
-#: build/admin-dashboard.js:1
-msgid "v%s"
-msgstr ""
-
-#. %s: the plugin name.
-#: build/admin-dashboard.js:1
-msgid "Welcome to %s"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Hi"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Watch the product walkthrough on YouTube (opens in a new tab)"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Watch quick start · 2 min"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "View Demos"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Upgrade to Pro"
-msgstr ""
-
-#. %s: the plugin name.
-#: build/admin-dashboard.js:1
-msgid "Get more with %s Pro"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "View Pricing Plan"
-msgstr ""
-
-#. %s: the plugin name.
-#: build/admin-dashboard.js:1
-msgid "%s Pro features"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Need any Assistance?"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Our Expert Support Team is always ready to help you out promptly."
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Join Our Community"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Join Now →"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Request A Feature"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Submit Request →"
-msgstr ""
-
-#. %s: the plugin name.
-#: build/admin-dashboard.js:1
-msgid "Loving %s? ⭐"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Leave a Review"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Theme / PHP"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Build the Card"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Create the ShortCode entry as usual, then copy its ID."
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Manage Cards"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Drop into a Template File"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Style if Needed"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Five more designs, Themes 4 to 8."
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Typography, borders and shadows, and download button styling."
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Fourteen ready-made profession card blocks."
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Cards for doctors, lawyers, real estate agents, restaurants and salons."
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Cards for photographers, trainers, contractors, tutors and founders."
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Cards for architects, barbers, vets and car dealers."
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Each one with its own layout, colour presets and styling."
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Start Now"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "See All Demos"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Theme 4"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Theme 5"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Theme 6"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Theme 7"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Theme 8"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Veterinarian Card"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Architect / Interior Designer Card"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Barber Card"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Automotive / Dealer Card"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Educator / Tutor Card"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "SaaS / Startup Founder Card"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Personal Trainer / Fitness Card"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Salon / Beauty Card"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Contractor / Trades Card"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Restaurant / Café Card"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Attorney / Legal Card"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Photographer / Creative Card"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Doctor / Medical Card"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Real Estate Agent Card"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Buy Now ➜"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Five card designs"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Contact details and social icons"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Scannable QR code"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Downloadable vCard and tap-to-call links"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Profile photo and company logo"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Card width, height, alignment and colours"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Entrance animations"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Search engine markup (Schema.org)"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Block, shortcode and Elementor widget"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Five more card designs, Themes 4 to 8"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Typography settings"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Card borders and shadows"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Social icon size and colour"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Download button styling"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Fourteen profession card blocks"
-msgstr ""
-
-#. %s: the plugin name, e.g. "Business Card Block Pro".
-#: build/admin-dashboard.js:1
-msgid "%s - Display Business or Personal Info in Card Format"
-msgstr ""
-
-#. %d: the theme number, e.g. "Theme 3".
-#: build/admin-dashboard.js:1
-msgid "Theme %d"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Create a Business Card"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "View All Cards"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Edit any post or page where you want your business card to appear."
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Pick a theme and tune options from the sidebar — every change previews live."
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Elementor"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Add New Card"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Create a Business Card first"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Build the card as a ShortCode entry — it carries the design across editors."
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Open the Elementor Editor"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Edit any page in Elementor where you want the business card."
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Use the ShortCode Widget"
 msgstr ""
