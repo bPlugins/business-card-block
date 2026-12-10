@@ -1,6 +1,6 @@
 <?php
 /**
- * [bcb] shortcode.
+ * [business_card_block] shortcode, also answering to [bcb].
  *
  * Renders a stored Business Card through the exact same block render path
  * Gutenberg uses, so themes, contact links, QR, vCard and schema all behave
@@ -9,7 +9,7 @@
  * @package BusinessCardBlock
  */
 
-namespace BCB;
+namespace BusinessCardBlock;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -43,7 +43,21 @@ class Shortcode {
 	 */
 	private $contact_atts = array( 'address', 'phone', 'email', 'website', 'whatsapp', 'telegram', 'imo', 'skype', 'wechat' );
 
+	/**
+	 * Cards being rendered right now, by post ID.
+	 *
+	 * A card post can hold any block, including a Shortcode block that shows
+	 * this card or a card that shows it. Each card is drawn once per chain,
+	 * the way WordPress guards synced patterns; without this the page would
+	 * recurse until PHP runs out of memory.
+	 *
+	 * @var bool[]
+	 */
+	private static $rendering = array();
+
 	function __construct() {
+		add_shortcode( 'business_card_block', array( $this, 'onAddShortcode' ) );
+
 		// [bcb] is short, but it is already pasted into posts and widgets, so
 		// it is kept for existing cards.
 		add_shortcode( 'bcb', array( $this, 'onAddShortcode' ) );
@@ -63,13 +77,13 @@ class Shortcode {
 				array_fill_keys( $this->contact_atts, '' )
 			),
 			is_array( $atts ) ? $atts : array(),
-			'bcb'
+			'business_card_block'
 		);
 
 		$post_id = absint( $atts['id'] );
 
 		if ( ! $post_id ) {
-			return $this->notice( __( 'Please provide a Business Card ID, for example [bcb id="12"].', 'business-card-block' ) );
+			return $this->notice( __( 'Please provide a Business Card ID, for example [business_card_block id="12"].', 'business-card-block' ) );
 		}
 
 		$post = get_post( $post_id );
@@ -87,6 +101,10 @@ class Shortcode {
 			return get_the_password_form( $post );
 		}
 
+		if ( isset( self::$rendering[ $post_id ] ) ) {
+			return '';
+		}
+
 		$blocks = parse_blocks( $post->post_content );
 
 		if ( empty( $blocks ) ) {
@@ -94,6 +112,11 @@ class Shortcode {
 		}
 
 		$overrides = $this->collect_overrides( $atts );
+
+		// Everything in the card post is drawn, the way a synced pattern is:
+		// the card editor accepts any block, and what it shows is what the
+		// shortcode shows.
+		self::$rendering[ $post_id ] = true;
 
 		$out = '';
 		foreach ( $blocks as $block ) {
@@ -110,13 +133,15 @@ class Shortcode {
 			$out .= render_block( $block );
 		}
 
+		unset( self::$rendering[ $post_id ] );
+
 		return $out;
 	}
 
 	/**
 	 * Whether the current visitor may see this card.
 	 *
-	 * Without this check, [bcb id="N"] would render drafts and privately
+	 * Without this check, [business_card_block id="N"] would render drafts and privately
 	 * published cards to anyone who could place a shortcode.
 	 *
 	 * @param \WP_Post $post Card post.
@@ -180,7 +205,7 @@ class Shortcode {
 			if ( '' === $atts[ $att ] ) {
 				continue;
 			}
-			$overrides['features'][ $feature ] = \BCB\Card\Model::bool( $atts[ $att ] );
+			$overrides['features'][ $feature ] = \BusinessCardBlock\Card\Model::bool( $atts[ $att ] );
 		}
 
 		foreach ( $this->contact_atts as $type ) {

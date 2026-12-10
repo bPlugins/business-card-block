@@ -54,7 +54,7 @@ const subtypeLabels = {
  * @return {{label: string, value: string}[]} Options for SelectControl.
  */
 export const subtypeOptions = (type) =>
-  (window.bcbContactTypes?.[type]?.subtypes || [])
+  (window.businessCardBlockContactTypes?.[type]?.subtypes || [])
     .filter((key) => subtypeLabels[key])
     .map((key) => ({ label: subtypeLabels[key], value: key }));
 
@@ -115,7 +115,7 @@ export const generalStyleTabs = [
  *
  * Read them through getOptions(): Business Card Block Pro, a separate
  * download, adds its own designs - and the components and CSS that draw them -
- * through the `bcb.design.options` filter.
+ * through the `businessCardBlock.design.options` filter.
  */
 const OPTIONS = {
   // The Design select in the block settings.
@@ -145,7 +145,7 @@ const OPTIONS = {
  */
 export const getOptions = (key) => {
   const base = OPTIONS[key] || [];
-  const list = applyFilters("bcb.design.options", base, key);
+  const list = applyFilters("businessCardBlock.design.options", base, key);
 
   return Array.isArray(list) ? list : base;
 };

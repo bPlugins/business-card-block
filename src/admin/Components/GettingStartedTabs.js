@@ -1,5 +1,24 @@
 import { useState } from 'react';
 import { __ } from '@wordpress/i18n';
+import { createInterpolateElement } from '@wordpress/element';
+
+/**
+ * A step's text, which may mark words with <strong> or <code>.
+ *
+ * Built as React elements, never as HTML: a translation can use those two
+ * tags and nothing else, and a malformed one shows as plain text.
+ */
+const StepText = ({ text }) => {
+    if ('string' !== typeof text) {
+        return null;
+    }
+
+    try {
+        return createInterpolateElement(text, { strong: <strong />, code: <code /> });
+    } catch (e) {
+        return text.replace(/<[^>]*>/g, '');
+    }
+};
 
 
 const ShortcodeIcon =<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width={16} height={16} fill='none' stroke='currentColor' strokeWidth={2} strokeLinecap='round' strokeLinejoin='round'>
@@ -56,7 +75,7 @@ const defaultTabs = () => [
  * @param {string}   [props.subtitle] - Defaults to a translated one-liner.
  * @param {Array}    [props.tabs]    - Array of { key, label, icon, steps:[{ num, title, body, link?:{ url, label } }] }.
  *                                     Falls back to defaultTabs() when empty.
- *                                     Step `body` is rendered with dangerouslySetInnerHTML so it can include inline <code>.
+ *                                     Step `body` may mark words with <strong> or <code> (see StepText).
  * @returns {JSX.Element}
  */
 const GettingStartedTabs = ({
@@ -75,41 +94,41 @@ const GettingStartedTabs = ({
 
     if (!resolvedTabs?.length) return null;
 
-    return <div className='bp3dGettingStarted bp3dGsTabbed bPlDashboardCard'>
-        <div className='bp3dGsHeader'>
+    return <div className='bcbGettingStarted bcbGsTabbed bPlDashboardCard'>
+        <div className='bcbGsHeader'>
             <h2>{resolvedTitle}</h2>
             <p>{resolvedSubtitle}</p>
         </div>
 
-        <div className='bp3dGsTabsNav' role='tablist'>
+        <div className='bcbGsTabsNav' role='tablist'>
             {resolvedTabs.map((tab, index) => (
                 <button
                     key={tab.key || index}
                     type='button'
                     role='tab'
                     aria-selected={active === index}
-                    className={`bp3dGsTab ${active === index ? 'isActive' : ''}`}
+                    className={`bcbGsTab ${active === index ? 'isActive' : ''}`}
                     onClick={() => setActive(index)}
                 >
-                    <span className='bp3dGsTabIcon'>{tab.icon}</span>
+                    <span className='bcbGsTabIcon'>{tab.icon}</span>
                     <span>{tab.label}</span>
                 </button>
             ))}
         </div>
 
-        <div className='bp3dGsTabsViewport'>
-            <div className='bp3dGsTabsTrack' style={{ transform: `translateX(-${active * 100}%)` }}>
+        <div className='bcbGsTabsViewport'>
+            <div className='bcbGsTabsTrack' style={{ transform: `translateX(-${active * 100}%)` }}>
                 {resolvedTabs.map((tab, tIdx) => (
-                    <div key={tab.key || tIdx} className='bp3dGsTabPanel' role='tabpanel' aria-hidden={active !== tIdx}>
-                        <div className='bp3dGsSteps'>
+                    <div key={tab.key || tIdx} className='bcbGsTabPanel' role='tabpanel' aria-hidden={active !== tIdx}>
+                        <div className='bcbGsSteps'>
                             {tab.steps?.map((step, sIdx) => (
-                                <div key={step.num || sIdx} className='bp3dGsStep'>
-                                    <span className='bp3dGsStepNum'>{step.num || sIdx + 1}</span>
+                                <div key={step.num || sIdx} className='bcbGsStep'>
+                                    <span className='bcbGsStepNum'>{step.num || sIdx + 1}</span>
 
-                                    <div className='bp3dGsStepBody'>
+                                    <div className='bcbGsStepBody'>
                                         <h3>{step.title}</h3>
-                                        <p dangerouslySetInnerHTML={{ __html: step.body }} />
-                                        {step.link && <a className='bp3dGsLink' href={step.link.url}>{step.link.label} →</a>}
+                                        <p><StepText text={step.body} /></p>
+                                        {step.link && <a className='bcbGsLink' href={step.link.url}>{step.link.label} →</a>}
                                     </div>
                                 </div>
                             ))}
@@ -119,13 +138,13 @@ const GettingStartedTabs = ({
             </div>
         </div>
 
-        <div className='bp3dGsDocs'>
+        <div className='bcbGsDocs'>
             <div>
                 <h3>{__('Read the Full Documentation', 'business-card-block')}</h3>
                 <p>{__('Browse guides, settings reference, and examples for every feature.', 'business-card-block')}</p>
             </div>
 
-            <a className='bp3dGsDocsBtn' href={resolvedDocs} target='_blank' rel='noopener noreferrer'>{__('Open Documentation →', 'business-card-block')}</a>
+            <a className='bcbGsDocsBtn' href={resolvedDocs} target='_blank' rel='noopener noreferrer'>{__('Open Documentation →', 'business-card-block')}</a>
         </div>
     </div>;
 };

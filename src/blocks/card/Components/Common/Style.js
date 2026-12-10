@@ -16,6 +16,7 @@ import { prefix } from "../../../../utils/data";
 import { qrStyleCSS } from "../../../../utils/qrStyle";
 import { qrModeCSS } from "../../../../utils/qrModeStyle";
 import { applyGoogleFonts } from "../../../../utils/googleFonts";
+import { safeStyleAttributes, cssColor, cssLength, cssNumber, cssOneOf, cssEasing } from "../../../../utils/cssSafe";
 
 // Before any card CSS is built, in the editor and on the front end.
 applyGoogleFonts();
@@ -31,12 +32,16 @@ const tools = { getBackgroundCSS, getBorderCSS, getShadowCSS, getSpaceCSS, getTy
  * @return {string} CSS.
  */
 const cssSlot = (slot, context) => {
-	const css = applyFilters(`bcb.design.css.${slot}`, "", { ...context, tools });
+	const css = applyFilters(`businessCardBlock.design.css.${slot}`, "", { ...context, tools });
 
 	return "string" === typeof css ? css : "";
 };
 
-const Style = ({ attributes, id }) => {
+const Style = ({ attributes: rawAttributes, id }) => {
+	// Every value below reaches the page's CSS: clear any that could leave its
+	// declaration first (see utils/cssSafe.js), then check each one written
+	// straight into a rule.
+	const attributes = safeStyleAttributes(rawAttributes);
 	const {
 		alignment,
 		width,
@@ -68,6 +73,8 @@ const Style = ({ attributes, id }) => {
 		downloadBtn,
 	} = businessCardStyles;
 
+	const animType = /^[a-z]+$/i.test(animations?.type || "") ? animations.type : "reveal";
+
 	const mainSl = `#${id}`;
 	const businessCardSl = `${mainSl} .${prefix}`;
 	const headerSl = `${businessCardSl} .header`;
@@ -95,13 +102,13 @@ const Style = ({ attributes, id }) => {
 		${getTypoCSS(`${mainSl} .bcb-download-btn`, downloadBtn?.typo)?.styles}
 
 		${mainSl}{
-			text-align: ${alignment};
-            --bcb-anim-duration: ${animations?.duration || 0.8}s;
-            --bcb-anim-delay: ${animations?.delay || 0.15}s;
-            --bcb-anim-stagger: ${animations?.stagger || 0.08}s;
-            --bcb-anim-easing: ${animations?.easing || 'cubic-bezier(0.22, 1, 0.36, 1)'};
-            --bcb-anim-intensity: ${animations?.intensity || 1};
-            --bcb-anim-name: bcbBranding${(animations?.type || 'reveal').charAt(0).toUpperCase() + (animations?.type || 'reveal').slice(1)};
+			text-align: ${cssOneOf(alignment, ["left", "center", "right", "justify", "start", "end"], "center")};
+            --bcb-anim-duration: ${cssNumber(animations?.duration, 0.8, 0, 10)}s;
+            --bcb-anim-delay: ${cssNumber(animations?.delay, 0.15, 0, 10)}s;
+            --bcb-anim-stagger: ${cssNumber(animations?.stagger, 0.08, 0, 10)}s;
+            --bcb-anim-easing: ${cssEasing(animations?.easing, 'cubic-bezier(0.22, 1, 0.36, 1)')};
+            --bcb-anim-intensity: ${cssNumber(animations?.intensity, 1, 0, 5)};
+            --bcb-anim-name: bcbBranding${animType.charAt(0).toUpperCase() + animType.slice(1)};
 		}
 
         ${!animations?.enable ? `
@@ -116,7 +123,7 @@ const Style = ({ attributes, id }) => {
 		${mainSl} .bcb-btn-container{
 			margin-top: 10px;
 
-		    text-align: ${downloadBtn?.position};
+		    text-align: ${cssOneOf(downloadBtn?.position, ["left", "center", "right"], "center")};
 		}
 		${mainSl} .bcb-download-btn{
 
@@ -127,10 +134,10 @@ const Style = ({ attributes, id }) => {
 		}
 
 		${businessCardSl}{
-			width: ${["0px", "0%", "0em", "0rem"].includes(width) ? "auto" : width};
+			width: ${["0px", "0%", "0em", "0rem"].includes(width) ? "auto" : cssLength(width, "auto")};
 			min-height: ${["0px", "0%", "0em", "0rem"].includes(businessCard?.height)
 						? "auto"
-						: businessCard?.height
+						: cssLength(businessCard?.height, "auto")
 					};
 			${getBackgroundCSS(background)}
 			padding: ${getSpaceCSS(padding)};
@@ -156,42 +163,42 @@ const Style = ({ attributes, id }) => {
 		}
 		${headerSl} .bcb-header-text {
 			display: grid;
-			justify-items: ${headerAlign};
+			justify-items: ${cssOneOf(headerAlign, ["start", "center", "end"], "start")};
 			width: 100%;
 		}
 		${headerSl} .name{
-			color: ${nameColor};
+			color: ${cssColor(nameColor)};
 		}
 		${headerSl} .title{
-			color: ${titleColor};
+			color: ${cssColor(titleColor)};
 		}
 		${headerSl} .tagline{
-			color: ${tagline?.color};
+			color: ${cssColor(tagline?.color)};
 		}
 		${businessCardSl} .company{
-			color: ${company?.color};
+			color: ${cssColor(company?.color)};
 		}
 		${headerSl} .separator{
 			${getSeparatorCSS(headerSep)}
 		}
 		${contactsSl} .icon{
 			${getColorsCSS(contactIconColors)}
-			font-size:${contactIconSize};
+			font-size:${cssLength(contactIconSize)};
 			
 		}
 		${contactsSl} .icon svg{
-			width:${contactIconSize};
-			height:${contactIconSize};
-			fill:${contactIconColors.color};
+			width:${cssLength(contactIconSize)};
+			height:${cssLength(contactIconSize)};
+			fill:${cssColor(contactIconColors?.color)};
 			
 		}
 		${contactsSl} .text{
-			color: ${contactTextColor};
+			color: ${cssColor(contactTextColor)};
 		}
 		${sidebarSl} .icon svg{
-			fill: ${socialIconColor};
-			width:${socialIconSize};
-			height:${socialIconSize};
+			fill: ${cssColor(socialIconColor)};
+			width:${cssLength(socialIconSize)};
+			height:${cssLength(socialIconSize)};
 
 		}
 		${cssSlot("theme", { attributes, mainSl, businessCardSl, headerSl, contactsSl, sidebarSl })}

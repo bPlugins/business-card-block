@@ -8,17 +8,16 @@ import {
 import { __ } from "@wordpress/i18n";
 
 import Demos from "../../../../bpl-tools/Admin/Demos";
-import Pricing from "../../../../bpl-tools/Admin/Pricing";
-import FeatureCompare from "../../../../bpl-tools/Admin/FeatureCompare";
-import OurPlugins from "../../../../bpl-tools/Admin/OurPlugins";
+// The Base versions take the plan data from this plugin (productInfo) and
+// make no request, so these screens contact no other site.
+import PricingBase from "../../../../bpl-tools/Admin/Pricing/Base";
+import FeatureCompareBase from "../../../../bpl-tools/Admin/FeatureCompare/Base";
 import Blocks from "../../../../bpl-tools/Admin/Blocks";
 
 import Layout from "./Layout";
 import Welcome from "./Welcome";
-import RemoteConsent from "./RemoteConsent";
-import { demoInfo, pricingInfo, proRoutes } from "../utils/data";
+import { demoInfo, pricingInfo, productInfo, proRoutes } from "../utils/data";
 
-const BPLUGINS_PRIVACY = "https://bplugins.com/privacy-policy/";
 
 const App = (props) => {
   const {
@@ -39,7 +38,7 @@ const App = (props) => {
     setStatus("loading");
 
     const formData = new FormData();
-    formData.append("action", "bcb_disabled_blocks");
+    formData.append("action", "business_card_block_disabled_blocks");
     formData.append("_wpnonce", disabledBlocksNonce);
     formData.append("data", JSON.stringify(updatedBlocks));
 
@@ -78,20 +77,7 @@ const App = (props) => {
           {!isPremium && (
             <Route
               path="pricing"
-              element={
-                <RemoteConsent
-                  id="bplugins-api"
-                  title={__("Pricing", "business-card-block")}
-                  host="api.bplugins.com"
-                  purpose={__(
-                    "Current Pro prices and plans are fetched from bPlugins.",
-                    "business-card-block"
-                  )}
-                  privacy={BPLUGINS_PRIVACY}
-                >
-                  <Pricing pricingInfo={pricingInfo(appProps)} options={{}} {...appProps} />
-                </RemoteConsent>
-              }
+              element={<PricingBase pricingInfo={pricingInfo(appProps)} options={{}} product={productInfo()} {...appProps} />}
             />
           )}
 
@@ -99,23 +85,13 @@ const App = (props) => {
             <Route
               path="feature-comparison"
               element={
-                <RemoteConsent
-                  id="bplugins-api"
-                  title={__("Feature comparison", "business-card-block")}
-                  host="api.bplugins.com"
-                  purpose={__(
-                    "The list of what is in each plan is fetched from bPlugins.",
-                    "business-card-block"
-                  )}
-                  privacy={BPLUGINS_PRIVACY}
-                >
-                  <FeatureCompare
-                    plans={["free", "pro"]}
-                    {...appProps}
-                    hero={{ description: __("See what the Pro version adds to Business Card Block.", "business-card-block") }}
-                    ctaBanner={{ title: __("Want the Pro features?", "business-card-block") }}
-                  />
-                </RemoteConsent>
+                <FeatureCompareBase
+                  plans={["free", "pro"]}
+                  product={productInfo()}
+                  {...appProps}
+                  hero={{ description: __("See what the Pro version adds to Business Card Block.", "business-card-block") }}
+                  ctaBanner={{ title: __("Want the Pro features?", "business-card-block") }}
+                />
               }
             />
           )}
@@ -123,24 +99,6 @@ const App = (props) => {
           {extraRoutes.map(({ path, element }) => (
             <Route key={path} path={path} element={element} />
           ))}
-
-          <Route
-            path="our-plugins"
-            element={
-              <RemoteConsent
-                id="wordpress-org-api"
-                title={__("Our plugins", "business-card-block")}
-                host="api.wordpress.org"
-                purpose={__(
-                  "The list of other bPlugins plugins, with their icons, is fetched from the WordPress.org plugin directory.",
-                  "business-card-block"
-                )}
-                privacy="https://wordpress.org/about/privacy/"
-              >
-                <OurPlugins {...appProps} />
-              </RemoteConsent>
-            }
-          />
 
           <Route path="*" element={<Navigate to="/welcome" replace />} />
         </Route>

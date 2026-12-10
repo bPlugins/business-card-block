@@ -31,7 +31,7 @@ const ContactItemSettings = ({
    * widget and the shortcode all show the same mark for the same type.
    */
   const onTypeChange = (val) => {
-    const table = window.bcbContactTypes || {};
+    const table = window.businessCardBlockContactTypes || {};
     const previous = table[type]?.icon;
     const next = table[val]?.icon;
     const isDefaultIcon = !icon?.svg || icon.svg === previous;

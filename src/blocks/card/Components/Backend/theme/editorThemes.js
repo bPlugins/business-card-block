@@ -15,8 +15,8 @@ import Theme3Editor from "./Theme3Editor";
 const EDITORS = { default: BusinessCardEditor, theme1: BusinessCardEditor, theme2: BusinessCardEditor, theme3: Theme3Editor };
 
 addFilter(
-  "bcb.design.themeComponents",
-  "bcb/editor-themes",
+  "businessCardBlock.design.themeComponents",
+  "business-card-block/editor-themes",
   (components) => ({
     ...components,
     ...Object.fromEntries(Object.entries(EDITORS).map(([theme, editor]) => [theme, { ...components[theme], editor }])),

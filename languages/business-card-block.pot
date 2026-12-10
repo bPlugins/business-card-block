@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-10T03:19:20+00:00\n"
+"POT-Creation-Date: 2026-12-10T05:04:54+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: business-card-block\n"
@@ -107,15 +107,15 @@ msgstr ""
 msgid "%1$s: %2$s"
 msgstr ""
 
-#: includes/Card/Model.php:86
-#: includes/rootPlugin/elementor/CardWidget.php:316
+#: includes/Card/Model.php:155
+#: includes/rootPlugin/elementor/CardWidget.php:321
 #: build/blocks/card/index.js:1
 #: build/blocks/card/index.js:2
 #: build/blocks/card/view.js:2
 msgid "Save Contact"
 msgstr ""
 
-#: includes/Card/Model.php:175
+#: includes/Card/Model.php:244
 #: build/blocks/card/index.js:1
 #: build/blocks/card/index.js:2
 #: build/blocks/card/view.js:2
@@ -144,11 +144,11 @@ msgstr ""
 msgid "Invalid request."
 msgstr ""
 
-#: includes/rootPlugin/AdminMenu.php:41
+#: includes/rootPlugin/AdminMenu.php:64
 msgid "Help & Demos - Business Card"
 msgstr ""
 
-#: includes/rootPlugin/AdminMenu.php:42
+#: includes/rootPlugin/AdminMenu.php:65
 msgid "Help & Demos"
 msgstr ""
 
@@ -171,217 +171,217 @@ msgid "Copy To Clipboard"
 msgstr ""
 
 #: includes/rootPlugin/Elementor.php:50
-#: includes/rootPlugin/Init.php:34
-#: includes/rootPlugin/Init.php:114
+#: includes/rootPlugin/Init.php:33
+#: includes/rootPlugin/Init.php:113
 msgid "Business Cards"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:29
-#: includes/rootPlugin/elementor/CardWidget.php:91
-#: includes/rootPlugin/Init.php:115
+#: includes/rootPlugin/elementor/CardWidget.php:34
+#: includes/rootPlugin/elementor/CardWidget.php:96
+#: includes/rootPlugin/Init.php:114
 #: build/admin-dashboard.js:1
 msgid "Business Card"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:72
+#: includes/rootPlugin/elementor/CardWidget.php:77
 #: build/blocks/card/index.js:1
 msgid "Card"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:78
+#: includes/rootPlugin/elementor/CardWidget.php:83
 msgid "Card Source"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:82
+#: includes/rootPlugin/elementor/CardWidget.php:87
 msgid "A saved Business Card"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:83
+#: includes/rootPlugin/elementor/CardWidget.php:88
 msgid "Build it here"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:95
+#: includes/rootPlugin/elementor/CardWidget.php:100
 msgid "Cards are managed under Business Cards in the admin menu."
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:103
+#: includes/rootPlugin/elementor/CardWidget.php:108
 msgid "Design"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:115
+#: includes/rootPlugin/elementor/CardWidget.php:120
 #: build/blocks/card/index.js:1
 #: build/blocks/card/view.js:2
 #: build/admin-dashboard.js:1
 msgid "Default"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:116
+#: includes/rootPlugin/elementor/CardWidget.php:121
 #: build/blocks/card/index.js:1
 #: build/blocks/card/view.js:2
 #: build/admin-dashboard.js:1
 msgid "Minimal QR"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:117
+#: includes/rootPlugin/elementor/CardWidget.php:122
 #: build/blocks/card/index.js:1
 #: build/blocks/card/view.js:2
 #: build/admin-dashboard.js:1
 msgid "Theme 1"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:118
+#: includes/rootPlugin/elementor/CardWidget.php:123
 #: build/blocks/card/index.js:1
 #: build/blocks/card/view.js:2
 #: build/admin-dashboard.js:1
 msgid "Theme 2"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:119
+#: includes/rootPlugin/elementor/CardWidget.php:124
 #: build/blocks/card/index.js:1
 #: build/blocks/card/view.js:2
 #: build/admin-dashboard.js:1
 msgid "Theme 3"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:138
+#: includes/rootPlugin/elementor/CardWidget.php:143
 msgid "Identity"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:146
+#: includes/rootPlugin/elementor/CardWidget.php:151
 msgid "Name"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:148
+#: includes/rootPlugin/elementor/CardWidget.php:153
 msgid "Jonathon Doe"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:155
+#: includes/rootPlugin/elementor/CardWidget.php:160
 #: build/blocks/card/index.js:2
 msgid "Job Title"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:157
+#: includes/rootPlugin/elementor/CardWidget.php:162
 msgid "Chief Executive Officer"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:164
-#: includes/rootPlugin/elementor/CardWidget.php:341
+#: includes/rootPlugin/elementor/CardWidget.php:169
+#: includes/rootPlugin/elementor/CardWidget.php:346
 #: build/blocks/card/index.js:1
 #: build/blocks/card/view.js:2
 msgid "Organization"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:172
+#: includes/rootPlugin/elementor/CardWidget.php:177
 #: build/blocks/card/index.js:1
 msgid "Avatar"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:189
+#: includes/rootPlugin/elementor/CardWidget.php:194
 msgid "Contact Methods"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:199
+#: includes/rootPlugin/elementor/CardWidget.php:204
 msgid "Type"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:209
+#: includes/rootPlugin/elementor/CardWidget.php:214
 msgid "Value"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:212
+#: includes/rootPlugin/elementor/CardWidget.php:217
 msgid "A phone number, email, URL, @username or app ID depending on the type."
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:232
+#: includes/rootPlugin/elementor/CardWidget.php:237
 msgid "Clickable contacts"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:235
+#: includes/rootPlugin/elementor/CardWidget.php:240
 msgid "Turns rows into tel:, mailto: and app links. IMO and WeChat get a copy button."
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:252
+#: includes/rootPlugin/elementor/CardWidget.php:257
 msgid "QR, vCard & SEO"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:260
+#: includes/rootPlugin/elementor/CardWidget.php:265
 #: build/blocks/card/index.js:2
 #: build/blocks/card/view.js:2
 msgid "Show QR code"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:269
+#: includes/rootPlugin/elementor/CardWidget.php:274
 msgid "QR encodes"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:273
+#: includes/rootPlugin/elementor/CardWidget.php:278
 #: build/blocks/card/index.js:1
 #: build/blocks/card/view.js:2
 msgid "Contact details (vCard)"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:274
+#: includes/rootPlugin/elementor/CardWidget.php:279
 #: build/blocks/card/index.js:1
 #: build/blocks/card/view.js:2
 msgid "This page's URL"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:275
-#: includes/rootPlugin/elementor/CardWidget.php:284
+#: includes/rootPlugin/elementor/CardWidget.php:280
+#: includes/rootPlugin/elementor/CardWidget.php:289
 #: build/blocks/card/index.js:1
 #: build/blocks/card/view.js:2
 msgid "Custom URL"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:293
+#: includes/rootPlugin/elementor/CardWidget.php:298
 msgid "QR size (px)"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:304
+#: includes/rootPlugin/elementor/CardWidget.php:309
 msgid "Show download button"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:314
+#: includes/rootPlugin/elementor/CardWidget.php:319
 msgid "Button label"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:324
+#: includes/rootPlugin/elementor/CardWidget.php:329
 #: build/blocks/card/index.js:1
 msgid "Output Schema.org markup"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:335
+#: includes/rootPlugin/elementor/CardWidget.php:340
 msgid "Describe as"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:339
+#: includes/rootPlugin/elementor/CardWidget.php:344
 #: build/blocks/card/index.js:1
 #: build/blocks/card/view.js:2
 msgid "Automatic"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:340
+#: includes/rootPlugin/elementor/CardWidget.php:345
 #: build/blocks/card/index.js:1
 #: build/blocks/card/view.js:2
 msgid "Person"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:342
+#: includes/rootPlugin/elementor/CardWidget.php:347
 #: build/blocks/card/index.js:1
 #: build/blocks/card/view.js:2
 msgid "Local Business"
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:390
+#: includes/rootPlugin/elementor/CardWidget.php:395
 msgid "Choose a Business Card to display."
 msgstr ""
 
-#: includes/rootPlugin/elementor/CardWidget.php:471
+#: includes/rootPlugin/elementor/CardWidget.php:480
 msgid "— Select —"
 msgstr ""
 
 #. translators: %d: card ID.
-#: includes/rootPlugin/elementor/CardWidget.php:487
+#: includes/rootPlugin/elementor/CardWidget.php:508
 #, php-format
 msgid "Card #%d"
 msgstr ""
@@ -390,31 +390,31 @@ msgstr ""
 msgid "Business Card Block is missing its compiled files (the build folder), so the block and its screens cannot load. Install the plugin from its release zip, or run npm install and npm run build in its folder."
 msgstr ""
 
-#: includes/rootPlugin/Init.php:116
+#: includes/rootPlugin/Init.php:115
 msgid "Add New"
 msgstr ""
 
-#: includes/rootPlugin/Init.php:117
+#: includes/rootPlugin/Init.php:116
 msgid "Add New Business Card"
 msgstr ""
 
-#: includes/rootPlugin/Init.php:118
+#: includes/rootPlugin/Init.php:117
 msgid "Edit Business Card"
 msgstr ""
 
-#: includes/rootPlugin/Init.php:119
+#: includes/rootPlugin/Init.php:118
 msgid "New Business Card"
 msgstr ""
 
-#: includes/rootPlugin/Init.php:120
+#: includes/rootPlugin/Init.php:119
 msgid "View Business Card"
 msgstr ""
 
-#: includes/rootPlugin/Init.php:121
+#: includes/rootPlugin/Init.php:120
 msgid "Search Business Cards"
 msgstr ""
 
-#: includes/rootPlugin/Init.php:122
+#: includes/rootPlugin/Init.php:121
 msgid "Sorry, we couldn't find the Business Card you are looking for."
 msgstr ""
 
@@ -430,12 +430,12 @@ msgstr ""
 msgid "Business card QR code preview"
 msgstr ""
 
-#: includes/rootPlugin/ShortCode.php:72
-msgid "Please provide a Business Card ID, for example [bcb id=\"12\"]."
+#: includes/rootPlugin/ShortCode.php:86
+msgid "Please provide a Business Card ID, for example [business_card_block id=\"12\"]."
 msgstr ""
 
 #. translators: %d: the requested card ID.
-#: includes/rootPlugin/ShortCode.php:79
+#: includes/rootPlugin/ShortCode.php:93
 #, php-format
 msgid "Business Card %d was not found."
 msgstr ""
@@ -1102,15 +1102,6 @@ msgid "Style:"
 msgstr ""
 
 #: build/blocks/card/index.js:1
-#: build/admin-dashboard.js:1
-msgid "Pro"
-msgstr ""
-
-#: build/blocks/card/index.js:1
-msgid "Get Pro"
-msgstr ""
-
-#: build/blocks/card/index.js:1
 msgid "Contact Type:"
 msgstr ""
 
@@ -1480,6 +1471,14 @@ msgid "Border and shadow settings are available in the Premium version."
 msgstr ""
 
 #: build/blocks/card/index.js:1
+msgid "Social icon size and colour are available in the Premium version."
+msgstr ""
+
+#: build/blocks/card/index.js:1
+msgid "Download button styling - position, typography, colours, border, radius and padding - is available in the Premium version."
+msgstr ""
+
+#: build/blocks/card/index.js:1
 msgid "Align:"
 msgstr ""
 
@@ -1533,22 +1532,6 @@ msgstr ""
 
 #: build/blocks/card/index.js:1
 msgid "Contact text typography is available in the Premium version."
-msgstr ""
-
-#: build/blocks/card/index.js:1
-msgid "Social Icons"
-msgstr ""
-
-#: build/blocks/card/index.js:1
-msgid "Set the size and colour of the social icons on the card."
-msgstr ""
-
-#: build/blocks/card/index.js:1
-msgid "Download Button"
-msgstr ""
-
-#: build/blocks/card/index.js:1
-msgid "Style the vCard download button: its position, typography, colours, border, radius and padding."
 msgstr ""
 
 #: build/blocks/card/index.js:1
@@ -1705,14 +1688,6 @@ msgid "address"
 msgstr ""
 
 #: build/admin-dashboard.js:1
-msgid "Activated"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Activating…"
-msgstr ""
-
-#: build/admin-dashboard.js:1
 msgid "Powered by Freemius"
 msgstr ""
 
@@ -1822,23 +1797,11 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: build/admin-dashboard.js:1
-msgid "Compare"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Free vs Pro at a glance"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Ready to unlock everything?"
-msgstr ""
-
-#: build/admin-dashboard.js:1
 msgid "Get Pro now →"
 msgstr ""
 
 #: build/admin-dashboard.js:1
-msgid "See exactly what unlocks when you upgrade."
+msgid "See exactly what the Pro version adds."
 msgstr ""
 
 #. %d: Number of Pro-only features.
@@ -1894,6 +1857,10 @@ msgid "Free"
 msgstr ""
 
 #: build/admin-dashboard.js:1
+msgid "Pro"
+msgstr ""
+
+#: build/admin-dashboard.js:1
 msgid "No features match your search."
 msgstr ""
 
@@ -1934,7 +1901,15 @@ msgid "one-time"
 msgstr ""
 
 #: build/admin-dashboard.js:1
-msgid "Loading feature comparison…"
+msgid "Compare"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Free vs Pro at a glance"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Everything the Pro version adds"
 msgstr ""
 
 #: build/admin-dashboard.js:1
@@ -1951,89 +1926,6 @@ msgstr ""
 
 #: build/admin-dashboard.js:1
 msgid "Upgrade Pro"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Activate"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Installing…"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Failed"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Install & Activate"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Active"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Fetching plugins from the WordPress directory…"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Made by bPlugins"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Discover more plugins from our team"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Search plugins…"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Sort by"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Popular"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Top Rated"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "A–Z"
-msgstr ""
-
-#. %d: Number of plugins. <search /> is replaced with the search term.
-#: build/admin-dashboard.js:1
-msgid "<strong>%d</strong> plugin matching \"<search />\""
-msgid_plural "<strong>%d</strong> plugins matching \"<search />\""
-msgstr[0] ""
-msgstr[1] ""
-
-#. %d: Number of plugins.
-#: build/admin-dashboard.js:1
-msgid "<strong>%d</strong> plugin"
-msgid_plural "<strong>%d</strong> plugins"
-msgstr[0] ""
-msgstr[1] ""
-
-#: build/admin-dashboard.js:1
-msgid "No plugins match"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Try a different keyword."
-msgstr ""
-
-#. %s: Plugin rating, e.g. 4.5.
-#: build/admin-dashboard.js:1
-msgid "%s out of 5"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Loading the latest pricing…"
 msgstr ""
 
 #: build/admin-dashboard.js:1
@@ -2212,27 +2104,11 @@ msgid "Edit Image:"
 msgstr ""
 
 #: build/admin-dashboard.js:1
-msgid "Feature comparison"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "The list of what is in each plan is fetched from bPlugins."
-msgstr ""
-
-#: build/admin-dashboard.js:1
 msgid "See what the Pro version adds to Business Card Block."
 msgstr ""
 
 #: build/admin-dashboard.js:1
 msgid "Want the Pro features?"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Our plugins"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Current Pro prices and plans are fetched from bPlugins."
 msgstr ""
 
 #: build/admin-dashboard.js:1
@@ -2313,24 +2189,6 @@ msgstr ""
 
 #: build/admin-dashboard.js:1
 msgid "Feature Comparison"
-msgstr ""
-
-#. %s: Host name, e.g. bblockswp.com.
-#: build/admin-dashboard.js:1
-msgid "This tab loads content from %s."
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Stop loading it"
-msgstr ""
-
-#: build/admin-dashboard.js:1
-msgid "Privacy policy"
-msgstr ""
-
-#. %s: Host name, e.g. bblockswp.com.
-#: build/admin-dashboard.js:1
-msgid "Load from %s"
 msgstr ""
 
 #: build/admin-dashboard.js:1
@@ -2577,6 +2435,66 @@ msgstr ""
 
 #: build/admin-dashboard.js:1
 msgid "Buy Now ➜"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Five card designs"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Contact details and social icons"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Scannable QR code"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Downloadable vCard and tap-to-call links"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Profile photo and company logo"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Card width, height, alignment and colours"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Entrance animations"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Search engine markup (Schema.org)"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Block, shortcode and Elementor widget"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Five more card designs, Themes 4 to 8"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Typography settings"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Card borders and shadows"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Social icon size and colour"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Download button styling"
+msgstr ""
+
+#: build/admin-dashboard.js:1
+msgid "Fourteen profession card blocks"
 msgstr ""
 
 #. %s: the plugin name, e.g. "Business Card Block Pro".

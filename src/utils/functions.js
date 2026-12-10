@@ -6,13 +6,13 @@ import { applyFilters } from "@wordpress/hooks";
  *
  * The presets of the designs this plugin draws are below. Business Card
  * Block Pro, a separate download, applies those of its own designs through
- * the `bcb.design.applyPreset` filter, which returns true once it has.
+ * the `businessCardBlock.design.applyPreset` filter, which returns true once it has.
  */
 export const themeSwitch = (theme = "", attributes) =>
   produce(attributes, (draft) => {
     draft["theme"] = theme;
 
-    if (applyFilters("bcb.design.applyPreset", false, draft, theme)) {
+    if (applyFilters("businessCardBlock.design.applyPreset", false, draft, theme)) {
       return;
     }
 

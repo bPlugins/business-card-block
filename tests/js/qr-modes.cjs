@@ -9,15 +9,17 @@ const load = (rel, stubs) => {
   src = src.replace(/^import \{([^}]*)\} from "[^"]*";$/gm, (m, names) => {
     return "const {" + names.replace(/\s+/g, " ").trim() + "} = __stubs;";
   });
-  src = src.replace(/^export const /gm, "module.exports.");
+  // Keep the local name too: a module may call its own exports.
+  src = src.replace(/^export const (\w+)/gm, "const $1 = module.exports.$1");
   src = src.replace(/^export default .*$/gm, "");
   const m = { exports: {} };
   new Function("module", "exports", "__stubs", src)(m, m.exports, stubs);
   return m.exports;
 };
 
-// Minimal stand-ins for the bpl-tools CSS helpers.
+// The real value checks, and minimal stand-ins for the bpl-tools CSS helpers.
 const stubs = {
+  ...load("src/utils/cssSafe.js", {}),
   getBackgroundCSS: (b) => (b && b.color ? "background-color: " + b.color + ";" : ""),
   getBorderCSS: (b) => (b && b.radius ? "border-radius: " + b.radius + ";" : ""),
   getShadowCSS: (s) => (s && s.blur ? "0 0 " + s.blur + " " + (s.color || "") : "none"),
@@ -143,6 +145,20 @@ ok(/new Blob\(\[vcard\.text\]/.test(runtimeSrc), "the blob is exactly the vCard 
 // The generated fixtures must match what the button produces.
 const genSrc = fs.readFileSync(path.join(plugin, "tests/manual/generate.php"), "utf8");
 ok(!/xEF.xBB.xBF/.test(genSrc), "the manual fixtures are written without a BOM");
+
+console.log("\n=== AUTHOR VALUES CANNOT LEAVE THEIR DECLARATION ===");
+const hostile = qrModeCSS({ ...base, width: "600px} body{display:none} x{", businessCard: { height: "1px;background:url(https://x.example/a.png)" }, qr: { enable: true, display: "flip" } }, "#c1");
+ok(!/body\{|url\(/.test(hostile), "a width or height that closes its rule never reaches the CSS", hostile);
+ok(/width: auto;/.test(hostile), "the bad width falls back to auto", hostile);
+const qrHostile = qrStyleCSSFn({ qr: { enable: true }, contactIconColors: { bg: "red;} body{display:none" }, titleColor: "#123456" }, "#c1");
+ok(!/body\{/.test(qrHostile), "a colour that closes its rule never reaches the QR tokens", qrHostile);
+ok(/--bcb-qr-accent: #123456;/.test(qrHostile), "the next valid colour is used instead", qrHostile);
+const { cssColor, cssLength, cssNumber, cssEasing, cssOneOf } = stubs;
+ok("#abc" === cssColor("#abc") && "rgba(0, 0, 0, .5)" === cssColor("rgba(0, 0, 0, .5)") && "" === cssColor("red;x:y"), "cssColor accepts colours only");
+ok("12px" === cssLength("12px") && "1.5rem" === cssLength("1.5rem") && "auto" === cssLength("12px}", "auto"), "cssLength accepts lengths only");
+ok(0.8 === cssNumber("x", 0.8) && 10 === cssNumber(99, 0, 0, 10), "cssNumber falls back and clamps");
+ok("cubic-bezier(0.22, 1, 0.36, 1)" === cssEasing("cubic-bezier(0.22, 1, 0.36, 1)") && "ease" === cssEasing("ease;}"), "cssEasing accepts timing functions only");
+ok("center" === cssOneOf("evil", ["left", "center"], "center"), "cssOneOf keeps to its list");
 
 console.log("\n========================================");
 console.log("  PASSED: " + pass + "    FAILED: " + fail);

@@ -98,6 +98,13 @@ module.exports = {
         enforce: "pre",
         use: [path.resolve(__dirname, "scripts/webpack/no-pro-badge-css.cjs")],
       },
+      // Rewords two "unlock" fallbacks in bpl-tools' FeatureCompare screen
+      // (scripts/webpack/feature-compare-text.cjs).
+      {
+        test: /[\\/]bpl-tools[\\/]Admin[\\/]FeatureCompare[\\/]Base\.js$/,
+        enforce: "pre",
+        use: [path.resolve(__dirname, "scripts/webpack/feature-compare-text.cjs")],
+      },
       ...defaultConfig.module.rules,
     ],
   },

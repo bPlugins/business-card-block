@@ -18,12 +18,12 @@ global $wpdb;
 
 // Cached QR codes (transients). business_card_block_qr_ is the current name,
 // bcb_qr_ the one earlier versions used.
-foreach ( array( 'business_card_block_qr_', 'bcb_qr_' ) as $bcb_uninstall_prefix ) {
-	foreach ( array( '_transient_', '_transient_timeout_' ) as $bcb_uninstall_kind ) {
+foreach ( array( 'business_card_block_qr_', 'bcb_qr_' ) as $business_card_block_uninstall_prefix ) {
+	foreach ( array( '_transient_', '_transient_timeout_' ) as $business_card_block_uninstall_kind ) {
 		$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- a one-off bulk delete; there is no API for deleting transients by prefix.
 			$wpdb->prepare(
 				"DELETE FROM {$wpdb->options} WHERE option_name LIKE %s",
-				$wpdb->esc_like( $bcb_uninstall_kind . $bcb_uninstall_prefix ) . '%'
+				$wpdb->esc_like( $business_card_block_uninstall_kind . $business_card_block_uninstall_prefix ) . '%'
 			)
 		);
 	}
@@ -33,25 +33,25 @@ foreach ( array( 'business_card_block_qr_', 'bcb_qr_' ) as $bcb_uninstall_prefix
 // every bPlugins plugin that used it, so only this plugin's entries go.
 delete_option( 'business-card-block-redirect' );
 
-$bcb_uninstall_accounts = get_option( 'fs_lite_accounts' );
+$business_card_block_uninstall_accounts = get_option( 'fs_lite_accounts' );
 
-if ( is_array( $bcb_uninstall_accounts ) ) {
-	foreach ( $bcb_uninstall_accounts as $bcb_uninstall_type => $bcb_uninstall_entries ) {
-		if ( is_array( $bcb_uninstall_entries ) ) {
-			unset( $bcb_uninstall_entries['business-card-block'] );
+if ( is_array( $business_card_block_uninstall_accounts ) ) {
+	foreach ( $business_card_block_uninstall_accounts as $business_card_block_uninstall_type => $business_card_block_uninstall_entries ) {
+		if ( is_array( $business_card_block_uninstall_entries ) ) {
+			unset( $business_card_block_uninstall_entries['business-card-block'] );
 		}
 
-		if ( empty( $bcb_uninstall_entries ) ) {
-			unset( $bcb_uninstall_accounts[ $bcb_uninstall_type ] );
+		if ( empty( $business_card_block_uninstall_entries ) ) {
+			unset( $business_card_block_uninstall_accounts[ $business_card_block_uninstall_type ] );
 		} else {
-			$bcb_uninstall_accounts[ $bcb_uninstall_type ] = $bcb_uninstall_entries;
+			$business_card_block_uninstall_accounts[ $business_card_block_uninstall_type ] = $business_card_block_uninstall_entries;
 		}
 	}
 
-	if ( empty( $bcb_uninstall_accounts ) ) {
+	if ( empty( $business_card_block_uninstall_accounts ) ) {
 		delete_option( 'fs_lite_accounts' );
 	} else {
-		update_option( 'fs_lite_accounts', $bcb_uninstall_accounts );
+		update_option( 'fs_lite_accounts', $business_card_block_uninstall_accounts );
 	}
 }
 

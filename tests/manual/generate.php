@@ -61,10 +61,10 @@ foreach ( array( 'Contacts', 'Model', 'VCard', 'QR', 'Schema', 'Render' ) as $c 
 	require_once $dir . $c . '.php';
 }
 
-use BCB\Card\Model;
-use BCB\Card\QR;
-use BCB\Card\Schema;
-use BCB\Card\VCard;
+use BusinessCardBlock\Card\Model;
+use BusinessCardBlock\Card\QR;
+use BusinessCardBlock\Card\Schema;
+use BusinessCardBlock\Card\VCard;
 
 $out = __DIR__;
 

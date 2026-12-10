@@ -76,7 +76,7 @@ function ok( $c, $l, $x = '' ) {
 	if ( $c ) { $pass++; echo "  PASS  $l\n"; } else { $fail++; echo "  FAIL  $l" . ( $x ? "  --> $x" : '' ) . "\n"; }
 }
 
-$rest = new BCB\Rest();
+$rest = new BusinessCardBlock\Rest();
 
 echo "\n=== ROUTE REGISTRATION ===\n";
 $rest->register_routes();
@@ -93,7 +93,7 @@ ok( true === $rest->can_preview(), 'a user who can edit posts may preview' );
 $GLOBALS['caps'] = array();
 $denied = $rest->can_preview();
 ok( is_wp_error( $denied ), 'anonymous request is refused' );
-ok( 'bcb_forbidden' === $denied->get_error_code(), 'refusal uses the expected error code' );
+ok( 'business_card_block_forbidden' === $denied->get_error_code(), 'refusal uses the expected error code' );
 $GLOBALS['caps'] = array( 'edit_posts' => true );
 
 echo "\n=== RESPONSE SHAPE THE EDITOR RENDERS FROM ===\n";

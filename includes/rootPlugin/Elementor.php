@@ -9,7 +9,7 @@
  * @package BusinessCardBlock
  */
 
-namespace BCB;
+namespace BusinessCardBlock;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -64,9 +64,9 @@ class Elementor {
 			return;
 		}
 
-		require_once BCB_DIR_PATH . 'includes/rootPlugin/elementor/CardWidget.php';
+		require_once BUSINESS_CARD_BLOCK_DIR_PATH . 'includes/rootPlugin/elementor/CardWidget.php';
 
-		$manager->register( new \BCB\Elementor\CardWidget() );
+		$manager->register( new \BusinessCardBlock\Elementor\CardWidget() );
 	}
 
 	/**
@@ -90,7 +90,7 @@ class Elementor {
 			"window.addEventListener('elementor/frontend/init',function(){"
 			. "if(!window.elementorFrontend||!window.elementorFrontend.hooks){return;}"
 			. "elementorFrontend.hooks.addAction('frontend/element_ready/bcb-business-card.default',function(\$scope){"
-			. "if(window.bcbMountCards&&\$scope&&\$scope[0]){window.bcbMountCards(\$scope[0]);}"
+			. "if(window.businessCardBlockMountCards&&\$scope&&\$scope[0]){window.businessCardBlockMountCards(\$scope[0]);}"
 			. "});});"
 		);
 	}

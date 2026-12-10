@@ -9,7 +9,7 @@
  * @package BusinessCardBlock
  */
 
-namespace BCB\Card;
+namespace BusinessCardBlock\Card;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;

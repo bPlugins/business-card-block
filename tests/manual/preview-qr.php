@@ -47,7 +47,7 @@ class WP_Error {
 $root = dirname( dirname( __DIR__ ) );
 require_once $root . '/includes/Card/QR.php';
 
-use BCB\Card\QR;
+use BusinessCardBlock\Card\QR;
 
 /**
  * A representative vCard payload, so the codes have realistic density.

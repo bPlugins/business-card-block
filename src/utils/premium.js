@@ -3,8 +3,8 @@
  *
  * Business Card Block Pro is a separate download. When it is installed and
  * active it loads its own scripts, which report themselves through the
- * `bcb.pro.active` filter and add the Pro designs and controls through the
- * other `bcb.*` filters. This plugin holds no licence check and draws no Pro
+ * `businessCardBlock.pro.active` filter and add the Pro designs and controls through the
+ * other `businessCardBlock.*` filters. This plugin holds no licence check and draws no Pro
  * control: the answer here only decides whether the block settings carry the
  * one-line "available in the Premium version" notes.
  *
@@ -14,10 +14,10 @@
 
 import { applyFilters } from "@wordpress/hooks";
 
-/* global bcbPricingUrl */
+/* global businessCardBlockPricingUrl */
 
-/** Prefix of this plugin's filters: `bcb.pro.active`, `bcb.editor.<slot>`, ... */
-export const NS = "bcb";
+/** Prefix of this plugin's filters: `businessCardBlock.pro.active`, `businessCardBlock.editor.<slot>`, ... */
+export const NS = "businessCardBlock";
 
 export const hasPro = () => Boolean(applyFilters(`${NS}.pro.active`, false));
 
@@ -26,12 +26,12 @@ export const PRICING_URL = "https://bplugins.com/products/business-card-block/pr
 /** Where the "Get Pro" links point; set by includes/rootPlugin/Enqueue.php. */
 export const getPricingUrl = () => {
   try {
-    if ("undefined" !== typeof bcbPricingUrl && bcbPricingUrl) {
-      return bcbPricingUrl;
+    if ("undefined" !== typeof businessCardBlockPricingUrl && businessCardBlockPricingUrl) {
+      return businessCardBlockPricingUrl;
     }
   } catch (e) {
     // Fall through to the public product page.
   }
 
-  return window?.bcbPricingUrl || PRICING_URL;
+  return window?.businessCardBlockPricingUrl || PRICING_URL;
 };

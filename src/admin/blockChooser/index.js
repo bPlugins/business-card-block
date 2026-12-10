@@ -39,7 +39,7 @@ const Chooser = () => {
 		};
 	}, []);
 
-	const { insertBlocks, updateSettings } = useDispatch(blockEditorStore);
+	const { insertBlocks } = useDispatch(blockEditorStore);
 
 	const [open, setOpen] = useState(false);
 	const [dismissed, setDismissed] = useState(false);
@@ -47,13 +47,6 @@ const Chooser = () => {
 	// Guards the auto-insert path so it runs at most once, even if this effect
 	// re-fires before the store reflects the freshly inserted block.
 	const handled = useRef(false);
-
-	// Lock the post to a single block: once a card is present, lock the editor
-	// so no further blocks can be inserted, moved, or removed. While empty the
-	// lock is released so the chooser (or default appender) can drop one in.
-	useEffect(() => {
-		updateSettings({ templateLock: blockCount >= 1 ? 'all' : false });
-	}, [blockCount, updateSettings]);
 
 	useEffect(() => {
 		// Once the post has any block, the picker has served its purpose.
@@ -137,10 +130,10 @@ const Chooser = () => {
 	);
 };
 
-registerPlugin('bcb-block-chooser', { render: Chooser });
+registerPlugin('business-card-block-chooser', { render: Chooser });
 
 /**
- * Show the "[bcb id=…]" copy-to-clipboard box (the ClipBoard component) above
+ * Show the "[business_card_block id=…]" copy-to-clipboard box (the ClipBoard component) above
  * every Business Card block while editing a `bcb` post. Centralised here so all
  * card blocks (free + pro) get an identical box without each block having to
  * render it itself.
@@ -165,10 +158,10 @@ const withShortcodeBox = createHigherOrderComponent((BlockEdit) => (props) => {
 
 	return (
 		<>
-			<ShortcodeClip shortCode={`[bcb id="${postId}"]`} />
+			<ShortcodeClip shortCode={`[business_card_block id="${postId}"]`} />
 			<BlockEdit {...props} />
 		</>
 	);
 }, 'withBcbShortcodeBox');
 
-addFilter('editor.BlockEdit', 'bcb/with-shortcode-box', withShortcodeBox);
+addFilter('editor.BlockEdit', 'business-card-block/with-shortcode-box', withShortcodeBox);

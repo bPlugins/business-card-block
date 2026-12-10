@@ -10,7 +10,7 @@
  * @package BusinessCardBlock
  */
 
-namespace BCB;
+namespace BusinessCardBlock;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -60,7 +60,7 @@ class Rest {
 	function can_preview() {
 		if ( ! current_user_can( 'edit_posts' ) ) {
 			return new \WP_Error(
-				'bcb_forbidden',
+				'business_card_block_forbidden',
 				__( 'You are not allowed to preview Business Cards.', 'business-card-block' ),
 				array( 'status' => rest_authorization_required_code() )
 			);
@@ -82,13 +82,13 @@ class Rest {
 			$attributes = array();
 		}
 
-		$model = \BCB\Card\Model::from_attributes( $attributes );
+		$model = \BusinessCardBlock\Card\Model::from_attributes( $attributes );
 
 		$response = array(
 			'contacts' => array(),
 			'vcard'    => null,
 			'qr'       => null,
-			'schema'   => \BCB\Card\Schema::build( $model ),
+			'schema'   => \BusinessCardBlock\Card\Schema::build( $model ),
 		);
 
 		foreach ( $model['contacts'] as $contact ) {
@@ -99,12 +99,12 @@ class Rest {
 			);
 		}
 
-		$vcard = \BCB\Card\VCard::build( $model );
+		$vcard = \BusinessCardBlock\Card\VCard::build( $model );
 
 		if ( '' !== $vcard ) {
 			$response['vcard'] = array(
 				'text'     => $vcard,
-				'filename' => \BCB\Card\VCard::filename( $model ),
+				'filename' => \BusinessCardBlock\Card\VCard::filename( $model ),
 			);
 		}
 
@@ -142,7 +142,7 @@ class Rest {
 				$text = $qr['custom'];
 				break;
 			default:
-				$text = \BCB\Card\VCard::build( $model, array( 'compact' => true ) );
+				$text = \BusinessCardBlock\Card\VCard::build( $model, array( 'compact' => true ) );
 				if ( '' === $text ) {
 					$text = $vcard;
 				}
@@ -153,7 +153,7 @@ class Rest {
 			return '';
 		}
 
-		$svg = \BCB\Card\QR::svg(
+		$svg = \BusinessCardBlock\Card\QR::svg(
 			$text,
 			array(
 				'size'  => $qr['size'],

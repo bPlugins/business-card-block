@@ -11,7 +11,7 @@ const allDemos = "https://bblockswp.com/demo/business-card-all-demos/";
  *
  * `business/card` is the plugin's one block and always on. Business Card
  * Block Pro, a separate download, lists its own profession blocks here through
- * the `bcb.dashboard.blocks` filter (see utils/data.js).
+ * the `businessCardBlock.dashboard.blocks` filter (see utils/data.js).
  *
  * `name` MUST match the registered block name so enable/disable persistence
  * (bcbDisabledBlocks) lines up with Init.php registration.

@@ -10,8 +10,8 @@
  * - ProSlot: the point in a panel where Pro, when it is installed, puts its own
  *   controls (`<ns>.editor.<name>` filter). Empty here.
  * - PremiumOnlyPanel: a panel that exists only in Pro (`<ns>.editor.panel.<slot>`
- *   filter). Without Pro, a closed panel with a Premium badge holding a short
- *   description and a link to the plans - no controls.
+ *   filter). Without Pro it renders nothing: no placeholder panel and no badge.
+ *   What Pro adds there is said in a PremiumNote instead.
  * - ProCard: the card at the bottom of the settings - the Pro version for free
  *   users, support for Pro users.
  *
@@ -23,13 +23,8 @@
  */
 
 import { applyFilters } from "@wordpress/hooks";
-import { PanelBody } from "@wordpress/components";
 
 import { Notice } from "../../../bpl-tools/Components";
-// Straight from their modules: the ProControls barrel also carries the locked
-// controls and the upgrade pop-up, which this plugin never uses.
-import PremiumBadge from "../../../bpl-tools/ProControls/PremiumPanel/PremiumBadge";
-import PremiumPanel from "../../../bpl-tools/ProControls/PremiumPanel";
 import Button from "../../../bpl-tools/Components/Button/Button";
 // The look of bpl-tools' AdvertiseCard, without its built-in wording.
 import "../../../bpl-tools/ProControls/AdvertiseCard/style.scss";
@@ -65,41 +60,14 @@ export const ProSlot = ({ name, children = null, ...props }) =>
 /**
  * A panel that exists only in the Pro version.
  *
- * Pro supplies the whole panel through the `<ns>.editor.panel.<slot>` filter.
- * Without it this is a closed panel holding a short description and a link to
- * the plans - no controls.
+ * Pro supplies the whole panel through the `<ns>.editor.panel.<slot>` filter;
+ * without Pro this renders nothing at all - no placeholder panel, no badge. The
+ * settings say what Pro adds there in a PremiumNote.
  *
  * @param {Object} props
- * @param {string} props.slot        Panel slot name.
- * @param {string} props.title       Panel title.
- * @param {string} props.description What the Pro panel does.
- * @param {string} props.className   Panel class names.
+ * @param {string} props.slot Panel slot name.
  */
-export const PremiumOnlyPanel = ({ slot, title, description, className = "bPlPanelBody", ...props }) => {
-  const panel = applyFilters(`${NS}.editor.panel.${slot}`, null, props);
-
-  if (panel) {
-    return panel;
-  }
-
-  if (hasPro()) {
-    return null;
-  }
-
-  return (
-    <PanelBody
-      className={className}
-      title={
-        <>
-          {title} <PremiumBadge />
-        </>
-      }
-      initialOpen={false}
-    >
-      <PremiumPanel title={title} description={description} pricingUrl={getPricingUrl()} />
-    </PanelBody>
-  );
-};
+export const PremiumOnlyPanel = ({ slot, ...props }) => applyFilters(`${NS}.editor.panel.${slot}`, null, props) || null;
 
 /**
  * The card at the bottom of the block settings: the Pro version for free

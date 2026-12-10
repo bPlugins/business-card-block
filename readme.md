@@ -9,7 +9,7 @@
 
 > This is the source of [Business Card Block](https://wordpress.org/plugins/business-card-block/) as published on WordPress.org.
 >
-> **Build:** clone this repository and [bpl-tools at v2.1.0](https://github.com/bPlugins/bpl-tools/tree/v2.1.0) side by side in the same folder, then run `npm install` and `npm run build` here. The compiled files land in `build/`.
+> **Build:** clone this repository and [bpl-tools at v2.2.0](https://github.com/bPlugins/bpl-tools/tree/v2.2.0) side by side in the same folder. Run `npm install --legacy-peer-deps` in `bpl-tools`, whose files resolve their imports from its own `node_modules`, then `npm install` and `npm run build` here. The compiled files land in `build/`.
 
 # Business Card Block — Changelog
 
@@ -23,6 +23,9 @@
 - Deleting the plugin removes its cached QR codes, the Blocks screen setting and what earlier versions' opt-in screen stored. Your business cards are kept.
 
 ### Bug Fixes
+- A card that shows itself through a Shortcode block no longer repeats until the page fails.
+- The Start Now button on Help & Demos works when WordPress is installed in a subfolder.
+- The Elementor widget lists every card, not only the first 100.
 - The plugin no longer fails to load on PHP 7.2 because of a trailing comma in the admin menu code.
 - A copy of the plugin without its compiled files, such as GitHub's source download, now shows a notice saying how to get the built plugin instead of stopping with a critical error on its screens.
 - Removed a debugging line that wrote the current admin screen to the error log on every admin page.
@@ -30,9 +33,17 @@
 ### Tweaks
 - Nothing in this plugin checks for a licence or shows a locked setting. Themes 4 to 8, typography, borders and shadows, Theme 8's header styling, social icon styling, the download button's styling and the fourteen profession card blocks ship only in Business Card Block Pro, a separate download. Where the block settings have a Pro addition, they say so in one line.
 - A card saved with a Pro design shows in the Default design when Business Card Block Pro is not active.
-- The Help & Demos screen loads nothing from another site until you ask. Its logo now ships with the plugin, each demo opens on the demo site in a new tab, and the Pricing, Feature Comparison and Our Plugins tabs each wait for you to choose to load them.
+- The Help & Demos screen loads nothing from another site. Its logo now ships with the plugin, each demo opens on the demo site in a new tab, and the Pricing and Feature Comparison tabs come with their plan data instead of fetching it.
 - Messages about the Pro version now describe what it adds.
-- The Font Awesome stylesheet is registered as bcb-font-awesome, so another plugin's copy of Font Awesome can no longer take its place.
+- The Font Awesome stylesheet is registered as business-card-block-font-awesome, so another plugin's copy of Font Awesome can no longer take its place.
+- Updated Font Awesome Free to 6.7.2, with its smaller WOFF2 font files.
+- The plugin's code names now share the business_card_block prefix: its constants, PHP namespace (BusinessCardBlock), hooks, AJAX action, script handles and browser globals. The shortcode is now [business_card_block]; [bcb] keeps working.
+- A card post can hold any block, and the editor no longer locks the post once a card is in it. The shortcode shows everything in the card post.
+- Style values saved with a card - colours, sizes, alignment and animation timing - are checked before they reach the page's CSS.
+- Panels that only Business Card Block Pro fills no longer appear in the block settings; one line in the Card panel says what Pro adds there.
+- The Blocks screen setting stores only names of this plugin's blocks.
+- The Getting Started steps are built without raw HTML, so a translation can only add bold or code formatting.
+- The Help & Demos banner names the five card designs.
 - The Business Cards list, the Help & Demos screen and the shortcode's "Copied" message can now be translated.
 - The text of the shared bPlugins components on the block and the Help & Demos screen can now be translated.
 - A walkthrough video on the Help & Demos screen opens on YouTube in a new tab instead of playing inside the screen.
@@ -43,6 +54,7 @@
 
 ### Changes
 - Removed - The opt-in screen (Freemius Lite). The plugin no longer asks to share usage data after activation and sends none.
+- Removed - The Our Plugins screen.
 - Removed - The Black Friday banner, sale page and plugin-row link.
 
 ## 2.1.9 — 3 December 2026
@@ -58,7 +70,7 @@
 
 ### Tweaks
 - Demo titles, Pro feature descriptions and the pricing button now read from the translation files like the rest of the plugin.
-- Updated Freemius Lite, the opt-in screen.
+- Updated the Freemius SDK to 2.13.5.
 
 ## 2.1.7 — 13 October 2026
 
@@ -75,7 +87,7 @@
 - Fixed the tooling that builds the translation template, which had been writing it under a name and text domain WordPress does not look for.
 - The fourteen industry card blocks had been left on an older version number than the plugin itself; all blocks now report the release they ship in.
 - Cut roughly 1 MB from every block's editor assets by no longer bundling a code editor the plugin does not use. The download is smaller and the block editor loads less on every page.
-- Updated Freemius Lite, the opt-in screen.
+- Updated the Freemius SDK to 2.13.4.
 
 ## 2.1.6 — 14 September 2026
 

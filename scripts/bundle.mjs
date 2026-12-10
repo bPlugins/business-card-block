@@ -57,7 +57,7 @@ const SKIP_DIRS = new Set(["node_modules", "src", "scripts", "tests", "docs", ..
 
 /** Root-level files never shipped. */
 const SKIP_FILES = new Set([
-  "package.json", "package-lock.json", "webpack.config.js",
+  "package.json", "package-lock.json", "webpack.config.js", "babel.config.js",
   ".gitignore", ".distignore", ".eslintrc.js", ".editorconfig", ".generated-free-build",
   "readme.md", "todo.txt", "commitmessage.md",
   // Licence key material.

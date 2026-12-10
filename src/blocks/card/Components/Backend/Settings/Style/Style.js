@@ -37,7 +37,7 @@ import { IMAGE_FEATURES } from "../../../../../../utils/constants";
  * Lists the settings this plugin draws. Business Card Block Pro, a separate
  * download, adds its own - typography, borders and shadows, the styling of
  * its own designs and of the download button - through the ProSlot and
- * PremiumOnlyPanel filters (`bcb.editor.<slot>`, `bcb.editor.panel.<slot>`).
+ * PremiumOnlyPanel filters (`businessCardBlock.editor.<slot>`, `businessCardBlock.editor.panel.<slot>`).
  * Without it, each panel says in one line what Pro adds there.
  */
 const Style = ({ attributes, setAttributes }) => {
@@ -100,6 +100,18 @@ const Style = ({ attributes, setAttributes }) => {
         <PremiumNote>
           {__("Border and shadow settings are available in the Premium version.", "business-card-block")}
         </PremiumNote>
+
+        {theme === "theme3" && (
+          <PremiumNote>
+            {__("Social icon size and colour are available in the Premium version.", "business-card-block")}
+          </PremiumNote>
+        )}
+
+        {businessCard?.isDownloadBtn && (
+          <PremiumNote>
+            {__("Download button styling - position, typography, colours, border, radius and padding - is available in the Premium version.", "business-card-block")}
+          </PremiumNote>
+        )}
       </PanelBody>
 
       <PanelBody
@@ -251,21 +263,11 @@ const Style = ({ attributes, setAttributes }) => {
       </PanelBody>
 
       {theme === "theme3" && (
-        <PremiumOnlyPanel
-          slot="socialIcons"
-          title={__("Social Icons", "business-card-block")}
-          description={__("Set the size and colour of the social icons on the card.", "business-card-block")}
-          {...slotProps}
-        />
+        <PremiumOnlyPanel slot="socialIcons" {...slotProps} />
       )}
 
       {businessCard?.isDownloadBtn && (
-        <PremiumOnlyPanel
-          slot="downloadButton"
-          title={__("Download Button", "business-card-block")}
-          description={__("Style the vCard download button: its position, typography, colours, border, radius and padding.", "business-card-block")}
-          {...slotProps}
-        />
+        <PremiumOnlyPanel slot="downloadButton" {...slotProps} />
       )}
 
       <PanelBody

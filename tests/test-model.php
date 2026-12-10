@@ -53,10 +53,10 @@ require_once $dir . 'VCard.php';
 require_once $dir . 'QR.php';
 require_once $dir . 'Schema.php';
 
-use BCB\Card\Contacts;
-use BCB\Card\Model;
-use BCB\Card\VCard;
-use BCB\Card\Schema;
+use BusinessCardBlock\Card\Contacts;
+use BusinessCardBlock\Card\Model;
+use BusinessCardBlock\Card\VCard;
+use BusinessCardBlock\Card\Schema;
 
 $pass = 0; $fail = 0;
 function ok( $cond, $label, $extra = '' ) {
@@ -384,7 +384,7 @@ ok( true === Model::from_attributes( array() )['links']['contacts'], 'contact li
 ok( false === Model::from_attributes( array() )['features']['qr']['enabled'], 'QR off by default' );
 
 echo "\n=== 7. QR END-TO-END ===\n";
-$qrsvg = BCB\Card\QR::svg( $compact, array( 'size' => 140, 'title' => 'QR' ) );
+$qrsvg = BusinessCardBlock\Card\QR::svg( $compact, array( 'size' => 140, 'title' => 'QR' ) );
 ok( ! is_wp_error( $qrsvg ), 'compact vCard encodes without error' );
 if ( ! is_wp_error( $qrsvg ) ) {
 	ok( 0 === strpos( $qrsvg, '<svg' ), 'returns an <svg> element' );
@@ -393,7 +393,7 @@ if ( ! is_wp_error( $qrsvg ) ) {
 	ok( false !== strpos( $qrsvg, 'aria-labelledby' ), 'titled QR is aria-labelledby' );
 	echo "  QR SVG bytes for compact vCard (" . strlen( $compact ) . "B payload): " . strlen( $qrsvg ) . "\n";
 }
-$hidden = BCB\Card\QR::svg( 'https://example.com', array( 'size' => 140 ) );
+$hidden = BusinessCardBlock\Card\QR::svg( 'https://example.com', array( 'size' => 140 ) );
 ok( false !== strpos( $hidden, 'aria-hidden="true"' ), 'untitled QR is aria-hidden' );
 
 
@@ -467,6 +467,34 @@ ok( 'top-right' === $rv( array( 'enable' => true, 'triggerPosition' => 'middle' 
 // value that cleans up to a real mode is accepted rather than discarded.
 ok( 'reveal' === $rv( array( 'enable' => true, 'display' => 'REVEAL!!' ) )['display'], 'a mode that sanitises to a real value is accepted' );
 ok( 'standard' === $rv( array( 'enable' => true, 'display' => 'flip-mode!!' ) )['display'], 'a mode that cannot sanitise to a real value falls back to standard' );
+
+echo "\n=== STYLE VALUES (style_safe) ===\n";
+$safe = BusinessCardBlock\Card\Model::style_safe( array(
+	'name'               => 'Tom & Jerry; "Ltd"',
+	'width'              => '600px} body{display:none} x{',
+	'alignment'          => 'center',
+	'nameColor'          => 'red;background:url(https://tracker.example/x.png)',
+	'titleColor'         => '#828282',
+	'background'         => array( 'color' => 'linear-gradient(90deg, #3b82f6 0%, #1e40af 100%)' ),
+	'shadow'             => array( 'color' => '#4527a480', 'blur' => '10px' ),
+	'businessCardStyles' => array( 'socialIconColor' => '#fff', 'downloadBtn' => array( 'position' => 'center</style><script>alert(1)</script>' ) ),
+	'animations'         => array( 'easing' => 'ease;} *{color:red', 'duration' => 0.8 ),
+	'businessCard'       => array( 'height' => '0px;x', 'tagline' => "Let's go; now", 'company' => 'A & B' ),
+	'company'            => 'Holloway &amp; Sterling',
+) );
+ok( '' === $safe['width'], 'a width that closes its rule is dropped' );
+ok( '' === $safe['nameColor'], 'a colour carrying url() is dropped' );
+ok( '' === $safe['businessCardStyles']['downloadBtn']['position'], 'a nested value that ends the style element is dropped' );
+ok( '' === $safe['animations']['easing'], 'an easing that ends its declaration is dropped' );
+ok( 0.8 === $safe['animations']['duration'], 'numbers are kept as they are' );
+ok( '' === $safe['businessCard']['height'], 'the card height is checked too' );
+ok( '#828282' === $safe['titleColor'] && 'center' === $safe['alignment'], 'plain colours and keywords are kept' );
+ok( 'linear-gradient(90deg, #3b82f6 0%, #1e40af 100%)' === $safe['background']['color'], 'gradients are kept' );
+ok( '#4527a480' === $safe['shadow']['color'] && '10px' === $safe['shadow']['blur'], 'shadow values are kept' );
+ok( 'Tom & Jerry; "Ltd"' === $safe['name'], 'the name is text, not CSS, and is kept' );
+ok( "Let's go; now" === $safe['businessCard']['tagline'] && 'A & B' === $safe['businessCard']['company'], 'the tagline and company are kept' );
+ok( 'Holloway &amp; Sterling' === $safe['company'], "a Pro design's own text is kept" );
+ok( array() === BusinessCardBlock\Card\Model::style_safe( 'not an array' ), 'anything but an array gives an empty set' );
 
 echo "\n========================================\n";
 echo "  PASSED: $pass    FAILED: $fail\n";

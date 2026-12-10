@@ -3,8 +3,8 @@
  *
  * This plugin draws the designs listed in src/utils/options.js. Business Card
  * Block Pro, a separate download, adds its own designs - their components
- * through the `bcb.design.themeComponents` filter, their names through
- * `bcb.design.options`. A card saved with a design this install does not draw
+ * through the `businessCardBlock.design.themeComponents` filter, their names through
+ * `businessCardBlock.design.options`. A card saved with a design this install does not draw
  * is shown in the Default design.
  */
 
@@ -30,7 +30,7 @@ const THEME_COMPONENTS = {
 
 /** Every design this install draws, keyed by its slug. */
 export const getThemeComponents = () => {
-  const components = applyFilters("bcb.design.themeComponents", THEME_COMPONENTS);
+  const components = applyFilters("businessCardBlock.design.themeComponents", THEME_COMPONENTS);
 
   return components && "object" === typeof components ? components : THEME_COMPONENTS;
 };

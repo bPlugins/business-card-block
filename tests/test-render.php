@@ -71,7 +71,7 @@ $attrs = array(
 
 echo "\n=== FULL RENDER OUTPUT (truncated) ===\n";
 $t0   = microtime( true );
-$html = \BCB\Card\Render::card( $attrs );
+$html = \BusinessCardBlock\Card\Render::card( $attrs );
 $t1   = microtime( true );
 echo substr( preg_replace( '/(<path[^>]*d=")[^"]{80,}"/', '$1...TRUNCATED..."', $html ), 0, 1500 ) . "\n...\n";
 printf( "  first render: %.1f ms\n", ( $t1 - $t0 ) * 1000 );
@@ -84,7 +84,7 @@ ok( false !== strpos( $html, 'data-attributes=' ), 'data-attributes preserved fo
 ok( false === strpos( $html, 'data-bcbIsPremium=' ), 'no licence flag in the markup' );
 ok( false !== strpos( $html, '<script type="application/json" class="bcb-card-payload">' ), 'payload script present' );
 ok( false !== strpos( $html, 'id="bcbBusinessCard-1"' ), 'unique DOM id applied' );
-ok( in_array( 'bcb-font-awesome', $GLOBALS['enqueued'], true ), 'icon font enqueued only because a row uses an icon class' );
+ok( in_array( 'business-card-block-font-awesome', $GLOBALS['enqueued'], true ), 'icon font enqueued only because a row uses an icon class' );
 
 preg_match( '#<script type="application/ld\+json">(.*?)</script>#s', $html, $m );
 $ld = json_decode( $m[1], true );
@@ -117,7 +117,7 @@ printf( "  gzipped total:     %6d bytes\n", strlen( gzencode( $html, 6 ) ) );
 echo "\n=== CACHING ===\n";
 $GLOBALS['uid'] = 0;
 $t2 = microtime( true );
-\BCB\Card\Render::card( $attrs );
+\BusinessCardBlock\Card\Render::card( $attrs );
 $t3 = microtime( true );
 printf( "  second render: %.2f ms (memoised)\n", ( $t3 - $t2 ) * 1000 );
 ok( ( $t3 - $t2 ) < ( $t1 - $t0 ), 'second render is faster than the first' );
@@ -129,7 +129,7 @@ $off['qr']['enable']    = false;
 $off['schemaEnabled']   = false;
 $off['businessCard']['isDownloadBtn'] = false;
 $GLOBALS['uid'] = 0;
-$html2 = \BCB\Card\Render::card( $off );
+$html2 = \BusinessCardBlock\Card\Render::card( $off );
 ok( false === strpos( $html2, 'ld+json' ), 'schema omitted when disabled' );
 $p2 = json_decode( preg_replace( '#.*<script type="application/json" class="bcb-card-payload">(.*?)</script>.*#s', '$1', $html2 ), true );
 ok( ! isset( $p2['qr'] ), 'no QR in payload when disabled' );
@@ -138,12 +138,12 @@ printf( "  markup with everything off: %d bytes (vs %d with all on)\n", strlen( 
 
 echo "\n=== EMPTY / HOSTILE INPUT ===\n";
 $GLOBALS['uid'] = 0;
-$empty = \BCB\Card\Render::card( array() );
+$empty = \BusinessCardBlock\Card\Render::card( array() );
 ok( false === strpos( $empty, 'ld+json' ), 'empty card emits no schema' );
 ok( false !== strpos( $empty, 'wp-block-business-card' ), 'empty card still renders a mount point' );
 
 $GLOBALS['uid'] = 0;
-$hostile = \BCB\Card\Render::card( array(
+$hostile = \BusinessCardBlock\Card\Render::card( array(
 	'name'     => '</script><script>alert(1)</script>',
 	'qr'       => array( 'enable' => true, 'source' => 'custom', 'custom' => 'javascript:alert(1)' ),
 	'contacts' => array( array( 'type' => 'website', 'text' => 'javascript:alert(1)' ) ),

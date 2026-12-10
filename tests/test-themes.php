@@ -60,7 +60,7 @@ function ok( $c, $l, $x = '' ) {
 
 $card = function ( $theme ) {
 	$GLOBALS['uid'] = 0;
-	return \BCB\Card\Render::card( array(
+	return \BusinessCardBlock\Card\Render::card( array(
 		'theme'    => $theme,
 		'name'     => 'Jane Doe',
 		'contacts' => array( array( 'type' => 'email', 'text' => 'jane@example.com' ) ),
@@ -70,7 +70,7 @@ $card = function ( $theme ) {
 $themes = array( 'default', 'minimal_qr', 'theme1', 'theme2', 'theme3', 'theme4', 'theme5', 'theme6', 'theme7', 'theme8' );
 
 echo "\n=== EVERY DESIGN RENDERS AS SAVED, WITHOUT A LICENCE ===\n";
-ok( ! function_exists( 'bcb_pro_active' ) && ! function_exists( 'bcbIsPremium' ), 'the renderer needs no licence or Pro function' );
+ok( ! function_exists( 'business_card_block_pro_active' ) && ! function_exists( 'bcbIsPremium' ), 'the renderer needs no licence or Pro function' );
 foreach ( $themes as $t ) {
 	$html = $card( $t );
 	ok( false !== strpos( $html, '&quot;theme&quot;:&quot;' . $t . '&quot;' ), sprintf( '%-11s reaches the browser unchanged', $t ) );

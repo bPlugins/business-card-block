@@ -95,6 +95,6 @@ const mountCards = (root = document) => {
   });
 };
 
-window.bcbMountCards = mountCards;
+window.businessCardBlockMountCards = mountCards;
 
 document.addEventListener("DOMContentLoaded", () => mountCards());

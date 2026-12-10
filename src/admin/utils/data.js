@@ -25,11 +25,11 @@ export const dashboardInfo = (info) => {
 
   return {
     // Anything Business Card Block Pro adds for its own screens (see the
-    // bcb_dashboard_info filter) passes straight through.
+    // business_card_block_dashboard_info filter) passes straight through.
     ...info,
     // The blocks manager lists only blocks this install actually has: the
     // card, plus whatever Business Card Block Pro adds once it is installed.
-    allBlocks: applyFilters("bcb.dashboard.blocks", blocks, info),
+    allBlocks: applyFilters("businessCardBlock.dashboard.blocks", blocks, info),
     disabledBlocks: bcbDisabledBlocks || [],
     disabledBlocksNonce,
     adminUrl,
@@ -48,7 +48,9 @@ export const dashboardInfo = (info) => {
     slug,
     version,
     isPremium,
-    displayOurPlugins: true,
+    // No "Our Plugins" screen: bpl-tools' version installs and activates
+    // plugins from the dashboard, which a WordPress.org plugin may not do.
+    displayOurPlugins: false,
     tagline: __(
       "Show off your business card in beautiful styles across your pages and posts — no code required.",
       "business-card-block"
@@ -72,8 +74,8 @@ export const dashboardInfo = (info) => {
         label: __("ShortCode", "business-card-block"),
         icon: gsIcons.shortcode,
         steps: [
-          { num: 1, title: __("Create a Business Card", "business-card-block"), body: __("Go to <code>Business Cards &rarr; Add New</code>, design your card with the Business Card block, and publish.", "business-card-block"), link: { url: "post-new.php?post_type=bcb", label: __("Add New Card", "business-card-block") } },
-          { num: 2, title: __("Copy the Shortcode", "business-card-block"), body: __("From the Business Cards list, copy the <code>[bcb id=\"…\"]</code> shortcode for your card.", "business-card-block"), link: { url: "edit.php?post_type=bcb", label: __("View All Cards", "business-card-block") } },
+          { num: 1, title: __("Create a Business Card", "business-card-block"), body: __("Go to <code>Business Cards → Add New</code>, design your card with the Business Card block, and publish.", "business-card-block"), link: { url: "post-new.php?post_type=bcb", label: __("Add New Card", "business-card-block") } },
+          { num: 2, title: __("Copy the Shortcode", "business-card-block"), body: __("From the Business Cards list, copy the <code>[business_card_block id=\"…\"]</code> shortcode for your card.", "business-card-block"), link: { url: "edit.php?post_type=bcb", label: __("View All Cards", "business-card-block") } },
           { num: 3, title: __("Paste It Anywhere", "business-card-block"), body: __("Drop the shortcode into any post, page, widget area, or theme template to render your business card.", "business-card-block") },
         ],
       },
@@ -94,7 +96,7 @@ export const dashboardInfo = (info) => {
         steps: [
           { num: 1, title: __("Create a Business Card first", "business-card-block"), body: __("Build the card as a ShortCode entry — it carries the design across editors.", "business-card-block"), link: { url: "post-new.php?post_type=bcb", label: __("Add New Card", "business-card-block") } },
           { num: 2, title: __("Open the Elementor Editor", "business-card-block"), body: __("Edit any page in Elementor where you want the business card.", "business-card-block") },
-          { num: 3, title: __("Use the ShortCode Widget", "business-card-block"), body: __("Drop Elementor's ShortCode widget into a section and paste <code>[bcb id=\"X\"]</code> — your card renders instantly.", "business-card-block") },
+          { num: 3, title: __("Use the ShortCode Widget", "business-card-block"), body: __("Drop Elementor's ShortCode widget into a section and paste <code>[business_card_block id=\"X\"]</code> — your card renders instantly.", "business-card-block") },
         ],
       },
       {
@@ -103,7 +105,7 @@ export const dashboardInfo = (info) => {
         icon: gsIcons.theme,
         steps: [
           { num: 1, title: __("Build the Card", "business-card-block"), body: __("Create the ShortCode entry as usual, then copy its ID.", "business-card-block"), link: { url: "edit.php?post_type=bcb", label: __("Manage Cards", "business-card-block") } },
-          { num: 2, title: __("Drop into a Template File", "business-card-block"), body: __("In any theme template, call <code>echo do_shortcode('[bcb id=\"123\"]');</code> where you want the card.", "business-card-block") },
+          { num: 2, title: __("Drop into a Template File", "business-card-block"), body: __("In any theme template, call <code>echo do_shortcode('[business_card_block id=\"123\"]');</code> where you want the card.", "business-card-block") },
           { num: 3, title: __("Style if Needed", "business-card-block"), body: __("Wrap the call in your own container to control width, spacing, or background per template.", "business-card-block") },
         ],
       },
@@ -142,7 +144,8 @@ export const dashboardInfo = (info) => {
 
     startButton: {
       label: __("Start Now", "business-card-block"),
-      url: `wp-admin/post-new.php?post_type=bcb`,
+      // admin_url() from PHP: right wherever WordPress and its admin live.
+      url: `${adminUrl}post-new.php?post_type=bcb`,
     },
   };
 };
@@ -278,7 +281,7 @@ export const demoInfo = {
  * @return {Object[]} Routes.
  */
 export const proRoutes = (props) => {
-  const routes = applyFilters("bcb.dashboard.routes", [], props);
+  const routes = applyFilters("businessCardBlock.dashboard.routes", [], props);
 
   return Array.isArray(routes)
     ? routes.filter((route) => route?.path && route?.element)
@@ -297,3 +300,58 @@ export const pricingInfo = () => ({
     selected: 3, // choose from licenses item
   },
 });
+
+/**
+ * The plans, for the Pricing and Feature Comparison screens.
+ *
+ * A copy of https://api.bplugins.com/wp-json/bpl/v1/products/21894 with only
+ * what those screens read, so they make no request: bpl-tools' PricingBase
+ * and FeatureCompareBase take it as `product`. The feature lists are this
+ * plugin's own wording. Update the prices here when they change; the checkout
+ * always shows the real price.
+ *
+ * @return {Object} { id, plans: [{ id, name, title, description, pricing?, features }] }
+ */
+export const productInfo = () => {
+  const free = [
+    __("Five card designs", "business-card-block"),
+    __("Contact details and social icons", "business-card-block"),
+    __("Scannable QR code", "business-card-block"),
+    __("Downloadable vCard and tap-to-call links", "business-card-block"),
+    __("Profile photo and company logo", "business-card-block"),
+    __("Card width, height, alignment and colours", "business-card-block"),
+    __("Entrance animations", "business-card-block"),
+    __("Search engine markup (Schema.org)", "business-card-block"),
+    __("Block, shortcode and Elementor widget", "business-card-block"),
+  ];
+
+  const pro = [
+    __("Five more card designs, Themes 4 to 8", "business-card-block"),
+    __("Typography settings", "business-card-block"),
+    __("Card borders and shadows", "business-card-block"),
+    __("Social icon size and colour", "business-card-block"),
+    __("Download button styling", "business-card-block"),
+    __("Fourteen profession card blocks", "business-card-block"),
+  ];
+
+  const features = (titles) => titles.map((title) => ({ title }));
+
+  return {
+    id: "21894",
+    plans: [
+      { id: "36555", name: "free", title: __("Free", "business-card-block"), description: null, features: features(free) },
+      {
+        id: "36556",
+        name: "pro",
+        title: __("Pro", "business-card-block"),
+        description: null,
+        pricing: [
+          { licenses: 1, lifetime: 29 },
+          { licenses: 3, lifetime: 79 },
+          { licenses: null, lifetime: 199 },
+        ],
+        features: features([...free, ...pro]),
+      },
+    ],
+  };
+};

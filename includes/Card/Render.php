@@ -15,7 +15,7 @@
  * @package BusinessCardBlock
  */
 
-namespace BCB\Card;
+namespace BusinessCardBlock\Card;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -53,7 +53,7 @@ class Render {
 
 		$out .= '<div ' . $wrapper // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core-escaped.
 			. ' id="' . esc_attr( $dom_id ) . '"'
-			. ' data-attributes="' . esc_attr( wp_json_encode( $attributes ) ) . '">';
+			. ' data-attributes="' . esc_attr( wp_json_encode( Model::style_safe( $attributes ) ) ) . '">';
 
 		// The payload rides inside the mount point as an inert JSON script.
 		// The view script reads it before React takes over the container, which
@@ -287,7 +287,7 @@ class Render {
 
 		foreach ( $attributes['contacts'] as $contact ) {
 			if ( ! empty( $contact['icon']['class'] ) ) {
-				wp_enqueue_style( 'bcb-font-awesome' );
+				wp_enqueue_style( 'business-card-block-font-awesome' );
 				return;
 			}
 		}

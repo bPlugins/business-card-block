@@ -14,4 +14,4 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Render::card escapes internally.
-echo \BCB\Card\Render::card( $attributes, array( 'prefix' => 'bcbBusinessCard-' ) );
+echo \BusinessCardBlock\Card\Render::card( $attributes, array( 'prefix' => 'bcbBusinessCard-' ) );

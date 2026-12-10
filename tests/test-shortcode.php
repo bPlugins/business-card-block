@@ -63,6 +63,11 @@ function parse_blocks( $content ) {
 function render_block( $block ) {
 	$GLOBALS['rendered'][] = $block;
 	if ( empty( $block['blockName'] ) ) { return "\n"; }
+	// A Shortcode block in a card post that shows a card, as WordPress would
+	// run it: through the registered shortcode.
+	if ( 'core/shortcode' === $block['blockName'] && isset( $block['attrs']['card'] ) ) {
+		return call_user_func( $GLOBALS['shortcodes']['business_card_block'], array( 'id' => $block['attrs']['card'] ) );
+	}
 	return '[RENDERED ' . $block['blockName'] . ' ' . wp_json_encode( $block['attrs'] ) . ']';
 }
 function wp_json_encode( $d, $f = 0 ) { return json_encode( $d, $f ); }
@@ -87,7 +92,7 @@ $GLOBALS['posts'] = array(
 );
 $GLOBALS['posts'][14]->post_password = 'secret';
 
-$sc = new BCB\Shortcode();
+$sc = new BusinessCardBlock\Shortcode();
 $run = function ( $atts ) use ( $sc ) {
 	$GLOBALS['rendered'] = array();
 	return $sc->onAddShortcode( $atts );
@@ -153,6 +158,23 @@ $a = $run( array( 'id' => '10' ) );
 $b = $run( array( 'id' => '10', 'theme' => 'theme3' ) );
 ok( $a !== $b, 'two shortcodes for the same card can differ' );
 ok( false !== strpos( $a, 'RENDERED' ) && false !== strpos( $b, 'RENDERED' ), 'both render independently' );
+
+echo "\n=== SHORTCODE NAMES ===\n";
+ok( isset( $GLOBALS['shortcodes']['business_card_block'] ), '[business_card_block] is registered' );
+ok( isset( $GLOBALS['shortcodes']['bcb'] ), '[bcb] still works for cards pasted by earlier versions' );
+
+echo "\n=== A CARD THAT SHOWS ITSELF ===\n";
+$GLOBALS['caps'] = array();
+$GLOBALS['posts'][20] = new WP_Post( 20, 'bcb', 'publish', $card_content . '<!-- wp:core/shortcode {"card":20} /-->' );
+$GLOBALS['posts'][21] = new WP_Post( 21, 'bcb', 'publish', $card_content . '<!-- wp:core/shortcode {"card":22} /-->' );
+$GLOBALS['posts'][22] = new WP_Post( 22, 'bcb', 'publish', $card_content . '<!-- wp:core/shortcode {"card":21} /-->' );
+
+$self = $run( array( 'id' => '20' ) );
+ok( 1 === substr_count( $self, 'RENDERED business/card' ), 'a card holding its own shortcode is drawn once, without looping', $self );
+$pair = $run( array( 'id' => '21' ) );
+ok( 2 === substr_count( $pair, 'RENDERED business/card' ), 'two cards that show each other are each drawn once', $pair );
+ok( 1 === substr_count( $run( array( 'id' => '20' ) ), 'RENDERED business/card' ), 'the guard is released afterwards: the same card renders again' );
+ok( false !== strpos( $run( array( 'id' => '10' ) ), 'RENDERED business/card' ), 'other cards are unaffected' );
 
 echo "\n========================================\n";
 echo "  PASSED: $pass    FAILED: $fail\n";

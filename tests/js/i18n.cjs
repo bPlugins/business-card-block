@@ -101,14 +101,14 @@ ok(
   /set_script_translations\(\s*register_block_type\(/.test(init),
   "every registered block is passed through the translation helper"
 );
-// In a namespaced file an unqualified WP_Block_Type resolves to BCB\WP_Block_Type
+// In a namespaced file an unqualified WP_Block_Type resolves to BusinessCardBlock\WP_Block_Type
 // and the guard silently never matches, so the leading backslash is load-bearing.
 ok(
   /instanceof\s+\\WP_Block_Type/.test(init),
   "the block-type check is fully qualified (namespace-safe)"
 );
 
-for (const handle of ["bcb-admin-post", "bcb-admin-script", "bcb-block-chooser"]) {
+for (const handle of ["business-card-block-admin-post", "business-card-block-admin-script", "business-card-block-chooser"]) {
   ok(
     new RegExp("wp_set_script_translations\\(\\s*'" + handle + "'").test(enqueue),
     "admin script '" + handle + "' loads translations"

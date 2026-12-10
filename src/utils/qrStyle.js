@@ -9,6 +9,8 @@
  * consume them. One stylesheet, fifteen blocks, every theme.
  */
 
+import { safeStyleAttributes, cssColor } from "./cssSafe";
+
 
 /**
  * First numeric value in a CSS length, in px.
@@ -62,7 +64,8 @@ const firstColor = (...candidates) => {
  * @return {string} CSS, or '' when the card has no QR.
  */
 export const qrStyleCSS = (attributes = {}, selector = "") => {
-  const { qr = {}, border, contactIconColors = {}, nameColor, titleColor, contactTextColor } = attributes;
+  // Author-set values: only ones that stay inside their declaration (cssSafe.js).
+  const { qr = {}, border, contactIconColors = {}, nameColor, titleColor, contactTextColor } = safeStyleAttributes(attributes);
 
   if (!qr?.enable || !selector) {
     return "";
@@ -70,9 +73,8 @@ export const qrStyleCSS = (attributes = {}, selector = "") => {
 
   // The contact-icon chip is the card's established accent pair, so the QR
   // panel reuses it rather than introducing a colour.
-  const accent =
-    firstColor(contactIconColors.bg, contactIconColors.color, nameColor, titleColor) || "currentColor";
-  const label = firstColor(titleColor, contactTextColor, nameColor) || "currentColor";
+  const accent = cssColor(firstColor(contactIconColors.bg, contactIconColors.color, nameColor, titleColor), "currentColor");
+  const label = cssColor(firstColor(titleColor, contactTextColor, nameColor), "currentColor");
 
   // A hair tighter than the card itself, the way a nested panel should be.
   const cardRadius = px(border?.radius, 14);

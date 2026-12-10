@@ -2,7 +2,7 @@
  * Dashboard welcome banner — a self-contained 16:9 SVG hero for Business Card
  * Block, exported as a data URI so it needs no asset-pipeline wiring.
  *
- * It is drawn at the exact 16:9 ratio of the `.bp3dWelcomeBanner` box, so the
+ * It is drawn at the exact 16:9 ratio of the `.bcbWelcomeBanner` box, so the
  * box's `object-fit: cover` fills the frame with NO cropping. The background
  * resolves to the dashboard primary blue (#146ef5) at the bottom so the box's
  * `::before` blue gradient overlay blends in seamlessly; the wordmark + tagline
@@ -59,9 +59,9 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-
   <!-- meta row -->
   <g font-size="12" font-weight="600" fill="#BBD3FF">
     <circle cx="44" cy="287" r="2.4" fill="#FF7A00"/>
-    <text x="52" y="291">10+ styles</text>
-    <circle cx="129" cy="287" r="2.4" fill="#6FA2FF"/>
-    <text x="137" y="291">Gutenberg, Elementor &amp; shortcode</text>
+    <text x="52" y="291">5 card designs</text>
+    <circle cx="147" cy="287" r="2.4" fill="#6FA2FF"/>
+    <text x="155" y="291">Gutenberg, Elementor &amp; shortcode</text>
   </g>
 
   <!-- business-card illustration -->

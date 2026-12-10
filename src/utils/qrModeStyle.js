@@ -17,6 +17,8 @@ import {
   getShadowCSS,
 } from "../../../bpl-tools/utils/getCSS";
 
+import { safeStyleAttributes, cssLength } from "./cssSafe";
+
 /** Flip back-face placement presets, as flexbox alignment. */
 const PRESETS = {
   "top-left": ["flex-start", "flex-start"],
@@ -83,8 +85,8 @@ const cardBox = (attributes) => {
   const auto = ["0px", "0%", "0em", "0rem", "", undefined, null];
 
   return {
-    width: auto.includes(width) ? "auto" : width,
-    height: auto.includes(businessCard.height) ? "auto" : businessCard.height,
+    width: auto.includes(width) ? "auto" : cssLength(width, "auto"),
+    height: auto.includes(businessCard.height) ? "auto" : cssLength(businessCard.height, "auto"),
     radius: getBorderCSS(border),
     shadow: getShadowCSS(shadow),
     bg: getBackgroundCSS(background),
@@ -164,7 +166,9 @@ ${box.radius}
  * @param {string} selector   The card's unique id selector.
  * @return {string} CSS, or '' for the standard display.
  */
-export const qrModeCSS = (attributes = {}, selector = "") => {
+export const qrModeCSS = (rawAttributes = {}, selector = "") => {
+  // Author-set values: only ones that stay inside their declaration (cssSafe.js).
+  const attributes = safeStyleAttributes(rawAttributes);
   const { qr = {} } = attributes;
 
   if (!selector || !qr.enable) {

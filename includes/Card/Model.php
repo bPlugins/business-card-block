@@ -16,13 +16,82 @@
  * @package BusinessCardBlock
  */
 
-namespace BCB\Card;
+namespace BusinessCardBlock\Card;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
 class Model {
+
+	/**
+	 * Attributes that only style the card. Every string in them ends up inside
+	 * the card's <style>, which the browser builds from the printed attributes.
+	 */
+	const STYLE_KEYS = array(
+		'animations', 'align', 'alignment', 'width', 'background', 'padding', 'border', 'shadow',
+		'headerAlign', 'headerMargin', 'nameTypo', 'nameColor', 'titleTypo', 'titleColor',
+		'isHeaderSep', 'headerSep', 'contactIconColors', 'contactTextTypo', 'contactTextColor',
+		'businessCardStyles',
+	);
+
+	/**
+	 * What no CSS value of this block ever needs: anything that could end its
+	 * declaration or rule, open a comment, or load a file. The browser applies
+	 * the same rule (src/utils/cssSafe.js).
+	 */
+	const CSS_BREAKOUT = '/[;{}<>\\\\"\'`]|\/\*|\*\/|url\s*\(|expression\s*\(|@import|javascript:/i';
+
+	/**
+	 * The block attributes with every style value that could leave its CSS
+	 * declaration cleared.
+	 *
+	 * Anyone who can edit a card sets these, and every visitor's browser builds
+	 * the card's CSS from them. A saved value such as `1px} body{display:none}`
+	 * or `red;background:url(https://…)` would restyle the whole page or make
+	 * visitors load a file from another site, so such a value is dropped (the
+	 * default then applies). What the card says - name, contacts, labels - is
+	 * not touched: it is text, not CSS.
+	 *
+	 * @param array $attributes Raw block attributes.
+	 * @return array
+	 */
+	public static function style_safe( $attributes ) {
+		if ( ! is_array( $attributes ) ) {
+			return array();
+		}
+
+		foreach ( self::STYLE_KEYS as $key ) {
+			if ( array_key_exists( $key, $attributes ) ) {
+				$attributes[ $key ] = self::clean_style( $attributes[ $key ] );
+			}
+		}
+
+		if ( isset( $attributes['businessCard']['height'] ) ) {
+			$attributes['businessCard']['height'] = self::clean_style( $attributes['businessCard']['height'] );
+		}
+
+		return $attributes;
+	}
+
+	/**
+	 * Clear every string, at any depth, that could leave its CSS declaration.
+	 *
+	 * @param mixed $value Attribute value.
+	 * @return mixed
+	 */
+	private static function clean_style( $value ) {
+		if ( is_string( $value ) ) {
+			return ( strlen( $value ) <= 300 && ! preg_match( self::CSS_BREAKOUT, $value ) ) ? $value : '';
+		}
+
+		if ( is_array( $value ) ) {
+			return array_map( array( __CLASS__, 'clean_style' ), $value );
+		}
+
+		return $value;
+	}
+
 
 	/**
 	 * Build the normalised model from raw block attributes.

@@ -1,5 +1,5 @@
 <?php
-namespace BCB\Card;
+namespace BusinessCardBlock\Card;
 
 if ( ! defined( 'ABSPATH' ) ) { exit; }
 
@@ -177,7 +177,7 @@ class QR {
         $text = is_scalar( $text ) ? (string) $text : '';
 
         if ( '' === $text ) {
-            return new \WP_Error( 'bcb_qr_empty', __( 'Nothing to encode: the QR code payload is empty.', 'business-card-block' ) );
+            return new \WP_Error( 'business_card_block_qr_empty', __( 'Nothing to encode: the QR code payload is empty.', 'business-card-block' ) );
         }
 
         $level = self::ecc_level( $ecc );
@@ -194,7 +194,7 @@ class QR {
 
         if ( false === $version ) {
             return new \WP_Error(
-                'bcb_qr_too_long',
+                'business_card_block_qr_too_long',
                 __( 'The QR code payload is too large to encode: it does not fit in a version 40 symbol at the requested error correction level.', 'business-card-block' )
             );
         }

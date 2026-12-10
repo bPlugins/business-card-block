@@ -101,7 +101,6 @@ const Welcome = (props) => {
         gettingStartedTabs,
         helpItems,
         children,
-        site,
         currentUser
     } = props;
 
@@ -127,24 +126,24 @@ const Welcome = (props) => {
 
     const resolvedHelpItems = helpItems || defaultHelpItems({ slug, name });
 
-    return <div className='bp3dWelcomeLayout bp3dWelcomeLayoutV3'>
-        <div className='bp3dHeroRow'>
+    return <div className='bcbWelcomeLayout bcbWelcomeLayoutV3'>
+        <div className='bcbHeroRow'>
             <GettingStartedTabs pages={pages} tabs={gettingStartedTabs} />
 
-            <div className='bp3dWelcomeCard bPlDashboardCard'>
-                <div className='bp3dWelcomeCardBody'>
-                    <div className='bp3dWelcomeStatusRow'>
-                        <span className='bp3dWelcomeStatus'>
-                            <span className='bp3dWelcomeStatusDot' aria-hidden='true' />
+            <div className='bcbWelcomeCard bPlDashboardCard'>
+                <div className='bcbWelcomeCardBody'>
+                    <div className='bcbWelcomeStatusRow'>
+                        <span className='bcbWelcomeStatus'>
+                            <span className='bcbWelcomeStatusDot' aria-hidden='true' />
                             {__('Plugin active', 'business-card-block')}
                         </span>
 
-                        <span className={`bp3dWelcomePlan ${isPremium ? 'isPro' : 'isFree'}`}>
+                        <span className={`bcbWelcomePlan ${isPremium ? 'isPro' : 'isFree'}`}>
                             {isPremium && <CrownIcon />}
                             {isPremium ? __('Pro Plan', 'business-card-block') : __('Free Plan', 'business-card-block')}
                         </span>
 
-                        {version && <span className='bp3dWelcomeVer'>
+                        {version && <span className='bcbWelcomeVer'>
                             {sprintf(
                                 /* translators: %s: the plugin version number. */
                                 __('v%s', 'business-card-block'),
@@ -159,29 +158,29 @@ const Welcome = (props) => {
                         name
                     )}</h2>}
 
-                    <p className='bp3dWelcomeTagline'>
+                    <p className='bcbWelcomeTagline'>
                         {firstName ? <>{__('Hi', 'business-card-block')} <strong>{firstName}</strong>, {resolvedTagline}</> : resolvedTagline}
                     </p>
 
-                    {thumbnail && <div className='bp3dWelcomeBanner'>
+                    {thumbnail && <div className='bcbWelcomeBanner'>
                         <img src={thumbnail} alt={name} />
 
                         {video && <a className='playButton' href={getVideoLink(video)} target='_blank' rel='noopener noreferrer' aria-label={__('Watch the product walkthrough on YouTube (opens in a new tab)', 'business-card-block')}>
                             {playIcon}
                         </a>}
 
-                        {video && <span className='bp3dWelcomeBannerCaption'>{__('Watch quick start · 2 min', 'business-card-block')}</span>}
+                        {video && <span className='bcbWelcomeBannerCaption'>{__('Watch quick start · 2 min', 'business-card-block')}</span>}
                     </div>}
 
-                    {layouts?.length > 0 && <div className='bp3dWelcomeFormats'>
-                        <span className='bp3dWelcomeFormatsLabel'>{resolvedLayoutsLabel}</span>
-                        {layouts.map((f) => <span key={f} className='bp3dWelcomeFormat'>{f}</span>)}
+                    {layouts?.length > 0 && <div className='bcbWelcomeFormats'>
+                        <span className='bcbWelcomeFormatsLabel'>{resolvedLayoutsLabel}</span>
+                        {layouts.map((f) => <span key={f} className='bcbWelcomeFormat'>{f}</span>)}
                     </div>}
 
-                    <div className='bp3dWelcomeButtons'>
+                    <div className='bcbWelcomeButtons'>
                         {startButton?.url && startButton?.label && <Button
-                            className='bp3dWelcomeBtn bp3dWelcomeBtnPrimary'
-                            href={site?.url ? `${site.url}/${startButton.url}` : startButton.url}
+                            className='bcbWelcomeBtn bcbWelcomeBtnPrimary'
+                            href={startButton.url}
                             target='_blank'
                             rel='noopener noreferrer'
                         >
@@ -189,12 +188,12 @@ const Welcome = (props) => {
                             {resolvedCta}
                         </Button>}
 
-                        <Button className='bp3dWelcomeBtn bp3dWelcomeBtnSecondary' href='#/demos'>
+                        <Button className='bcbWelcomeBtn bcbWelcomeBtnSecondary' href='#/demos'>
                             <GridIcon />
                             {__('View Demos', 'business-card-block')}
                         </Button>
 
-                        {!isPremium && <a className='bp3dWelcomeBtnGhost' href='#pricing'>
+                        {!isPremium && <a className='bcbWelcomeBtnGhost' href='#pricing'>
                             <CrownIcon />
                             {__('Upgrade to Pro', 'business-card-block')}
                             <ArrowRightIcon />
@@ -204,12 +203,12 @@ const Welcome = (props) => {
             </div>
         </div>
 
-        <div className='bp3dExtraRow'>
+        <div className='bcbExtraRow'>
             <BlocksCard {...props} seeAllLink='#/blocks' />
             {children}
         </div>
 
-        <div className='bp3dContentRow'>
+        <div className='bcbContentRow'>
             <Changelog {...props} />
             {!isPremium && <ProBanner
                 title={sprintf(
@@ -228,8 +227,8 @@ const Welcome = (props) => {
             />}
         </div>
 
-        <div className='bp3dHelpRow'>
-            {resolvedHelpItems.map((item, index) => item.link && <div key={index} className='bp3dHelpCard bPlDashboardCard'>
+        <div className='bcbHelpRow'>
+            {resolvedHelpItems.map((item, index) => item.link && <div key={index} className='bcbHelpCard bPlDashboardCard'>
                 {item.image && <figure>
                     <img src={item.image} alt={item.title} />
                 </figure>}
@@ -247,7 +246,6 @@ const Welcome = (props) => {
 export default withSelect((select) => {
     const core = select('core');
     return {
-        site: core.getSite?.(),
         currentUser: core.getCurrentUser?.()
     };
 })(Welcome);

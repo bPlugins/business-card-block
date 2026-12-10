@@ -9,7 +9,7 @@
  * @package BusinessCardBlock
  */
 
-namespace BCB\Elementor;
+namespace BusinessCardBlock\Elementor;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -21,6 +21,11 @@ use Elementor\Widget_Base;
 
 class CardWidget extends Widget_Base {
 
+	/**
+	 * The widget's name. Elementor stores it in every page that uses the
+	 * widget, so the short form is kept: a new name would leave those pages
+	 * with a widget Elementor no longer recognises.
+	 */
 	public function get_name() {
 		return 'bcb-business-card';
 	}
@@ -34,7 +39,7 @@ class CardWidget extends Widget_Base {
 	}
 
 	public function get_categories() {
-		return array( \BCB\Elementor::CATEGORY );
+		return array( \BusinessCardBlock\Elementor::CATEGORY );
 	}
 
 	public function get_keywords() {
@@ -49,7 +54,7 @@ class CardWidget extends Widget_Base {
 	 * @return string[]
 	 */
 	public function get_script_depends() {
-		$handle = \BCB\Elementor::view_script_handle();
+		$handle = \BusinessCardBlock\Elementor::view_script_handle();
 
 		return $handle ? array( $handle ) : array();
 	}
@@ -68,7 +73,7 @@ class CardWidget extends Widget_Base {
 	 */
 	private function register_source_controls() {
 		$this->start_controls_section(
-			'bcb_source',
+			'business_card_block_source',
 			array( 'label' => __( 'Card', 'business-card-block' ) )
 		);
 
@@ -110,7 +115,7 @@ class CardWidget extends Widget_Base {
 				 * @param array $themes Slug => label.
 				 */
 				'options'   => (array) apply_filters(
-					'bcb_design_themes',
+					'business_card_block_design_themes',
 					array(
 						'default'    => __( 'Default', 'business-card-block' ),
 						'minimal_qr' => __( 'Minimal QR', 'business-card-block' ),
@@ -133,7 +138,7 @@ class CardWidget extends Widget_Base {
 	 */
 	private function register_identity_controls() {
 		$this->start_controls_section(
-			'bcb_identity',
+			'business_card_block_identity',
 			array(
 				'label'     => __( 'Identity', 'business-card-block' ),
 				'condition' => array( 'source' => 'custom' ),
@@ -184,7 +189,7 @@ class CardWidget extends Widget_Base {
 	 */
 	private function register_contact_controls() {
 		$this->start_controls_section(
-			'bcb_contacts',
+			'business_card_block_contacts',
 			array(
 				'label'     => __( 'Contact Methods', 'business-card-block' ),
 				'condition' => array( 'source' => 'custom' ),
@@ -247,7 +252,7 @@ class CardWidget extends Widget_Base {
 	 */
 	private function register_feature_controls() {
 		$this->start_controls_section(
-			'bcb_features',
+			'business_card_block_features',
 			array(
 				'label'     => __( 'QR, vCard & SEO', 'business-card-block' ),
 				'condition' => array( 'source' => 'custom' ),
@@ -356,7 +361,7 @@ class CardWidget extends Widget_Base {
 	protected function render() {
 		$settings = $this->get_settings_for_display();
 
-		\BCB\Elementor::enqueue_card_assets();
+		\BusinessCardBlock\Elementor::enqueue_card_assets();
 
 		if ( 'saved' === ( isset( $settings['source'] ) ? $settings['source'] : 'saved' ) ) {
 			$this->render_saved_card( $settings );
@@ -364,7 +369,7 @@ class CardWidget extends Widget_Base {
 		}
 
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Render::card escapes internally.
-		echo \BCB\Card\Render::card(
+		echo \BusinessCardBlock\Card\Render::card(
 			$this->attributes_from_settings( $settings ),
 			array(
 				'prefix'  => 'bcbBusinessCard-',
@@ -393,7 +398,7 @@ class CardWidget extends Widget_Base {
 		}
 
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block render output.
-		echo do_shortcode( '[bcb id="' . $card_id . '"]' );
+		echo do_shortcode( '[business_card_block id="' . $card_id . '"]' );
 	}
 
 	/**
@@ -419,7 +424,7 @@ class CardWidget extends Widget_Base {
 					'text' => $text,
 					// The widget has no icon picker, so each row gets its
 					// type's default glyph from the shared registry.
-					'icon' => array( 'svg' => \BCB\Card\Contacts::icon( $type ) ),
+					'icon' => array( 'svg' => \BusinessCardBlock\Card\Contacts::icon( $type ) ),
 				);
 			}
 		}
@@ -465,29 +470,48 @@ class CardWidget extends Widget_Base {
 	/**
 	 * Published Business Cards, for the picker.
 	 *
+	 * Every card is listed, however many there are, read in batches. Only the
+	 * editor shows the list: Elementor also builds the controls when it draws
+	 * the widget for visitors, who would otherwise pay for the queries.
+	 *
 	 * @return array id => title.
 	 */
 	private function card_options() {
 		$options = array( '' => __( '— Select —', 'business-card-block' ) );
 
-		$cards = get_posts(
-			array(
-				'post_type'        => 'bcb',
-				'post_status'      => 'publish',
-				'numberposts'      => 100,
-				'orderby'          => 'title',
-				'order'            => 'ASC',
-				'suppress_filters' => false,
-			)
-		);
-
-		foreach ( $cards as $card ) {
-			$options[ $card->ID ] = $card->post_title ? $card->post_title : sprintf(
-				/* translators: %d: card ID. */
-				__( 'Card #%d', 'business-card-block' ),
-				$card->ID
-			);
+		if ( ! is_admin() ) {
+			return $options;
 		}
+
+		$batch = 100;
+		$page  = 1;
+
+		do {
+			$cards = get_posts(
+				array(
+					'post_type'              => 'bcb',
+					'post_status'            => 'publish',
+					'posts_per_page'         => $batch,
+					'paged'                  => $page,
+					'orderby'                => 'title',
+					'order'                  => 'ASC',
+					'no_found_rows'          => true,
+					'update_post_meta_cache' => false,
+					'update_post_term_cache' => false,
+					'suppress_filters'       => false,
+				)
+			);
+
+			foreach ( $cards as $card ) {
+				$options[ $card->ID ] = $card->post_title ? $card->post_title : sprintf(
+					/* translators: %d: card ID. */
+					__( 'Card #%d', 'business-card-block' ),
+					$card->ID
+				);
+			}
+
+			++$page;
+		} while ( count( $cards ) === $batch );
 
 		return $options;
 	}
@@ -500,7 +524,7 @@ class CardWidget extends Widget_Base {
 	private function contact_type_options() {
 		$options = array();
 
-		foreach ( \BCB\Card\Contacts::options() as $option ) {
+		foreach ( \BusinessCardBlock\Card\Contacts::options() as $option ) {
 			$options[ $option['value'] ] = $option['label'];
 		}
 
