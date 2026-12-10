@@ -304,6 +304,9 @@ The plugin ships these, each under a licence compatible with the GPL:
 * Fix - Removed a debugging line that wrote the current admin screen to the error log on every admin page.
 * Removed - The Black Friday banner, sale page and plugin-row link.
 
+= 2.1.9 - 3 December 2026 =
+* New - A Black Friday sale banner on the Dashboard, a sale page and a sale link in the plugin's row on the Plugins screen. Removed again in 2.2.0.
+
 = 2.1.8 - 8 November 2026 =
 * Fix - The plugin dashboard can now be translated. Every heading, tab, step and button on the Welcome, Getting Started and Blocks screens was hard-coded English and could not be translated into any language.
 * Fix - Block names on the dashboard Blocks screen are now translatable, while still matching the registered block they switch on and off.

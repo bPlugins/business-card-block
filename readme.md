@@ -45,6 +45,11 @@
 - Removed - The opt-in screen (Freemius Lite). The plugin no longer asks to share usage data after activation and sends none.
 - Removed - The Black Friday banner, sale page and plugin-row link.
 
+## 2.1.9 — 3 December 2026
+
+### Features
+- A Black Friday sale banner on the Dashboard, a sale page and a sale link in the plugin's row on the Plugins screen. Removed again in 2.2.0.
+
 ## 2.1.8 — 8 November 2026
 
 ### Bug Fixes

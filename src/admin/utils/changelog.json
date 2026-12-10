@@ -24,6 +24,13 @@
     ]
   },
   {
+    "version": "2.1.9 - 3 December 2026",
+    "type": "update",
+    "list": [
+      "New - A Black Friday sale banner on the Dashboard, a sale page and a sale link in the plugin's row on the Plugins screen. Removed again in 2.2.0."
+    ]
+  },
+  {
     "version": "2.1.8 - 8 November 2026",
     "type": "update",
     "list": [
